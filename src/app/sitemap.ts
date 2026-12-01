@@ -4,6 +4,7 @@ import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SERVICE_SLUGS, getLocalizedSlug } from "@/i18n/serviceSlugs";
 import { getAlternates } from "@/i18n/alternates";
+import { CASE_STUDIES, getPublishedCaseStudySlugs, type CaseStudySlug } from "@/content/case-studies/registry";
 
 /** Base URL for all sitemap entries. */
 const host = "https://daniel-freire.com";
@@ -20,7 +21,7 @@ const LAST_MODIFIED: Record<string, string> = {
 	"/": "2026-11-19T00:00:00.000Z", // tech stack moved to About, new H1
 	"/about": "2026-11-19T00:00:00.000Z", // tech stack section added
 	"/contact": "2026-11-10T00:00:00.000Z", // contact form update
-	"/portfolio": "2026-07-15T00:00:00.000Z", // project list update
+	"/portfolio": "2026-12-01T00:00:00.000Z", // MuraRyu case study link + themed card
 	"/services": "2026-11-19T00:00:00.000Z", // intro + process section added
 };
 
@@ -60,8 +61,9 @@ const ROUTE_CHANGE_FREQ: Record<string, MetadataRoute.Sitemap[number]["changeFre
  * Generates the sitemap for search engines.
  *
  * Creates entries for each supported locale for the main pages (home, about,
- * contact, portfolio, services listing) and every individual service detail
- * page, including hreflang alternates so crawlers understand the localized
+ * contact, portfolio, services listing), every individual service detail
+ * page and every *published* case study (drafts never appear), including
+ * hreflang alternates so crawlers understand the localized
  * versions of each page. Each entry includes priority, change frequency, and
  * last modification date.
  *
@@ -76,6 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		...getEntries("/portfolio"),
 		...getEntries("/services"),
 		...SERVICE_SLUGS.flatMap((englishSlug) => getDynamicEntries("/services/[service]", englishSlug)),
+		...getPublishedCaseStudySlugs().flatMap(getCaseStudyEntries),
 	];
 }
 
@@ -138,6 +141,32 @@ function getDynamicEntries(href: "/services/[service]", englishSlug: string) {
 			lastModified: SERVICE_LAST_MODIFIED,
 			changeFrequency: "monthly" as const,
 			priority: 0.7,
+			alternates: {
+				languages: alternates.languages as Record<string, string>,
+			},
+		};
+	});
+}
+
+/**
+ * Creates sitemap entries for one case study across all supported locales.
+ *
+ * Case study slugs are proper names, identical in every locale, so the same
+ * href is used for each locale's alternate.  `lastModified` comes from the
+ * study's registry entry rather than build time.
+ *
+ * @param slug - A published case study slug.
+ * @returns An array of sitemap entries, one per locale.
+ */
+function getCaseStudyEntries(slug: CaseStudySlug) {
+	const href = { pathname: "/portfolio/[slug]", params: { slug } } as const;
+	return routing.locales.map((locale) => {
+		const alternates = getAlternates({ href, locale });
+		return {
+			url: String(alternates.canonical),
+			lastModified: CASE_STUDIES[slug].dateModified,
+			changeFrequency: "monthly" as const,
+			priority: 0.6,
 			alternates: {
 				languages: alternates.languages as Record<string, string>,
 			},

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { NextRequest } from "next/server";
 
 // The i18n middleware itself is not under test here.
@@ -58,5 +58,27 @@ describe("middleware 404 rewrite", () => {
 
 	it("leaves paths without a locale to the i18n middleware (it adds the prefix)", () => {
 		expect(run("/nope").headers.get("x-test")).toBe("intl");
+	});
+});
+
+describe("case study paths", () => {
+	afterEach(() => {
+		vi.unstubAllEnvs();
+	});
+
+	it("accepts a published case study in production, in every locale", () => {
+		vi.stubEnv("NODE_ENV", "production");
+		expect(isKnownLocalizedPath("en", ["portfolio", "muraryu"])).toBe(true);
+		expect(isKnownLocalizedPath("cs", ["portfolio", "muraryu"])).toBe(true);
+	});
+
+	it.each([
+		["en", ["portfolio", "not-a-study"]],
+		["en", ["about", "muraryu"]],
+		["en", ["services", "muraryu"]],
+		["en", ["portfolio", "muraryu", "extra"]],
+	])("rejects /%s/%s", (locale, rest) => {
+		vi.stubEnv("NODE_ENV", "development");
+		expect(isKnownLocalizedPath(locale, rest)).toBe(false);
 	});
 });

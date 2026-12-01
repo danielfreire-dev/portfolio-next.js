@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "Jeg designede logoet og skrev teksterne på engelsk, det ene sprog, som et team og et publikum spredt over hele verden har til fælles.",
+			"title": "Et logo og en stemme"
+		},
+		{
+			"text": "Arkitektur er visuel, så fotografierne fylder hele skærmen. Hver sektion har sit eget baggrundsbillede, og billederne glider over i hinanden, mens man bevæger sig rundt.",
+			"title": "Lad arbejdet tale"
+		},
+		{
+			"text": "Intro, Om, Arbejde og Kontakt ligger på én side. At skifte mellem dem er en hurtig overgang uden genindlæsning.",
+			"title": "Én side, fire rum"
+		},
+		{
+			"text": "Arbejdssektionen er en karrusel af miniaturer. Klik på en, og billedet i fuld opløsning åbner i en lightbox, som først hentes, når nogen faktisk vil se det.",
+			"title": "Et galleri skabt til at bladre i"
+		},
+		{
+			"text": "Én kontaktformular når hele kollektivet. En formulartjeneste leverer beskederne, så der er ingen server at drive, og besøgende accepterer privatlivspolitikken, før de sender.",
+			"title": "Én hoveddør"
+		},
+		{
+			"text": "Ren HTML, CSS og JavaScript på Cloudflare Pages: intet at opdatere, ingen database og hosting, der næsten ikke koster noget.",
+			"title": "Statisk med vilje"
+		}
+	],
+	"brief": [
+		"Insurbia er et kollektiv af syv arkitekter fordelt på syv lande. De havde projekter og fotografier, men intet sted at vise dem og intet fælles sted, hvor en kunde kunne nå hele teamet.",
+		"De havde brug for et website, der kunne vise arbejdet, fortælle, hvem de er, og give potentielle kunder én måde at komme i kontakt på, uanset hvor kunderne befinder sig.",
+		"Jeg designede logoet, skrev teksterne, byggede sitet, og jeg passer stadig på det."
+	],
+	"build": {
+		"body": [
+			"Sitet er statisk: håndskrevet HTML, CSS og JavaScript, udrullet til Cloudflare Pages direkte fra Git. Hvert push udgiver først en forhåndsvisning, så ændringer kan tjekkes på det rigtige netværk, før de går live.",
+			"Søgemaskinerne får et sitemap, en robots-fil og ren metadata, og sitet er registreret i Google Search Console og Bing. En side med privatlivspolitik og et cookiebanner tager sig af det juridiske."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "Hele sitet, uden build-trin"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting med forhåndsvisninger fra Git"
+			},
+			{
+				"name": "Fabform",
+				"role": "Levering af kontaktformularen"
+			},
+			{
+				"name": "Google Search Console & Bing",
+				"role": "Indeksering og overvågning af søgning"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Hver beslutning skulle godkendes af et team spredt over flere tidszoner, så hver feedbackrunde tog dage, ikke timer.",
+			"title": "Syv personer, syv lande"
+		},
+		{
+			"text": "Billeder og beskrivelser kom fra forskellige personer på forskellige tidspunkter. Designet skulle fungere med det, der kom ind.",
+			"title": "Indhold fra alle steder"
+		}
+	],
+	"hero": {
+		"alt": "Insurbias forside: logoet og en introduktion over et fuldskærmsfoto af en bygning med træskærme på facaden",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/insurbia/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Fire år senere har Insurbia aldrig haft brug for en serveropdatering eller en ny hostingaftale. Vedligeholdelse har betydet forbedringer, ikke brandslukning.",
+			"title": "Statiske sites er de billigste at holde i live"
+		},
+		{
+			"text": "Fotografierne er produktet og samtidig det tungeste på siden. Ved at genkomprimere dem blev siden 93 % lettere uden synlig forskel.",
+			"title": "I en fotoportfolio er billedvægten performancebudgettet"
+		},
+		{
+			"text": "Med syv personer i syv lande blev websitet det ene sted, hvor en kunde kan nå hele kollektivet.",
+			"title": "Et spredt team har brug for én hoveddør"
+		}
+	],
+	"meta": {
+		"client": "Insurbia",
+		"role": "Design, udvikling og vedligeholdelse",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Ydeevne (desktop)",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "96"
+		},
+		{
+			"label": "Ydeevne (mobil)",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Tilgængelighed",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Insurbia gik i luften i september 2022 og har været online lige siden uden ombygninger og uden en server at vedligeholde.",
+			"Jeg passer stadig på det. Gennem årene har det betydet søgeforbedringer, opdateringer af privatlivsdelen og i 2026 et visitkort til kollektivet. I år vendte jeg også tilbage til billederne: Ved at genkomprimere fotografierne og reservere plads til dem faldt siden fra 4,6 MB til 0,34 MB, ydeevnen på desktop steg fra 78 til 96, og layoutforskydningen forsvandt. Tallene øverst er fra det live site efter det arbejde."
+		],
+		"screenshots": [
+			{
+				"alt": "Insurbias arbejdssektion: en karrusel af arkitekturfotos over en fuldskærmsbaggrund",
+				"caption": "Arbejdsgalleriet. Billeder i fuld opløsning åbner i en lightbox.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/insurbia/work-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Insurbias kontaktformular med felter til navn, e-mail og besked og et afkrydsningsfelt for privatlivspolitikken",
+				"caption": "Én kontaktformular til hele kollektivet.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/insurbia/contact-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Insurbias forside på en Samsung Galaxy S25 Ultra",
+				"caption": "Forsiden på en Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1782,
+				"src": "/images/screenshots/case-studies/insurbia/intro-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Sådan designede og byggede jeg websitet til Insurbia, et kollektiv af syv arkitekter i syv lande, og hvorfor det stadig er hurtigt og billigt at drive fire år senere.",
+		"title": "Insurbia-casestudie: website til et internationalt arkitektkollektiv"
+	},
+	"tagline": "Ét hjem online for syv arkitekter i syv lande.",
+	"title": "Insurbia"
+}

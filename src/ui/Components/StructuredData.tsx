@@ -87,6 +87,23 @@ interface ServiceSchema {
 	};
 }
 
+/** Schema.org Article for a portfolio case study. */
+interface ArticleSchema {
+	"@context": "https://schema.org";
+	"@type": "Article";
+	headline: string;
+	description: string;
+	url: string;
+	mainEntityOfPage: string;
+	image: string;
+	inLanguage: string;
+	datePublished: string;
+	dateModified: string;
+	author: { "@type": "Person"; "@id": string; name: string };
+	publisher: { "@type": "Person"; "@id": string; name: string };
+	about: { "@type": "WebSite"; name: string; url: string };
+}
+
 // ---------------------------------------------------------------------------
 // Shared constants
 // ---------------------------------------------------------------------------
@@ -236,5 +253,53 @@ export function generateServiceSchema(
 					})),
 				}
 			:	undefined,
+	};
+}
+
+/** Input for {@link generateArticleSchema}. */
+interface ArticleInput {
+	/** Localized case study title (used as the headline). */
+	headline: string;
+	/** Localized meta description. */
+	description: string;
+	/** Absolute canonical URL of the case study page. */
+	url: string;
+	/** Hero image path (root-relative) or absolute URL. */
+	image: string;
+	/** Page locale, e.g. "pt". */
+	locale: string;
+	/** ISO date the study was first published. */
+	datePublished: string;
+	/** ISO date of the last meaningful content change. */
+	dateModified: string;
+	/** Name of the site the study is about (e.g. "muraRyu"). */
+	subjectName: string;
+	/** Live URL of that site. */
+	subjectUrl: string;
+}
+
+/**
+ * Generates the Article schema for a portfolio case study page.
+ *
+ * Author and publisher both reference the site-wide Person entity by `@id`,
+ * and `about` points at the client website the study describes.
+ * Root-relative image paths are made absolute with {@link BASE_URL}.
+ */
+export function generateArticleSchema(input: ArticleInput): ArticleSchema {
+	const person = { "@type": "Person" as const, "@id": PERSON_ID, name: "Daniel Freire" };
+	return {
+		"@context": "https://schema.org",
+		"@type": "Article",
+		headline: input.headline,
+		description: input.description,
+		url: input.url,
+		mainEntityOfPage: input.url,
+		image: input.image.startsWith("http") ? input.image : `${BASE_URL}${input.image}`,
+		inLanguage: input.locale,
+		datePublished: input.datePublished,
+		dateModified: input.dateModified,
+		author: person,
+		publisher: person,
+		about: { "@type": "WebSite", name: input.subjectName, url: input.subjectUrl },
 	};
 }

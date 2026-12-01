@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "I designed the logo and wrote the copy in English, the one language a worldwide team and a worldwide audience share.",
+			"title": "A logo and a voice"
+		},
+		{
+			"text": "Architecture is visual, so the photographs fill the screen. Each section has its own background photo, and they fade into one another as you move around.",
+			"title": "Let the work speak"
+		},
+		{
+			"text": "Intro, About, Work and Contact live on a single page. Switching between them is a quick fade, with no page reloads.",
+			"title": "One page, four rooms"
+		},
+		{
+			"text": "The work section is a carousel of thumbnails. Click one and the full-resolution photo opens in a lightbox, which only downloads when someone actually asks to see it.",
+			"title": "A gallery made for browsing"
+		},
+		{
+			"text": "A single contact form reaches the whole collective. A form service delivers the messages, so there is no server to run, and visitors agree to the privacy policy before sending.",
+			"title": "One front door"
+		},
+		{
+			"text": "Plain HTML, CSS and JavaScript on Cloudflare Pages: nothing to patch, no database, and hosting that costs next to nothing.",
+			"title": "Static on purpose"
+		}
+	],
+	"brief": [
+		"Insurbia is a collective of seven architects spread across seven countries. They had projects and photographs, but nowhere to show them and no single place for a client to reach the whole team.",
+		"They needed a website that would show the work, say who they are, and give prospective clients one way to get in touch, wherever those clients happen to be.",
+		"I designed the logo, wrote the copy, built the site, and I still look after it."
+	],
+	"build": {
+		"body": [
+			"The site is static: hand-written HTML, CSS and JavaScript, deployed to Cloudflare Pages straight from Git. Every push publishes a preview first, so changes can be checked on the real network before they go live.",
+			"Search engines get a sitemap, a robots file and clean metadata, and the site is registered with Google Search Console and Bing. A privacy policy page and a cookie consent banner cover the legal side."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "The whole site, with no build step"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting, with preview deploys from Git"
+			},
+			{
+				"name": "Fabform",
+				"role": "Contact form delivery"
+			},
+			{
+				"name": "Google Search Console & Bing",
+				"role": "Indexing and search monitoring"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Every decision needed sign-off from a team spread across time zones, so each round of feedback took days, not hours.",
+			"title": "Seven people, seven countries"
+		},
+		{
+			"text": "Photos and descriptions arrived from different people at different times. The design had to work with whatever came in.",
+			"title": "Content from everywhere"
+		}
+	],
+	"hero": {
+		"alt": "Insurbia home page: the logo and an introduction over a full-screen photo of a building with wooden façade screens",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/insurbia/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Four years on, Insurbia has never needed a server patch or a hosting upgrade. Maintenance has meant improvements, not firefighting.",
+			"title": "Static sites are the cheapest to keep alive"
+		},
+		{
+			"text": "The photos are the product and also the heaviest thing on the page. Recompressing them cut the page by 93% with no visible difference.",
+			"title": "For a photo portfolio, image weight is the performance budget"
+		},
+		{
+			"text": "With seven people in seven countries, the website became the one place where a client can reach the whole collective.",
+			"title": "A distributed team needs one front door"
+		}
+	],
+	"meta": {
+		"client": "Insurbia",
+		"role": "Design, development & maintenance",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Performance (desktop)",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "96"
+		},
+		{
+			"label": "Performance (mobile)",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Accessibility",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Insurbia went live in September 2022 and has been online ever since, with no rebuilds and no server to maintain.",
+			"I still look after it. Over the years that has meant search improvements, privacy updates and, in 2026, a business card for the collective. This year I also went back to the images: recompressing the photos and reserving space for them cut the page from 4.6 MB to 0.34 MB, took desktop performance from 78 to 96, and removed the layout shift. The numbers at the top are from the live site after that work."
+		],
+		"screenshots": [
+			{
+				"alt": "The Insurbia work section: a carousel of architecture photos over a full-screen background",
+				"caption": "The work gallery. Full-resolution photos open in a lightbox.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/insurbia/work-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "The Insurbia contact form with name, email and message fields and a privacy policy checkbox",
+				"caption": "One contact form for the whole collective.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/insurbia/contact-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "The Insurbia home page on a Samsung Galaxy S25 Ultra",
+				"caption": "The home page on a Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1782,
+				"src": "/images/screenshots/case-studies/insurbia/intro-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "How I designed and built the website for Insurbia, a collective of seven architects in seven countries, and why it is still fast and cheap to run four years later.",
+		"title": "Insurbia case study: website for an international architecture collective"
+	},
+	"tagline": "One home online for seven architects in seven countries.",
+	"title": "Insurbia"
+}

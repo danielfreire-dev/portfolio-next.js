@@ -14,6 +14,35 @@
 	"breadcrumbs": {
 		"home": "Strona główna"
 	},
+	"caseStudy": {
+		"approach": "Podejście i decyzje",
+		"backToPortfolio": "Portfolio",
+		"brief": "Zlecenie",
+		"build": "Jak to zbudowano",
+		"client": "Klient",
+		"constraints": "Ograniczenia",
+		"diagrams": {
+			"muraryu": {
+				"title": "Jak zgłoszenie z formularza kontaktowego przechodzi przez stronę muraRyu",
+				"visitor": "Odwiedzający",
+				"pages": "Strony statyczne",
+				"form": "Formularz kontaktowy",
+				"verify": "Weryfikacja antybotowa",
+				"lead": "Powiadomienie o zgłoszeniu",
+				"confirmation": "E-mail z potwierdzeniem"
+			}
+		},
+		"faq": "Najczęściej zadawane pytania",
+		"lessons": "Wnioski",
+		"link": "Studium przypadku",
+		"liveSite": "Zobacz stronę",
+		"metrics": "W liczbach",
+		"outcome": "Rezultat",
+		"readTime": "{minutes} min czytania",
+		"role": "Rola",
+		"stack": "Technologie",
+		"year": "Rok"
+	},
 	"contact": {
 		"btn": "wyślij wiadomość",
 		"email": "e-mail",
@@ -288,10 +317,12 @@
 		"projects-title": "Projekty",
 		"websites": [
 			{
+				"caseStudy": "muraryu",
 				"demo": "Na żywo",
 				"github": "",
 				"link": "https://muraryu.com",
-				"src": "/images/screenshots/muraryu.webp",
+				"src": "/images/screenshots/muraryu-card.webp",
+				"srcDark": "/images/screenshots/muraryu-card-dark.webp",
 				"summary": "MuraRyu to nowa firma zarządzająca wspólnotami mieszkaniowymi.",
 				"title": "muraRyu"
 			},
@@ -304,6 +335,7 @@
 				"title": "victó's art gallery"
 			},
 			{
+				"caseStudy": "insurbia",
 				"demo": "Na żywo",
 				"github": "",
 				"link": "https://insurbia.com",

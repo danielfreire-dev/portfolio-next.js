@@ -1,0 +1,175 @@
+{
+	"approach": [
+		{
+			"text": "Ohne jeden Ausgangspunkt habe ich zuerst das Logo und die visuelle Identität gestaltet und dann die Texte geschrieben. Klar, ruhig und konkret: So soll jemand klingen, der das Geld Ihres Hauses verwaltet.",
+			"title": "Eine Marke vor der Website"
+		},
+		{
+			"text": "Hausverwaltungen sind nicht gerade für ihre Websites bekannt. Ein klares Layout, viel Weißraum, schlichte Linienillustrationen und ein helles oder dunkles Theme, das sich nach dem Gerät der Besucher richtet, ließen MuraRyu vom ersten Tag an etabliert wirken.",
+			"title": "Ein frisches, modernes Design"
+		},
+		{
+			"text": "Das Kontaktformular fragt nach der Adresse des Gebäudes und der Anzahl der Einheiten. Dieses eine zusätzliche Feld verrät dem Kunden den Umfang des Auftrags, bevor er zurückruft.",
+			"title": "Ein Formular, das Anfragen qualifiziert"
+		},
+		{
+			"text": "Wer eine Hausverwaltung sucht, sucht nach Gegend. Jede Landingpage hat eigene Texte über die Gegend und darüber, was die Verwaltung eines Gebäudes dort bedeutet, dazu Links zu benachbarten Gegenden. Sie helfen Suchmaschinen und zeigen Besuchern, dass MuraRyu in der Nähe ist.",
+			"title": "Dutzende lokale Landingpages"
+		},
+		{
+			"text": "Die Seite läuft im Netzwerk von Cloudflare: zuverlässig, sicher und schnell, egal wo die Besucher sind. Da sie ohnehin dort lag, war Cloudflare Turnstile der naheliegende Weg, Bots aus dem Formular fernzuhalten, ohne Menschen Rätsel lösen zu lassen.",
+			"title": "Gehostet bei Cloudflare"
+		},
+		{
+			"text": "Die Analyse startet mit verweigerter Einwilligung und wird erst aktiv, wenn Besucher im Cookie-Banner zustimmen.",
+			"title": "Datenschutz als Standard"
+		}
+	],
+	"brief": [
+		"MuraRyu kam als brandneue Hausverwaltung zu mir. Kein Logo, keine Website, keine Texte, keine Fotos. Nur ein Unternehmen, das von denen ernst genommen werden musste, die Gebäude verwalten, und von denen, die darin wohnen.",
+		"Das Ziel war leicht gesagt und schwer umgesetzt: Besucher in Angebotsanfragen verwandeln. Wer ein Gebäude verwaltet oder darin wohnt, sollte auf der Seite landen, verstehen, was MuraRyu macht, Vertrauen fassen und ein Angebot anfragen.",
+		"Ich habe alles übernommen: die Marke, die Texte, das Design, die Entwicklung, die SEO und den Betrieb nach dem Launch."
+	],
+	"build": {
+		"body": [
+			"Unter der Haube ist es eine Next.js-Seite, gestaltet mit Tailwind CSS und über OpenNext auf Cloudflare Workers ausgeliefert. Die Seiten werden vorab gerendert, sodass Besucher statisches HTML von der Edge bekommen und der Server erst dann wirklich arbeitet, wenn jemand das Formular abschickt.",
+			"Das Formular geht an eine Server Action. Sie prüft das Turnstile-Token, bereinigt und validiert jedes Feld und verschickt dann über Resend zwei E-Mails: eine Benachrichtigung über die Anfrage an MuraRyu mit allem, was für den Rückruf nötig ist, und eine Bestätigung an die Besucher, damit sie wissen, dass ihre Nachricht angekommen ist.",
+			"Jede lokale Seite enthält strukturierte Daten, die die Leistung und das abgedeckte Gebiet beschreiben. Zusammen mit der Sitemap und den Metadaten jeder Seite sagt das Suchmaschinen genau, worum es auf jeder Seite geht."
+		],
+		"stack": [
+			{
+				"name": "Next.js",
+				"role": "Vorab gerenderte Seiten und die Server Action des Formulars"
+			},
+			{
+				"name": "Tailwind CSS",
+				"role": "Styling, inklusive hellem und dunklem Theme"
+			},
+			{
+				"name": "Cloudflare Workers + OpenNext",
+				"role": "Hosting an der Edge"
+			},
+			{
+				"name": "Cloudflare Turnstile",
+				"role": "Bot-Schutz für das Kontaktformular"
+			},
+			{
+				"name": "Resend + React Email",
+				"role": "Benachrichtigung über Anfragen und Bestätigungs-E-Mail an Besucher"
+			},
+			{
+				"name": "Google Analytics 4",
+				"role": "Traffic-Auswertung, nur nach Cookie-Einwilligung"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Jede Stunde musste in etwas fließen, das Besucher bemerken oder Suchmaschinen belohnen, und die laufenden Kosten mussten nahe null bleiben.",
+			"title": "Ein kleines Budget"
+		},
+		{
+			"text": "Ein neues Unternehmen wird ohne Website nicht gefunden. Die erste Version musste schnell online gehen und sich nach dem Launch weiter verbessern.",
+			"title": "Eine Deadline"
+		},
+		{
+			"text": "Der Kunde führt ein Unternehmen, keine Website. Ich würde sie betreuen, also musste sie einfach zu aktualisieren und schwer kaputtzumachen sein.",
+			"title": "Jemand muss sie pflegen"
+		}
+	],
+	"hero": {
+		"alt": "Bereich der MuraRyu-Website über Hausverwaltung mit Exzellenz und Transparenz, neben einer Linienillustration eines Gebäudes",
+		"height": 828,
+		"src": "/images/screenshots/case-studies/muraryu/hero.webp",
+		"srcDark": "/images/screenshots/case-studies/muraryu/hero-dark.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Besucher beurteilen ein Unternehmen, von dem sie noch nie gehört haben, in Sekunden. Anfangs haben Marke, Texte und Design mehr für MuraRyu getan, als es jedes Feature gekonnt hätte.",
+			"title": "Ein neues Unternehmen braucht Glaubwürdigkeit vor Features"
+		},
+		{
+			"text": "Den Ortsnamen in einer Vorlage auszutauschen ist einfach und sinnlos. Jede Seite verdient ihren Platz mit Texten, die für genau diese Gegend geschrieben sind.",
+			"title": "Lokale SEO-Seiten brauchen echte, eigenständige Inhalte"
+		},
+		{
+			"text": "Die Frage nach der Anzahl der Einheiten kostet Besucher ein paar Sekunden und filtert reine Neugier heraus, bevor jemand zum Telefon greift.",
+			"title": "Anfragen direkt im Formular qualifizieren"
+		}
+	],
+	"meta": {
+		"client": "MuraRyu",
+		"role": "Entwicklung, SEO und Wartung",
+		"stack": [
+			"Next.js",
+			"Tailwind CSS",
+			"Cloudflare",
+			"Resend"
+		],
+		"year": "2025"
+	},
+	"metrics": [
+		{
+			"label": "Performance (Desktop)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Performance (Mobil)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "93"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "Layout­verschiebung (CLS)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "0"
+		}
+	],
+	"outcome": {
+		"body": [
+			"MuraRyu ging etwa sechs Wochen nach dem ersten Commit online, mit einer Marke, einer Website und einem Kontaktformular, das vom ersten Tag an bereit für Angebotsanfragen war.",
+			"Ein Jahr später betreue ich die Seite immer noch. Seit dem Launch habe ich die lokalen Landingpages ergänzt, das Formular verfeinert, mehrere Runden SEO-Verbesserungen umgesetzt und den Stack aktuell gehalten. Die Zahlen oben sind das, was Lighthouse heute auf der Live-Seite misst."
+		],
+		"screenshots": [
+			{
+				"alt": "Leistungsbereich von MuraRyu mit sechs Leistungen, jeweils mit Symbol und kurzer Beschreibung",
+				"caption": "Die Leistungsübersicht auf dem Desktop.",
+				"device": "desktop",
+				"height": 1118,
+				"src": "/images/screenshots/case-studies/muraryu/services-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/services-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Kontaktformular von MuraRyu mit Feldern für Name, E-Mail, Telefon, Adresse des Gebäudes, Anzahl der Einheiten und Nachricht",
+				"caption": "Das Formular fragt nach der Anzahl der Einheiten, also kommt jede Anfrage gleich mit dem Umfang des Auftrags.",
+				"device": "desktop",
+				"height": 1210,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Das Kontaktformular von MuraRyu auf einem Samsung Galaxy S25 Ultra",
+				"caption": "Dasselbe Formular auf einem Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1900,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-mobile.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-mobile-dark.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Wie ich für MuraRyu, eine neue Hausverwaltung, die Marke entwickelt, die Texte geschrieben und eine schnelle, suchmaschinenfreundliche Website gebaut habe – und warum ich sie bis heute betreue.",
+		"title": "Fallstudie MuraRyu: Marke und Website für eine Hausverwaltung"
+	},
+	"tagline": "Eine Marke, eine Website und ein Kontaktformular für eine Hausverwaltung, die bei null angefangen hat.",
+	"title": "MuraRyu"
+}

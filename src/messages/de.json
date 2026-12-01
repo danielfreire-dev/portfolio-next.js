@@ -14,6 +14,35 @@
 	"breadcrumbs": {
 		"home": "Startseite"
 	},
+	"caseStudy": {
+		"approach": "Vorgehen und Entscheidungen",
+		"backToPortfolio": "Portfolio",
+		"brief": "Die Aufgabe",
+		"build": "So ist es gebaut",
+		"client": "Kunde",
+		"constraints": "Rahmenbedingungen",
+		"diagrams": {
+			"muraryu": {
+				"title": "Wie eine Kontaktanfrage durch die muraRyu-Website läuft",
+				"visitor": "Besucher",
+				"pages": "Statische Seiten",
+				"form": "Kontaktformular",
+				"verify": "Bot-Prüfung",
+				"lead": "Benachrichtigung über Anfrage",
+				"confirmation": "Bestätigungs-E-Mail"
+			}
+		},
+		"faq": "Häufige Fragen",
+		"lessons": "Erkenntnisse",
+		"link": "Fallstudie",
+		"liveSite": "Website ansehen",
+		"metrics": "In Zahlen",
+		"outcome": "Ergebnis",
+		"readTime": "{minutes} Min. Lesezeit",
+		"role": "Rolle",
+		"stack": "Technologien",
+		"year": "Jahr"
+	},
 	"contact": {
 		"btn": "Nachricht senden",
 		"email": "E-Mail",
@@ -288,10 +317,12 @@
 		"projects-title": "Projekte",
 		"websites": [
 			{
+				"caseStudy": "muraryu",
 				"demo": "Live",
 				"github": "",
 				"link": "https://muraryu.com",
-				"src": "/images/screenshots/muraryu.webp",
+				"src": "/images/screenshots/muraryu-card.webp",
+				"srcDark": "/images/screenshots/muraryu-card-dark.webp",
 				"summary": "MuraRyu ist ein neues Unternehmen für Hausverwaltung.",
 				"title": "muraRyu"
 			},
@@ -304,6 +335,7 @@
 				"title": "victó's art gallery"
 			},
 			{
+				"caseStudy": "insurbia",
 				"demo": "Live",
 				"github": "",
 				"link": "https://insurbia.com",

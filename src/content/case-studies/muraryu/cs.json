@@ -1,0 +1,175 @@
+{
+	"approach": [
+		{
+			"text": "Nebylo z čeho vycházet, a tak jsem nejdřív navrhl logo a vizuální identitu a pak napsal texty. Jasné, klidné a konkrétní: přesně tak má znít někdo, kdo spravuje peníze vašeho domu.",
+			"title": "Značka dřív než web"
+		},
+		{
+			"text": "Správa bytových domů není obor proslulý dobrými weby. Čisté rozvržení, hodně volného prostoru, jednoduché liniové ilustrace a světlý nebo tmavý motiv podle zařízení návštěvníka dodaly MuraRyu od prvního dne dojem zavedené firmy.",
+			"title": "Svěží, moderní design"
+		},
+		{
+			"text": "Kontaktní formulář se ptá na adresu domu a počet jednotek. Toto jediné pole navíc klientovi prozradí rozsah zakázky ještě předtím, než zavolá zpět.",
+			"title": "Formulář, který třídí poptávky"
+		},
+		{
+			"text": "Lidé hledají správce domu podle lokality. Každá vstupní stránka má vlastní text o dané lokalitě a o tom, co tam správa domu obnáší, a k tomu odkazy na sousední lokality. Pomáhají vyhledávačům a návštěvníkům ukazují, že MuraRyu je nablízku.",
+			"title": "Desítky lokálních vstupních stránek"
+		},
+		{
+			"text": "Web běží v síti Cloudflare: spolehlivě, bezpečně a rychle, ať je návštěvník kdekoli. Když už tam byl, Cloudflare Turnstile byl přirozený způsob, jak udržet boty mimo formulář a nenutit lidi luštit hádanky.",
+			"title": "Hosting na Cloudflare"
+		},
+		{
+			"text": "Analytika startuje s odmítnutým souhlasem a zapne se až poté, co návštěvník souhlasí v cookie liště.",
+			"title": "Soukromí jako výchozí stav"
+		}
+	],
+	"brief": [
+		"MuraRyu za mnou přišla jako zbrusu nová firma pro správu bytových domů. Žádné logo, žádný web, žádné texty, žádné fotky. Jen firma, kterou museli brát vážně ti, kdo domy spravují, i ti, kdo v nich bydlí.",
+		"Cíl se dal snadno vyslovit, ale hůř splnit: proměnit návštěvníky v poptávky. Kdo spravuje dům nebo v něm bydlí, měl přijít na web, pochopit, co MuraRyu dělá, získat důvěru a požádat o nabídku.",
+		"Vzal jsem si na starost všechno: značku, texty, design, vývoj, SEO i provoz po spuštění."
+	],
+	"build": {
+		"body": [
+			"Pod kapotou je to web v Next.js stylovaný pomocí Tailwind CSS a nasazený na Cloudflare Workers přes OpenNext. Stránky jsou předem vyrenderované, takže návštěvníci dostávají statické HTML z edge a server doopravdy pracuje, až když někdo odešle formulář.",
+			"Formulář se odesílá do server action. Ta ověří token Turnstile, očistí a zvaliduje každé pole a pak přes Resend pošle dva e-maily: upozornění na poptávku pro MuraRyu se vším, co potřebují ke zpětnému zavolání, a potvrzení pro návštěvníka, aby věděl, že zpráva dorazila.",
+			"Každá lokální stránka obsahuje strukturovaná data popisující službu a oblast, kterou pokrývá. Spolu se sitemapou a metadaty jednotlivých stránek to vyhledávačům přesně říká, o čem každá stránka je."
+		],
+		"stack": [
+			{
+				"name": "Next.js",
+				"role": "Předem vyrenderované stránky a server action formuláře"
+			},
+			{
+				"name": "Tailwind CSS",
+				"role": "Styly včetně světlého a tmavého motivu"
+			},
+			{
+				"name": "Cloudflare Workers + OpenNext",
+				"role": "Hosting na edge"
+			},
+			{
+				"name": "Cloudflare Turnstile",
+				"role": "Ochrana kontaktního formuláře před boty"
+			},
+			{
+				"name": "Resend + React Email",
+				"role": "Upozornění na poptávku a potvrzovací e-mail pro návštěvníka"
+			},
+			{
+				"name": "Google Analytics 4",
+				"role": "Statistiky návštěvnosti, jen po souhlasu s cookies"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Každá hodina musela jít do něčeho, čeho si všimne návštěvník nebo co ocení vyhledávač, a provozní náklady musely zůstat skoro nulové.",
+			"title": "Malý rozpočet"
+		},
+		{
+			"text": "Novou firmu bez webu nikdo nenajde. První verze musela rychle do ostrého provozu a po spuštění se dál zlepšovat.",
+			"title": "Termín"
+		},
+		{
+			"text": "Klient vede firmu, ne web. Starat se o něj budu já, takže musel být snadno upravitelný a těžko rozbitelný.",
+			"title": "Někdo se o to musí starat"
+		}
+	],
+	"hero": {
+		"alt": "Sekce webu MuraRyu o správě bytových domů s důrazem na kvalitu a transparentnost, vedle liniové ilustrace budovy",
+		"height": 828,
+		"src": "/images/screenshots/case-studies/muraryu/hero.webp",
+		"srcDark": "/images/screenshots/case-studies/muraryu/hero-dark.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Návštěvníci posoudí neznámou firmu během pár vteřin. Na začátku udělaly značka, texty a design pro MuraRyu víc, než by dokázala jakákoli funkce.",
+			"title": "Nová firma potřebuje důvěryhodnost dřív než funkce"
+		},
+		{
+			"text": "Vyměnit název místa v šabloně je snadné a zbytečné. Každá stránka si své místo zaslouží textem napsaným pro danou lokalitu.",
+			"title": "Lokální SEO stránky potřebují skutečný, odlišný obsah"
+		},
+		{
+			"text": "Otázka na počet jednotek stojí návštěvníka pár vteřin a odfiltruje pouhé zvědavce dřív, než někdo zvedne telefon.",
+			"title": "Třiďte poptávky už ve formuláři"
+		}
+	],
+	"meta": {
+		"client": "MuraRyu",
+		"role": "Vývoj, SEO a údržba",
+		"stack": [
+			"Next.js",
+			"Tailwind CSS",
+			"Cloudflare",
+			"Resend"
+		],
+		"year": "2025"
+	},
+	"metrics": [
+		{
+			"label": "Výkon (desktop)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Výkon (mobil)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "93"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "Posun rozvržení (CLS)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "0"
+		}
+	],
+	"outcome": {
+		"body": [
+			"MuraRyu se spustila zhruba šest týdnů po prvním commitu, se značkou, webem a kontaktním formulářem připraveným přijímat poptávky od prvního dne.",
+			"Po roce se o web pořád starám. Od spuštění jsem přidal lokální vstupní stránky, vyladil formulář, udělal několik kol vylepšení SEO a průběžně aktualizoval celý stack. Čísla nahoře jsou to, co dnes Lighthouse naměří na ostrém webu."
+		],
+		"screenshots": [
+			{
+				"alt": "Sekce služeb MuraRyu se šesti službami, každá s ikonou a krátkým popisem",
+				"caption": "Přehled služeb na desktopu.",
+				"device": "desktop",
+				"height": 1118,
+				"src": "/images/screenshots/case-studies/muraryu/services-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/services-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Kontaktní formulář MuraRyu s poli pro jméno, e-mail, telefon, adresu domu, počet jednotek a zprávu",
+				"caption": "Formulář se ptá na počet jednotek, takže každá poptávka rovnou nese rozsah zakázky.",
+				"device": "desktop",
+				"height": 1210,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Kontaktní formulář MuraRyu na Samsungu Galaxy S25 Ultra",
+				"caption": "Stejný formulář na Samsungu Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1900,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-mobile.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-mobile-dark.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Jak jsem pro MuraRyu, novou firmu pro správu bytových domů, vytvořil značku, napsal texty a postavil rychlý web připravený pro vyhledávače, a proč se o něj dodnes starám.",
+		"title": "Případová studie MuraRyu: značka a web pro správu bytových domů"
+	},
+	"tagline": "Značka, web a kontaktní formulář pro firmu spravující bytové domy, která začínala od nuly.",
+	"title": "MuraRyu"
+}

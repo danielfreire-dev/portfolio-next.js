@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "Ich habe das Logo gestaltet und die Texte auf Englisch geschrieben, der einen Sprache, die ein weltweites Team und ein weltweites Publikum teilen.",
+			"title": "Ein Logo und eine Stimme"
+		},
+		{
+			"text": "Architektur ist visuell, also füllen die Fotos den ganzen Bildschirm. Jeder Bereich hat sein eigenes Hintergrundfoto, und die Fotos blenden ineinander über, während man sich durch die Seite bewegt.",
+			"title": "Die Arbeit sprechen lassen"
+		},
+		{
+			"text": "Intro, Über uns, Projekte und Kontakt liegen auf einer einzigen Seite. Der Wechsel zwischen ihnen ist eine kurze Überblendung, ohne Neuladen.",
+			"title": "Eine Seite, vier Räume"
+		},
+		{
+			"text": "Der Projektbereich ist ein Karussell aus Vorschaubildern. Ein Klick öffnet das Foto in voller Auflösung in einer Lightbox, die erst lädt, wenn jemand es wirklich sehen will.",
+			"title": "Eine Galerie zum Stöbern"
+		},
+		{
+			"text": "Ein einziges Kontaktformular erreicht das ganze Kollektiv. Ein Formulardienst stellt die Nachrichten zu, es gibt also keinen Server zu betreiben, und Besucher stimmen vor dem Absenden der Datenschutzerklärung zu.",
+			"title": "Eine Haustür"
+		},
+		{
+			"text": "Reines HTML, CSS und JavaScript auf Cloudflare Pages: nichts zu patchen, keine Datenbank und ein Hosting, das fast nichts kostet.",
+			"title": "Bewusst statisch"
+		}
+	],
+	"brief": [
+		"Insurbia ist ein Kollektiv aus sieben Architektinnen und Architekten in sieben Ländern. Sie hatten Projekte und Fotos, aber keinen Ort, um sie zu zeigen, und keine zentrale Stelle, über die Kunden das ganze Team erreichen konnten.",
+		"Sie brauchten eine Website, die ihre Arbeit zeigt, erklärt, wer sie sind, und potenziellen Kunden einen Weg zur Kontaktaufnahme bietet, egal wo diese Kunden gerade sind.",
+		"Ich habe das Logo gestaltet, die Texte geschrieben, die Seite gebaut, und ich betreue sie bis heute."
+	],
+	"build": {
+		"body": [
+			"Die Seite ist statisch: handgeschriebenes HTML, CSS und JavaScript, direkt aus Git auf Cloudflare Pages ausgeliefert. Jeder Push veröffentlicht zuerst eine Vorschau, sodass Änderungen im echten Netzwerk geprüft werden können, bevor sie live gehen.",
+			"Suchmaschinen bekommen eine Sitemap, eine robots-Datei und saubere Metadaten, und die Seite ist in der Google Search Console und bei Bing registriert. Eine Datenschutzseite und ein Cookie-Banner decken die rechtliche Seite ab."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "Die gesamte Seite, ohne Build-Schritt"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting mit Vorschau-Deploys aus Git"
+			},
+			{
+				"name": "Fabform",
+				"role": "Zustellung des Kontaktformulars"
+			},
+			{
+				"name": "Google Search Console & Bing",
+				"role": "Indexierung und Such-Monitoring"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Jede Entscheidung brauchte die Freigabe eines Teams über mehrere Zeitzonen hinweg, also dauerte jede Feedbackrunde Tage statt Stunden.",
+			"title": "Sieben Menschen, sieben Länder"
+		},
+		{
+			"text": "Fotos und Beschreibungen kamen von verschiedenen Leuten zu verschiedenen Zeiten. Das Design musste mit allem funktionieren, was eintraf.",
+			"title": "Inhalte von überall"
+		}
+	],
+	"hero": {
+		"alt": "Startseite von Insurbia: das Logo und eine Einleitung über einem bildschirmfüllenden Foto eines Gebäudes mit Holzlamellen an der Fassade",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/insurbia/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Vier Jahre später hat Insurbia nie einen Server-Patch oder ein Hosting-Upgrade gebraucht. Wartung hieß Verbesserungen, nicht Feuerwehreinsätze.",
+			"title": "Statische Seiten sind am günstigsten am Leben zu halten"
+		},
+		{
+			"text": "Die Fotos sind das Produkt und zugleich das Schwerste auf der Seite. Sie neu zu komprimieren hat die Seite um 93 % leichter gemacht, ohne sichtbaren Unterschied.",
+			"title": "Bei einem Foto-Portfolio ist das Bildgewicht das Performance-Budget"
+		},
+		{
+			"text": "Bei sieben Menschen in sieben Ländern wurde die Website zu dem einen Ort, an dem Kunden das ganze Kollektiv erreichen.",
+			"title": "Ein verteiltes Team braucht eine Haustür"
+		}
+	],
+	"meta": {
+		"client": "Insurbia",
+		"role": "Design, Entwicklung und Wartung",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Performance (Desktop)",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "96"
+		},
+		{
+			"label": "Performance (Mobil)",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Barrierefreiheit",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Insurbia ging im September 2022 online und läuft seitdem, ohne Neubau und ohne Server, der gepflegt werden müsste.",
+			"Ich betreue die Seite bis heute. Über die Jahre bedeutete das Verbesserungen für die Suche, Datenschutz-Updates und 2026 eine Visitenkarte für das Kollektiv. In diesem Jahr habe ich mir auch die Bilder noch einmal vorgenommen: Die Fotos neu zu komprimieren und ihnen Platz zu reservieren, hat die Seite von 4,6 MB auf 0,34 MB verkleinert, die Desktop-Performance von 78 auf 96 gehoben und die Layoutverschiebung beseitigt. Die Zahlen oben stammen von der Live-Seite nach dieser Arbeit."
+		],
+		"screenshots": [
+			{
+				"alt": "Der Projektbereich von Insurbia: ein Karussell aus Architekturfotos über einem bildschirmfüllenden Hintergrund",
+				"caption": "Die Projektgalerie. Fotos in voller Auflösung öffnen sich in einer Lightbox.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/insurbia/work-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Das Kontaktformular von Insurbia mit Feldern für Name, E-Mail und Nachricht und einem Kontrollkästchen für die Datenschutzerklärung",
+				"caption": "Ein Kontaktformular für das ganze Kollektiv.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/insurbia/contact-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Die Startseite von Insurbia auf einem Samsung Galaxy S25 Ultra",
+				"caption": "Die Startseite auf einem Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1782,
+				"src": "/images/screenshots/case-studies/insurbia/intro-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Wie ich die Website für Insurbia, ein Kollektiv aus sieben Architekten in sieben Ländern, gestaltet und gebaut habe – und warum sie vier Jahre später immer noch schnell und günstig im Betrieb ist.",
+		"title": "Fallstudie Insurbia: Website für ein internationales Architekturkollektiv"
+	},
+	"tagline": "Ein Zuhause im Netz für sieben Architekten in sieben Ländern.",
+	"title": "Insurbia"
+}

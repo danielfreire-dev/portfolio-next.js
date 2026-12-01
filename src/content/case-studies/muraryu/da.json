@@ -1,0 +1,175 @@
+{
+	"approach": [
+		{
+			"text": "Uden noget at bygge på designede jeg først logoet og den visuelle identitet og skrev derefter teksterne. Klare, rolige og konkrete: sådan vil man gerne have, at den, der håndterer ejendommens penge, lyder.",
+			"title": "Et brand før et website"
+		},
+		{
+			"text": "Ejendomsadministration er ikke en branche, der er kendt for sine websites. Et rent layout, masser af luft, enkle stregillustrationer og et lyst eller mørkt tema, der følger den besøgendes enhed, fik MuraRyu til at virke etableret fra dag ét.",
+			"title": "Et friskt, moderne design"
+		},
+		{
+			"text": "Kontaktformularen beder om ejendommens adresse og antallet af boligenheder. Det ene ekstra felt fortæller kunden, hvor stor opgaven er, før de ringer tilbage.",
+			"title": "En formular, der kvalificerer henvendelser"
+		},
+		{
+			"text": "Folk søger efter ejendomsadministration efter område. Hver landingsside har sin egen tekst om området og om, hvad det indebærer at administrere en ejendom der, plus links til nærliggende områder. De hjælper søgemaskinerne og viser de besøgende, at MuraRyu er tæt på.",
+			"title": "Snesevis af lokale landingssider"
+		},
+		{
+			"text": "Sitet kører på Cloudflares netværk: pålideligt, sikkert og hurtigt, uanset hvor den besøgende er. Da det allerede lå der, var Cloudflare Turnstile den naturlige måde at holde bots ude af formularen på uden at få folk til at løse gåder.",
+			"title": "Hostet på Cloudflare"
+		},
+		{
+			"text": "Statistik starter med samtykke afvist og slås først til, når den besøgende accepterer i cookiebanneret.",
+			"title": "Privatliv som standard"
+		}
+	],
+	"brief": [
+		"MuraRyu kom til mig som et helt nyt administrationsselskab for ejendomme. Intet logo, intet website, ingen tekster, ingen billeder. Bare en virksomhed, der skulle tages alvorligt af dem, der driver ejendomme, og dem, der bor i dem.",
+		"Målet var nemt at formulere og sværere at indfri: at gøre besøgende til tilbudsforespørgsler. Den, der driver en ejendom eller bor i den, skal lande på sitet, forstå, hvad MuraRyu laver, have tillid til det og bede om et tilbud.",
+		"Jeg tog mig af det hele: brandet, teksterne, designet, udviklingen, SEO’en og driften efter lanceringen."
+	],
+	"build": {
+		"body": [
+			"Under motorhjelmen er det et Next.js-site stylet med Tailwind CSS og udrullet til Cloudflare Workers via OpenNext. Siderne er forhåndsrenderede, så besøgende får statisk HTML fra edgen, og serveren laver først rigtigt arbejde, når nogen sender formularen.",
+			"Formularen sendes til en server action. Den tjekker Turnstile-tokenet, renser og validerer hvert felt og sender derefter to e-mails via Resend: en besked om henvendelsen til MuraRyu med alt, hvad de skal bruge for at ringe tilbage, og en bekræftelse til den besøgende, så de ved, at beskeden er kommet frem.",
+			"Hver lokal side indeholder strukturerede data, der beskriver ydelsen og det område, den dækker. Sammen med sitemappet og metadata for hver side fortæller det søgemaskinerne præcis, hvad hver side handler om."
+		],
+		"stack": [
+			{
+				"name": "Next.js",
+				"role": "Forhåndsrenderede sider og formularens server action"
+			},
+			{
+				"name": "Tailwind CSS",
+				"role": "Styling, inklusive det lyse og det mørke tema"
+			},
+			{
+				"name": "Cloudflare Workers + OpenNext",
+				"role": "Hosting på edgen"
+			},
+			{
+				"name": "Cloudflare Turnstile",
+				"role": "Bot-beskyttelse på kontaktformularen"
+			},
+			{
+				"name": "Resend + React Email",
+				"role": "Besked om henvendelser og bekræftelsesmail til den besøgende"
+			},
+			{
+				"name": "Google Analytics 4",
+				"role": "Trafikindsigt, kun efter cookiesamtykke"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Hver time skulle gå til noget, en besøgende ville bemærke, eller som en søgemaskine ville belønne, og driftsomkostningerne skulle holdes tæt på nul.",
+			"title": "Et lille budget"
+		},
+		{
+			"text": "En ny virksomhed kan ikke findes uden et website. Den første version skulle hurtigt i luften og fortsætte med at blive bedre efter lanceringen.",
+			"title": "En deadline"
+		},
+		{
+			"text": "Kunden driver en virksomhed, ikke et website. Det var mig, der skulle holde det kørende, så det skulle være nemt at opdatere og svært at ødelægge.",
+			"title": "Nogen skal vedligeholde det"
+		}
+	],
+	"hero": {
+		"alt": "Sektion på MuraRyus website om ejendomsadministration med kvalitet og gennemsigtighed ved siden af en stregtegning af en bygning",
+		"height": 828,
+		"src": "/images/screenshots/case-studies/muraryu/hero.webp",
+		"srcDark": "/images/screenshots/case-studies/muraryu/hero-dark.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Besøgende bedømmer en virksomhed, de aldrig har hørt om, på få sekunder. I starten gjorde brandet, teksterne og designet mere for MuraRyu, end nogen funktion kunne.",
+			"title": "En ny virksomhed har brug for troværdighed før funktioner"
+		},
+		{
+			"text": "At bytte stednavnet ud i en skabelon er nemt og meningsløst. Hver side gør sig fortjent til sin plads med tekst skrevet til netop det område.",
+			"title": "Lokale SEO-sider kræver ægte, forskelligt indhold"
+		},
+		{
+			"text": "At spørge om antallet af boligenheder koster den besøgende et par sekunder og frasorterer de nysgerrige, før nogen tager telefonen.",
+			"title": "Kvalificér henvendelser i selve formularen"
+		}
+	],
+	"meta": {
+		"client": "MuraRyu",
+		"role": "Udvikling, SEO og vedligeholdelse",
+		"stack": [
+			"Next.js",
+			"Tailwind CSS",
+			"Cloudflare",
+			"Resend"
+		],
+		"year": "2025"
+	},
+	"metrics": [
+		{
+			"label": "Ydeevne (desktop)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Ydeevne (mobil)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "93"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "Layoutforskydning (CLS)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "0"
+		}
+	],
+	"outcome": {
+		"body": [
+			"MuraRyu gik i luften cirka seks uger efter det første commit med et brand, et website og en kontaktformular, der var klar til at tage imod tilbudsforespørgsler fra dag ét.",
+			"Et år senere vedligeholder jeg det stadig. Siden lanceringen har jeg tilføjet de lokale landingssider, finpudset formularen, lavet flere runder SEO-forbedringer og holdt teknologistakken opdateret. Tallene øverst er det, Lighthouse måler på det live site i dag."
+		],
+		"screenshots": [
+			{
+				"alt": "MuraRyus ydelsessektion med seks ydelser, hver med et ikon og en kort beskrivelse",
+				"caption": "Oversigten over ydelser på desktop.",
+				"device": "desktop",
+				"height": 1118,
+				"src": "/images/screenshots/case-studies/muraryu/services-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/services-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "MuraRyus kontaktformular med felter til navn, e-mail, telefon, ejendommens adresse, antal boligenheder og besked",
+				"caption": "Kontaktformularen spørger om antallet af boligenheder, så hver forespørgsel kommer med opgavens størrelse.",
+				"device": "desktop",
+				"height": 1210,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "MuraRyus kontaktformular på en Samsung Galaxy S25 Ultra",
+				"caption": "Den samme formular på en Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1900,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-mobile.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-mobile-dark.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Sådan skabte jeg brandet, skrev teksterne og byggede et hurtigt, søgemaskinevenligt website til MuraRyu, et nyt administrationsselskab for ejendomme, og hvorfor jeg stadig vedligeholder det.",
+		"title": "MuraRyu-casestudie: brand og website til et administrationsselskab"
+	},
+	"tagline": "Et brand, et website og en kontaktformular til et administrationsselskab for ejendomme, der startede fra nul.",
+	"title": "MuraRyu"
+}

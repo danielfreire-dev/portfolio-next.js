@@ -1,0 +1,175 @@
+{
+	"approach": [
+		{
+			"text": "Nie mając punktu wyjścia, najpierw zaprojektowałem logo i identyfikację wizualną, a potem napisałem teksty. Jasne, spokojne i konkretne: tak powinien brzmieć ktoś, kto zarządza pieniędzmi twojego budynku.",
+			"title": "Marka przed stroną"
+		},
+		{
+			"text": "Zarządzanie nieruchomościami to nie branża słynąca z dobrych stron. Czysty układ, dużo wolnej przestrzeni, proste ilustracje liniowe oraz jasny lub ciemny motyw dopasowany do urządzenia odwiedzającego sprawiły, że MuraRyu od pierwszego dnia wyglądało na firmę z doświadczeniem.",
+			"title": "Świeży, nowoczesny design"
+		},
+		{
+			"text": "Formularz kontaktowy pyta o adres budynku i liczbę lokali. To jedno dodatkowe pole mówi klientowi, jak duże jest zlecenie, zanim oddzwoni.",
+			"title": "Formularz, który kwalifikuje zapytania"
+		},
+		{
+			"text": "Ludzie szukają zarządcy według okolicy. Każda strona docelowa ma własny tekst o danej okolicy i o tym, co oznacza tam zarządzanie budynkiem, a do tego linki do sąsiednich okolic. Pomagają wyszukiwarkom i pokazują odwiedzającym, że MuraRyu jest blisko.",
+			"title": "Dziesiątki lokalnych stron docelowych"
+		},
+		{
+			"text": "Strona działa w sieci Cloudflare: niezawodnie, bezpiecznie i szybko, niezależnie od tego, gdzie jest odwiedzający. Skoro już tam była, Cloudflare Turnstile był naturalnym sposobem na trzymanie botów z dala od formularza bez zmuszania ludzi do rozwiązywania łamigłówek.",
+			"title": "Hosting na Cloudflare"
+		},
+		{
+			"text": "Analityka startuje z odmową zgody i włącza się dopiero wtedy, gdy odwiedzający zaakceptuje ją w banerze cookies.",
+			"title": "Prywatność domyślnie"
+		}
+	],
+	"brief": [
+		"MuraRyu trafiło do mnie jako zupełnie nowa firma zarządzająca nieruchomościami mieszkalnymi. Bez logo, bez strony, bez tekstów, bez zdjęć. Tylko firma, którą musieli potraktować poważnie ci, którzy zarządzają budynkami, i ci, którzy w nich mieszkają.",
+		"Cel łatwo było nazwać, a trudniej osiągnąć: zamieniać odwiedzających w zapytania ofertowe. Ktoś, kto zarządza budynkiem albo w nim mieszka, ma wejść na stronę, zrozumieć, czym zajmuje się MuraRyu, zaufać firmie i poprosić o wycenę.",
+		"Wziąłem na siebie wszystko: markę, teksty, projekt, wdrożenie, SEO i utrzymanie po starcie."
+	],
+	"build": {
+		"body": [
+			"Pod spodem to strona w Next.js ostylowana Tailwind CSS i wdrożona na Cloudflare Workers przez OpenNext. Strony są renderowane z wyprzedzeniem, więc odwiedzający dostają statyczny HTML z edge, a serwer naprawdę pracuje dopiero wtedy, gdy ktoś wyśle formularz.",
+			"Formularz trafia do server action. Sprawdza ona token Turnstile, czyści i waliduje każde pole, a potem wysyła przez Resend dwa e-maile: powiadomienie o zgłoszeniu do MuraRyu ze wszystkim, czego potrzeba, by oddzwonić, oraz potwierdzenie dla odwiedzającego, żeby wiedział, że wiadomość dotarła.",
+			"Każda strona lokalna zawiera dane strukturalne opisujące usługę i obszar, który obejmuje. Razem z mapą strony i metadanymi każdej podstrony mówi to wyszukiwarkom dokładnie, czego dotyczy każda strona."
+		],
+		"stack": [
+			{
+				"name": "Next.js",
+				"role": "Strony renderowane z wyprzedzeniem i server action formularza"
+			},
+			{
+				"name": "Tailwind CSS",
+				"role": "Style, w tym jasny i ciemny motyw"
+			},
+			{
+				"name": "Cloudflare Workers + OpenNext",
+				"role": "Hosting na edge"
+			},
+			{
+				"name": "Cloudflare Turnstile",
+				"role": "Ochrona formularza kontaktowego przed botami"
+			},
+			{
+				"name": "Resend + React Email",
+				"role": "Powiadomienia o zgłoszeniach i e-mail z potwierdzeniem dla odwiedzającego"
+			},
+			{
+				"name": "Google Analytics 4",
+				"role": "Statystyki ruchu, tylko po zgodzie na cookies"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Każda godzina musiała iść na coś, co zauważy odwiedzający albo nagrodzi wyszukiwarka, a koszty utrzymania musiały być bliskie zeru.",
+			"title": "Niewielki budżet"
+		},
+		{
+			"text": "Nowej firmy nie da się znaleźć bez strony. Pierwsza wersja musiała szybko trafić do sieci i dalej się rozwijać po starcie.",
+			"title": "Termin"
+		},
+		{
+			"text": "Klient prowadzi firmę, a nie stronę internetową. To ja miałem ją utrzymywać, więc musiała być łatwa w aktualizacji i trudna do zepsucia.",
+			"title": "Ktoś musi to utrzymywać"
+		}
+	],
+	"hero": {
+		"alt": "Sekcja strony MuraRyu o zarządzaniu nieruchomościami z doskonałością i przejrzystością, obok liniowej ilustracji budynku",
+		"height": 828,
+		"src": "/images/screenshots/case-studies/muraryu/hero.webp",
+		"srcDark": "/images/screenshots/case-studies/muraryu/hero-dark.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Odwiedzający oceniają nieznaną firmę w kilka sekund. Na początku marka, teksty i design zrobiły dla MuraRyu więcej niż jakakolwiek funkcja.",
+			"title": "Nowa firma potrzebuje wiarygodności przed funkcjami"
+		},
+		{
+			"text": "Podmiana nazwy miejscowości w szablonie jest łatwa i bezcelowa. Każda strona zasługuje na swoje miejsce dzięki tekstowi napisanemu dla danej okolicy.",
+			"title": "Lokalne strony SEO potrzebują prawdziwych, unikalnych treści"
+		},
+		{
+			"text": "Pytanie o liczbę lokali kosztuje odwiedzającego kilka sekund i odsiewa zwykłych ciekawskich, zanim ktokolwiek podniesie słuchawkę.",
+			"title": "Kwalifikuj zapytania już w formularzu"
+		}
+	],
+	"meta": {
+		"client": "MuraRyu",
+		"role": "Rozwój, SEO i utrzymanie",
+		"stack": [
+			"Next.js",
+			"Tailwind CSS",
+			"Cloudflare",
+			"Resend"
+		],
+		"year": "2025"
+	},
+	"metrics": [
+		{
+			"label": "Wydajność (desktop)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Wydajność (mobile)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "93"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "Przesunięcie układu (CLS)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "0"
+		}
+	],
+	"outcome": {
+		"body": [
+			"MuraRyu wystartowało około sześciu tygodni po pierwszym commicie, z marką, stroną i formularzem kontaktowym gotowym na zapytania ofertowe od pierwszego dnia.",
+			"Rok później nadal ją utrzymuję. Od startu dodałem lokalne strony docelowe, dopracowałem formularz, przeprowadziłem kilka rund usprawnień SEO i dbałem o aktualność całego stosu technologicznego. Liczby na górze to wyniki, które Lighthouse mierzy dziś na działającej stronie."
+		],
+		"screenshots": [
+			{
+				"alt": "Sekcja usług MuraRyu z sześcioma usługami, każda z ikoną i krótkim opisem",
+				"caption": "Przegląd usług na desktopie.",
+				"device": "desktop",
+				"height": 1118,
+				"src": "/images/screenshots/case-studies/muraryu/services-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/services-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Formularz kontaktowy MuraRyu z polami na imię i nazwisko, e-mail, telefon, adres budynku, liczbę lokali i wiadomość",
+				"caption": "Formularz pyta o liczbę lokali, więc każde zapytanie przychodzi już z wielkością zlecenia.",
+				"device": "desktop",
+				"height": 1210,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Formularz kontaktowy MuraRyu na Samsungu Galaxy S25 Ultra",
+				"caption": "Ten sam formularz na Samsungu Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1900,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-mobile.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-mobile-dark.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Jak stworzyłem markę, napisałem teksty i zbudowałem szybką, przyjazną wyszukiwarkom stronę dla MuraRyu, nowej firmy zarządzającej nieruchomościami mieszkalnymi, i dlaczego nadal ją utrzymuję.",
+		"title": "Studium przypadku MuraRyu: marka i strona dla zarządcy nieruchomości"
+	},
+	"tagline": "Marka, strona internetowa i formularz kontaktowy dla firmy zarządzającej nieruchomościami, która zaczynała od zera.",
+	"title": "MuraRyu"
+}

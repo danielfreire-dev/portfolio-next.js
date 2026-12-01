@@ -30,6 +30,13 @@ export const routing = defineRouting({
 			de: "/portfolio",
 			cs: "/portfolio",
 		},
+		"/portfolio/[slug]": {
+			pt: "/portfolio/[slug]",
+			da: "/portfolio/[slug]",
+			pl: "/portfolio/[slug]",
+			de: "/portfolio/[slug]",
+			cs: "/portfolio/[slug]",
+		},
 		"/contact": {
 			pt: "/contactos",
 			da: "/kontakt",

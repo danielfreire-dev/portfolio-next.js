@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { toEnglishSlug, getLocalizedSlug, getAllLocalizedSlugs } from "./i18n/serviceSlugs";
+import { isCaseStudyVisible } from "./content/case-studies/registry";
 
 /**
  * Set of all localized "services" path segments (without leading slash).
@@ -86,6 +87,10 @@ const KNOWN_PATHS: Record<string, Set<string>> = Object.fromEntries(
 /**
  * Whether `/{locale}/{rest...}` matches a real page.
  *
+ * One segment must be a known (localized or internal) pathname.  Two
+ * segments must be a service detail (any locale's service slug; mismatches
+ * are redirected) or a case study visible in this environment.
+ *
  * @param locale - A supported locale (first URL segment).
  * @param rest   - The remaining URL segments.
  */
@@ -95,8 +100,17 @@ export function isKnownLocalizedPath(locale: string, rest: string[]): boolean {
 	const known = KNOWN_PATHS[locale];
 	if (!known) return false;
 	if (rest.length === 1) return known.has(`/${rest[0]}`);
-	if (rest.length === 2) return known.has(`/${rest[0]}`) && isServicesSegment(rest[0], locale) && ALL_SERVICE_SLUGS.has(rest[1]);
+	if (rest.length === 2) {
+		if (!known.has(`/${rest[0]}`)) return false;
+		if (isServicesSegment(rest[0], locale)) return ALL_SERVICE_SLUGS.has(rest[1]);
+		return isPortfolioSegment(rest[0], locale) && isCaseStudyVisible(rest[1]);
+	}
 	return false;
+}
+
+/** Whether `segment` is the portfolio listing path for `locale` (localized or internal key). */
+function isPortfolioSegment(segment: string, locale: string): boolean {
+	return segment === "portfolio" || `/${segment}` === localizedPath("/portfolio", locale);
 }
 
 /** Whether `segment` is the services listing path for `locale` (localized or internal key). */

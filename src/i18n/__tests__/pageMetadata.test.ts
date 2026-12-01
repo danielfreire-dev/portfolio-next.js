@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { getPublishedCaseStudySlugs } from "@/content/case-studies/registry";
 import { buildPageMetadata, OG_LOCALES } from "@/i18n/pageMetadata";
 import { getCanonicalUrl } from "@/i18n/alternates";
 import sitemap from "@/app/sitemap";
@@ -68,7 +69,13 @@ describe("sitemap", () => {
 		expect(entries.every((e) => String(e.lastModified) <= `${today}T23:59:59.999Z`)).toBe(true);
 	});
 
-	it("lists 5 static pages and 4 services for each of the 6 locales", () => {
-		expect(entries).toHaveLength(6 * (5 + 4));
+	it("lists 5 static pages, 4 services and every published case study for each of the 6 locales", () => {
+		expect(entries).toHaveLength(6 * (5 + 4 + getPublishedCaseStudySlugs().length));
+	});
+
+	it("includes each published case study in every locale", () => {
+		for (const slug of getPublishedCaseStudySlugs()) {
+			expect(entries.filter((e) => e.url.endsWith(`/portfolio/${slug}`))).toHaveLength(6);
+		}
 	});
 });
