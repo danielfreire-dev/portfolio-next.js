@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "Strona główna zaczyna się krótką, bezgłośną pętlą wideo z rysującą dłonią, która mówi o tej twórczości więcej niż jakikolwiek nagłówek.",
+			"title": "Na start: artysta przy pracy"
+		},
+		{
+			"text": "65 prac na jednej ścianie to dużo. Odwiedzający mogą jednym kliknięciem zawęzić galerię do grafitu, węgla, oleju, pasteli olejnych lub kredek.",
+			"title": "Filtrowanie według techniki"
+		},
+		{
+			"text": "Galeria pokazuje lekkie miniatury. Po kliknięciu obraz w pełnym rozmiarze otwiera się w lightboxie i pobiera się dopiero wtedy, gdy ktoś chce go zobaczyć.",
+			"title": "Pełny rozmiar na żądanie"
+		},
+		{
+			"text": "Artysta chce sprzedawać swoje prace, więc krótki formularz pozwala każdemu zapytać o zakup pracy, z polem zgody na politykę prywatności przed wysłaniem.",
+			"title": "Sposób na zakup"
+		},
+		{
+			"text": "Czysty HTML, CSS i JavaScript na Cloudflare Pages: bez serwera, bez bazy danych i bez niczego do łatania.",
+			"title": "Statyczna z rozmysłem"
+		},
+		{
+			"text": "Sekcja O artyście dziękuje nauczycielom, którzy nauczyli go rysować i malować olejem. To drobny szczegół, ważny dla osoby, o której jest ta strona.",
+			"title": "Uznanie, gdzie się należy"
+		}
+	],
+	"brief": [
+		"Victó rysuje i maluje: grafitem, węglem, olejem, pastelami olejnymi i kredkami. Prace żyły w szkicownikach, na ścianach i na zdjęciach w telefonie, bez miejsca, gdzie można zobaczyć je wszystkie razem.",
+		"To był prezent, a nie płatny projekt. Zadanie było proste: dać tym pracom dom, w którym każdy może je obejrzeć, i dać kupującym sposób, by zapytać o konkretną pracę.",
+		"Zaprojektowałem i zbudowałem stronę i nadal ją aktualizuję, gdy pojawiają się nowe prace."
+	],
+	"build": {
+		"body": [
+			"Strona to ręcznie pisany HTML, CSS i JavaScript, wdrażany na Cloudflare Pages z Gita. Dodanie nowej pracy to dodanie obrazu, miniatury i wpisu w galerii, a potem push.",
+			"Dane strukturalne łączą stronę z Instagramem i Pinterestem artysty, nagłówki cache przyspieszają kolejne wizyty, a przekierowania sprawiają, że stare linki do obrazów działają po zmianie nazw plików."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "Cała strona, bez etapu budowania"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting, nagłówki cache i przekierowania"
+			},
+			{
+				"name": "FormSubmit",
+				"role": "Dostarczanie formularza kontaktowego"
+			},
+			{
+				"name": "Dane strukturalne",
+				"role": "Łączy stronę z profilami artysty w mediach społecznościowych dla wyszukiwarek"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Nowe prace, nowe zdjęcia i każda zmiana przechodzą przeze mnie, więc aktualizacja strony musiała pozostać szybka i bezpieczna.",
+			"title": "Artysta nie dotyka kodu"
+		},
+		{
+			"text": "Strona mówi do odbiorców artysty w jego własnym języku, od nawigacji po politykę prywatności.",
+			"title": "W języku artysty"
+		}
+	],
+	"hero": {
+		"alt": "Strona główna Victó: imię artysty na tle wideo z dłonią rysującą ołówkiem",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/victo/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Galeria nie potrzebuje frameworka. Siatka, filtr i lightbox dobrze pokazują 65 prac, a niewiele może się w nich zepsuć.",
+			"title": "Czasem podstawy wystarczą"
+		},
+		{
+			"text": "Artysta maluje, a ja aktualizuję. Strona, która zmienia się co kilka miesięcy, potrzebuje jasnej ścieżki dla nowych prac, nawet jeśli tą ścieżką jest wiadomość do mnie.",
+			"title": "Ktoś musi odpowiadać za aktualizacje"
+		},
+		{
+			"text": "Zmiana nazw obrazów uporządkowała stronę, a przekierowania sprawiają, że linki udostępnione już w mediach społecznościowych i w wyszukiwarce grafik nadal prowadzą do właściwego obrazu.",
+			"title": "Dbaj o działanie starych linków"
+		}
+	],
+	"meta": {
+		"client": "Victó",
+		"role": "Projekt, rozwój i utrzymanie",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Wydajność (desktop)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "99"
+		},
+		{
+			"label": "Wydajność (mobile)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "97"
+		},
+		{
+			"label": "Dostępność",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "95"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Strona działa od 2022 roku i rośnie razem z twórczością: co jakiś czas dochodzą nowe prace, ostatnio w 2026 roku.",
+			"W tym roku dostała też aktualizację poprawiającą wydajność. Odświeżyłem galerię, ponownie skompresowałem obrazy i nadałem każdemu stałe wymiary, zmieniłem nazwy plików z przekierowaniami, żeby stare linki dalej działały, dodałem cache i przeniosłem politykę prywatności na stronę. Strona zeszła z 19,3 MB do 3,4 MB, wydajność na urządzeniach mobilnych wzrosła z 71 do 97, dostępność z 83 do 95, a SEO z 92 do 100. Liczby na górze pochodzą z działającej strony po tej aktualizacji."
+		],
+		"screenshots": [
+			{
+				"alt": "Galeria Victó z filtrem rysunków grafitem: parowóz, byk i koń",
+				"caption": "Galeria z filtrem rysunków grafitem.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/victo/gallery-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Formularz kontaktowy Victó do zakupu pracy z polami na imię, e-mail i wiadomość oraz polem akceptacji polityki prywatności",
+				"caption": "Formularz do zakupu pracy.",
+				"device": "desktop",
+				"height": 334,
+				"src": "/images/screenshots/case-studies/victo/contact-form.webp",
+				"width": 635
+			},
+			{
+				"alt": "Strona główna Victó na Samsungu Galaxy S25 Ultra",
+				"caption": "Strona główna na Samsungu Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 888,
+				"src": "/images/screenshots/case-studies/victo/hero-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Jak w prezencie zbudowałem galerię online dla artysty Victó: 65 rysunków i obrazów z filtrami według techniki i na sprzedaż, stale aktualizowaną i niedawno ponad pięciokrotnie lżejszą.",
+		"title": "Studium przypadku Victó: galeria online z pracami artysty"
+	},
+	"tagline": "Galeria rysunków i obrazów artysty, zbudowana w prezencie.",
+	"title": "Victó"
+}

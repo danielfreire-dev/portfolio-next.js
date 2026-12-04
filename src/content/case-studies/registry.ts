@@ -5,7 +5,7 @@
  * locale (the content test enforces this).  Slugs are proper names, so they
  * are identical in every locale.
  */
-export const CASE_STUDY_SLUGS = ["muraryu", "insurbia"] as const;
+export const CASE_STUDY_SLUGS = ["muraryu", "insurbia", "victo"] as const;
 
 /** Union type derived from the slug list. */
 export type CaseStudySlug = (typeof CASE_STUDY_SLUGS)[number];
@@ -42,6 +42,13 @@ export const CASE_STUDIES: Record<CaseStudySlug, CaseStudyEntry> = {
 		liveUrl: "https://insurbia.com",
 		datePublished: "2026-12-01T00:00:00.000Z",
 		dateModified: "2026-12-01T00:00:00.000Z",
+	},
+	victo: {
+		slug: "victo",
+		status: "published",
+		liveUrl: "https://victo.pages.dev",
+		datePublished: "2026-12-04T00:00:00.000Z",
+		dateModified: "2026-12-04T00:00:00.000Z",
 	},
 };
 

@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { countWords, loadCaseStudy, readingMinutes } from "@/content/case-studies/load";
+import { CASE_STUDY_SLUGS } from "@/content/case-studies/registry";
+import { routing } from "@/i18n/routing";
 import type { CaseStudyContent } from "@/content/case-studies/types";
 
 /** Minimal content fixture: every prose field holds a known word count. */
@@ -55,4 +59,18 @@ describe("loadCaseStudy", () => {
 	it("returns null for a missing locale file", async () => {
 		expect(await loadCaseStudy("muraryu", "xx")).toBeNull();
 	});
+
+	it("returns null for an unknown slug from an untyped caller", async () => {
+		expect(await loadCaseStudy("nope" as never, "en")).toBeNull();
+	});
+
+	// Every registered study must have a working loader for every locale, and
+	// each loader must point at that study's own file (no copy-paste mix-ups).
+	it.each(CASE_STUDY_SLUGS.flatMap((slug) => routing.locales.map((locale) => [slug, locale] as const)))(
+		"loads %s/%s.json",
+		async (slug, locale) => {
+			const file = path.resolve(__dirname, "..", slug, `${locale}.json`);
+			expect(await loadCaseStudy(slug, locale)).toEqual(JSON.parse(fs.readFileSync(file, "utf8")));
+		},
+	);
 });

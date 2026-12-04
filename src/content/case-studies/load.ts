@@ -1,26 +1,68 @@
 import type { CaseStudyContent } from "./types";
 import type { CaseStudySlug } from "./registry";
+import type { routing } from "@/i18n/routing";
 
 /** Average adult silent-reading speed used for the reading-time estimate. */
 const WORDS_PER_MINUTE = 220;
 
+/** A locale the site is served in. */
+type SiteLocale = (typeof routing.locales)[number];
+
+/** Lazily imports one content file; each call site is a separate chunk. */
+type ContentLoader = () => Promise<{ default: unknown }>;
+
+/**
+ * One explicit `import()` per study and locale.
+ *
+ * Deliberately not a template-path import (`${slug}/${locale}.json`): webpack
+ * resolves those by scanning the folder at compile time, and Next's
+ * persistent dev cache can keep a stale scan, so a newly added study folder
+ * 404s until the cache is cleared.  Explicit imports are tracked file by
+ * file, and the `Record` types make TypeScript reject a study or locale that
+ * is missing here.
+ */
+const LOADERS: Record<CaseStudySlug, Record<SiteLocale, ContentLoader>> = {
+	muraryu: {
+		en: () => import("./muraryu/en.json"),
+		pt: () => import("./muraryu/pt.json"),
+		da: () => import("./muraryu/da.json"),
+		pl: () => import("./muraryu/pl.json"),
+		de: () => import("./muraryu/de.json"),
+		cs: () => import("./muraryu/cs.json"),
+	},
+	insurbia: {
+		en: () => import("./insurbia/en.json"),
+		pt: () => import("./insurbia/pt.json"),
+		da: () => import("./insurbia/da.json"),
+		pl: () => import("./insurbia/pl.json"),
+		de: () => import("./insurbia/de.json"),
+		cs: () => import("./insurbia/cs.json"),
+	},
+	victo: {
+		en: () => import("./victo/en.json"),
+		pt: () => import("./victo/pt.json"),
+		da: () => import("./victo/da.json"),
+		pl: () => import("./victo/pl.json"),
+		de: () => import("./victo/de.json"),
+		cs: () => import("./victo/cs.json"),
+	},
+};
+
 /**
  * Loads the localized content for one case study.
  *
- * Uses a dynamic import with a template path (same pattern as
- * `src/i18n/request.ts`) so the bundler includes every
- * `<slug>/<locale>.json` file without a hand-maintained import list.
+ * Looks up the explicit loader for `slug` and `locale` in {@link LOADERS} and
+ * awaits it.  An unknown locale (or slug, from untyped callers) has no loader
+ * and resolves to `null`, which the page turns into a 404.
  *
  * @param slug   - A known case study slug.
  * @param locale - A supported locale.
- * @returns The parsed content, or `null` if the file does not exist.
+ * @returns The parsed content, or `null` if there is no file for that pair.
  */
 export async function loadCaseStudy(slug: CaseStudySlug, locale: string): Promise<CaseStudyContent | null> {
-	try {
-		return (await import(`@/content/case-studies/${slug}/${locale}.json`)).default as CaseStudyContent;
-	} catch {
-		return null;
-	}
+	const loader = (LOADERS[slug] as Partial<Record<string, ContentLoader>> | undefined)?.[locale];
+	if (!loader) return null;
+	return (await loader()).default as CaseStudyContent;
 }
 
 /**

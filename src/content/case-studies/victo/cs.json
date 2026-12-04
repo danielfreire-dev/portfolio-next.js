@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "Úvodní stránka začíná krátkou tichou smyčkou ruky, která kreslí, a ta řekne o tvorbě víc než jakýkoli nadpis.",
+			"title": "Na úvod umělec při práci"
+		},
+		{
+			"text": "65 děl na jedné stěně je hodně. Návštěvníci mohou galerii jedním kliknutím zúžit na grafit, uhel, olej, olejový pastel nebo pastelky.",
+			"title": "Filtrování podle techniky"
+		},
+		{
+			"text": "Galerie ukazuje lehké náhledy. Po kliknutí se obrázek v plné velikosti otevře v lightboxu, který se stáhne, až když ho někdo chce vidět.",
+			"title": "Plná velikost na požádání"
+		},
+		{
+			"text": "Umělec chce svá díla prodávat, a tak se přes krátký formulář může kdokoli zeptat na koupi díla, se zaškrtávacím polem pro souhlas se zásadami ochrany soukromí před odesláním.",
+			"title": "Možnost nákupu"
+		},
+		{
+			"text": "Čisté HTML, CSS a JavaScript na Cloudflare Pages: žádný server, žádná databáze a nic k záplatování.",
+			"title": "Statický záměrně"
+		},
+		{
+			"text": "Sekce O mně děkuje učitelům, kteří umělce naučili kreslit a malovat olejem. Je to drobnost, na které člověku, o němž web je, záleží.",
+			"title": "Čest, komu čest patří"
+		}
+	],
+	"brief": [
+		"Victó kreslí a maluje: grafitem, uhlem, olejem, olejovým pastelem a pastelkami. Díla žila ve skicářích, na zdech a na fotkách v telefonu, bez místa, kde je vidět všechna pohromadě.",
+		"Tohle byl dárek, ne placená zakázka. Zadání bylo jednoduché: dát dílům domov, kde si je může kdokoli prohlédnout, a dát kupcům možnost zeptat se na konkrétní kus.",
+		"Web jsem navrhl a postavil a dál ho aktualizuji, jak přibývají nová díla."
+	],
+	"build": {
+		"body": [
+			"Web je ručně psané HTML, CSS a JavaScript nasazované na Cloudflare Pages z Gitu. Přidat nové dílo znamená přidat obrázek, náhled a položku galerie a pak pushnout.",
+			"Strukturovaná data propojují web s Instagramem a Pinterestem umělce, cache hlavičky zrychlují opakované návštěvy a přesměrování udržují funkční staré odkazy na obrázky i po přejmenování souborů."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "Celý web, bez build kroku"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting, cache hlavičky a přesměrování"
+			},
+			{
+				"name": "FormSubmit",
+				"role": "Doručování kontaktního formuláře"
+			},
+			{
+				"name": "Strukturovaná data",
+				"role": "Propojuje web se sociálními profily umělce pro vyhledávače"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Nová díla, nové fotky i každá změna jdou přese mě, takže aktualizace webu musely zůstat rychlé a bezpečné.",
+			"title": "Umělec na kód nesahá"
+		},
+		{
+			"text": "Web mluví k publiku umělce v jeho vlastním jazyce, od navigace až po zásady ochrany soukromí.",
+			"title": "V jazyce umělce"
+		}
+	],
+	"hero": {
+		"alt": "Úvodní stránka Victó: jméno umělce přes video ruky, která kreslí tužkou",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/victo/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Galerie nepotřebuje framework. Mřížka, filtr a lightbox ukážou 65 děl dobře a pokazit se v nich může jen velmi málo.",
+			"title": "Někdy stačí základy"
+		},
+		{
+			"text": "Umělec maluje a já aktualizuji. Web, který se mění jednou za pár měsíců, potřebuje jasnou cestu pro nová díla, i když je tou cestou zpráva mně.",
+			"title": "Někdo musí mít aktualizace na starosti"
+		},
+		{
+			"text": "Přejmenování obrázků web uklidilo a přesměrování zajišťují, že odkazy už sdílené na sociálních sítích a ve vyhledávání obrázků pořád vedou na správný obrázek.",
+			"title": "Zachovat funkční staré odkazy"
+		}
+	],
+	"meta": {
+		"client": "Victó",
+		"role": "Design, vývoj a údržba",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Výkon (desktop)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "99"
+		},
+		{
+			"label": "Výkon (mobil)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "97"
+		},
+		{
+			"label": "Přístupnost",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "95"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Web je online od roku 2022 a roste spolu s tvorbou: čas od času přibývají nová díla, naposledy v roce 2026.",
+			"Letos dostal také aktualizaci pro vyšší efektivitu. Osvěžil jsem galerii, znovu zkomprimoval obrázky a dal každému pevné rozměry, přejmenoval soubory s přesměrováním, aby staré odkazy dál fungovaly, přidal cache a přesunul zásady ochrany soukromí přímo na stránku. Stránka se zmenšila z 19,3 MB na 3,4 MB, výkon na mobilu stoupl ze 71 na 97, přístupnost z 83 na 95 a SEO z 92 na 100. Čísla nahoře pocházejí z ostrého webu po této aktualizaci."
+		],
+		"screenshots": [
+			{
+				"alt": "Galerie Victó s filtrem kreseb grafitem: parní lokomotiva, býk a kůň",
+				"caption": "Galerie s filtrem kreseb grafitem.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/victo/gallery-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Kontaktní formulář Victó pro koupi díla s poli pro jméno, e-mail a zprávu a zaškrtávacím polem pro zásady ochrany soukromí",
+				"caption": "Formulář pro koupi díla.",
+				"device": "desktop",
+				"height": 334,
+				"src": "/images/screenshots/case-studies/victo/contact-form.webp",
+				"width": 635
+			},
+			{
+				"alt": "Úvodní stránka Victó na Samsungu Galaxy S25 Ultra",
+				"caption": "Úvodní stránka na Samsungu Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 888,
+				"src": "/images/screenshots/case-studies/victo/hero-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Jak jsem jako dárek postavil online galerii pro umělce Victó: 65 kreseb a obrazů, filtrovatelných podle techniky a na prodej, průběžně aktualizovanou a nedávno více než pětkrát lehčí.",
+		"title": "Případová studie Victó: online galerie pro díla umělce"
+	},
+	"tagline": "Galerie kreseb a obrazů umělce, postavená jako dárek.",
+	"title": "Victó"
+}
