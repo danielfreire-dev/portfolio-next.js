@@ -40,3 +40,17 @@ Cypress.on("uncaught:exception", (err) => {
 	if (/Hydration failed|Minified React error #418/.test(err.message)) return false;
 	return undefined;
 });
+
+/**
+ * Pre-declines cookie consent before every page load.
+ *
+ * Writes a "declined everything" choice to the `cookie-consent` localStorage
+ * key the CookieBanner reads, so the fixed bottom banner never appears and
+ * cannot cover controls such as the sidenav language picker.
+ */
+Cypress.on("window:before:load", (win) => {
+	win.localStorage.setItem(
+		"cookie-consent",
+		JSON.stringify({ prefs: { analytics: false, social: false, marketing: false }, timestamp: Date.now() }),
+	);
+});
