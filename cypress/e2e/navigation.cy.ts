@@ -43,8 +43,9 @@ describe("Navigation", () => {
 		it("should switch to Portuguese locale", () => {
 			cy.visit("/en");
 
-			// Find the language selector and change to Portuguese
-			cy.get("#language-sidenav").select("pt");
+			// The desktop language picker is a disclosure: open it, then pick Portuguese
+			cy.get('button[aria-controls="locale-options"]').click();
+			cy.get("#locale-options").contains("button", "Português").click();
 			cy.url().should("include", "/pt");
 		});
 	});
