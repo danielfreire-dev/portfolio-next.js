@@ -214,6 +214,10 @@ export interface Dictionary {
 			title: string;
 			github: string;
 			demo: string;
+			/** Slug of the item's case study, when one exists (see `src/content/case-studies`). */
+			caseStudy?: string;
+			/** Optional dark-mode screenshot, same size as `src`. */
+			srcDark?: string;
 		}[];
 		"websites-title": string;
 	};

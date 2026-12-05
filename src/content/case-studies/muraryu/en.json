@@ -1,0 +1,175 @@
+{
+	"approach": [
+		{
+			"text": "With nothing to start from, I designed the logo and visual identity first, then wrote the copy. Clear, calm and specific: the way you want someone who handles your building’s money to sound.",
+			"title": "A brand before a website"
+		},
+		{
+			"text": "Condominium management isn’t an industry known for its websites. A clean layout, generous white space, simple line illustrations and a light or dark theme that follows the visitor’s device made MuraRyu look established from day one.",
+			"title": "A fresh, modern design"
+		},
+		{
+			"text": "The contact form asks for the building’s address and how many units it has. That one extra field tells the client how big the job is before they call back.",
+			"title": "A form that qualifies leads"
+		},
+		{
+			"text": "People search for condominium management by area. Each landing page has its own copy about that area and what managing a building there involves, plus links to nearby areas. They help search engines, and they tell visitors MuraRyu is close by.",
+			"title": "Dozens of local landing pages"
+		},
+		{
+			"text": "The site runs on Cloudflare’s network: reliable, secure, and fast wherever the visitor is. Since it already lived there, Cloudflare Turnstile was the natural way to keep bots out of the form without making people solve puzzles.",
+			"title": "Hosted on Cloudflare"
+		},
+		{
+			"text": "Analytics start with consent denied and only switch on after the visitor accepts in the cookie banner.",
+			"title": "Privacy by default"
+		}
+	],
+	"brief": [
+		"MuraRyu came to me as a brand-new condominium management company. No logo, no website, no copy, no photos. Just a business that needed to be taken seriously by the people who run buildings and the people who live in them.",
+		"The goal was easy to say and harder to deliver: turn visitors into quote requests. A building manager or a resident should land on the site, understand what MuraRyu does, trust it, and ask for a quote.",
+		"I took on all of it: the brand, the copy, the design, the build, the SEO, and keeping it running after launch."
+	],
+	"build": {
+		"body": [
+			"Under the hood it’s a Next.js site styled with Tailwind CSS and deployed to Cloudflare Workers through OpenNext. Pages are pre-rendered, so visitors get static HTML from the edge, and the server only does real work when someone sends the form.",
+			"The form posts to a server action. It checks the Turnstile token, trims and validates every field, then sends two emails through Resend: a lead notification to MuraRyu with everything they need to call back, and a confirmation to the visitor so they know the message arrived.",
+			"Every location page carries structured data describing the service and the area it covers. Together with the sitemap and per-page metadata, it tells search engines exactly what each page is about."
+		],
+		"stack": [
+			{
+				"name": "Next.js",
+				"role": "Pre-rendered pages and the form’s server action"
+			},
+			{
+				"name": "Tailwind CSS",
+				"role": "Styling, including the light and dark themes"
+			},
+			{
+				"name": "Cloudflare Workers + OpenNext",
+				"role": "Hosting at the edge"
+			},
+			{
+				"name": "Cloudflare Turnstile",
+				"role": "Bot protection on the contact form"
+			},
+			{
+				"name": "Resend + React Email",
+				"role": "Lead notification and visitor confirmation emails"
+			},
+			{
+				"name": "Google Analytics 4",
+				"role": "Traffic insights, only after cookie consent"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Every hour had to go into something a visitor would notice or a search engine would reward, and running costs had to stay close to zero.",
+			"title": "A small budget"
+		},
+		{
+			"text": "A new company can’t be found without a website. The first version had to go live fast and keep improving after launch.",
+			"title": "A deadline"
+		},
+		{
+			"text": "The client runs a business, not a website. I would be the one keeping it up, so it had to be simple to update and hard to break.",
+			"title": "Someone has to maintain it"
+		}
+	],
+	"hero": {
+		"alt": "MuraRyu website section on condominium management with excellence and transparency, next to a line illustration of a building",
+		"height": 828,
+		"src": "/images/screenshots/case-studies/muraryu/hero.webp",
+		"srcDark": "/images/screenshots/case-studies/muraryu/hero-dark.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Visitors judge a company they’ve never heard of in seconds. Early on, the brand, copy and design did more for MuraRyu than any feature could.",
+			"title": "A new company needs credibility before features"
+		},
+		{
+			"text": "Swapping the place name in a template is easy and pointless. Each page earns its place with copy written for that area.",
+			"title": "Local SEO pages need real, distinct content"
+		},
+		{
+			"text": "Asking for the number of units costs the visitor a few seconds and filters out the merely curious before anyone picks up the phone.",
+			"title": "Qualify leads in the form itself"
+		}
+	],
+	"meta": {
+		"client": "MuraRyu",
+		"role": "Development, SEO & maintenance",
+		"stack": [
+			"Next.js",
+			"Tailwind CSS",
+			"Cloudflare",
+			"Resend"
+		],
+		"year": "2025"
+	},
+	"metrics": [
+		{
+			"label": "Performance (desktop)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Performance (mobile)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "93"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "Layout shift (CLS)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "0"
+		}
+	],
+	"outcome": {
+		"body": [
+			"MuraRyu went live about six weeks after the first commit, with a brand, a website and a contact form ready to take quote requests from day one.",
+			"A year later I still maintain it. Since launch I’ve added the local landing pages, refined the form, run several rounds of SEO improvements, and kept the stack up to date. The numbers at the top are what Lighthouse measures on the live site today."
+		],
+		"screenshots": [
+			{
+				"alt": "MuraRyu services section with six services, each with an icon and a short description",
+				"caption": "The services overview, on desktop.",
+				"device": "desktop",
+				"height": 1118,
+				"src": "/images/screenshots/case-studies/muraryu/services-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/services-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "MuraRyu contact form with fields for name, email, phone, building address, number of units and message",
+				"caption": "The contact form asks for the number of units, so every request arrives with the size of the job.",
+				"device": "desktop",
+				"height": 1210,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "The MuraRyu contact form on a Samsung Galaxy S25 Ultra",
+				"caption": "The same form on a Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1900,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-mobile.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-mobile-dark.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "How I created the brand, wrote the copy and built a fast, search-ready website for MuraRyu, a new condominium management company, and why I still maintain it.",
+		"title": "MuraRyu case study: brand and website for a condominium manager"
+	},
+	"tagline": "A brand, a website and a lead form for a condominium management company that started from zero.",
+	"title": "MuraRyu"
+}

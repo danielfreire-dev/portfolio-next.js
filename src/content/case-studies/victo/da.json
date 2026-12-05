@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "Forsiden starter med en kort, lydløs loop af en hånd, der tegner, og den siger mere om værkerne end nogen overskrift kunne.",
+			"title": "Åbn med kunstneren i arbejde"
+		},
+		{
+			"text": "65 værker på én væg er meget. Besøgende kan indsnævre galleriet til grafit, kul, olie, oliepastel eller farveblyant med ét klik.",
+			"title": "Filtrér efter teknik"
+		},
+		{
+			"text": "Galleriet viser lette miniaturer. Klik på en, og billedet i fuld størrelse åbner i en lightbox, som først hentes, når nogen beder om at se det.",
+			"title": "Fuld størrelse efter behov"
+		},
+		{
+			"text": "Kunstneren vil gerne sælge værkerne, så en kort formular lader alle spørge om at købe et værk, med et afkrydsningsfelt for samtykke til privatlivspolitikken, før noget bliver sendt.",
+			"title": "En måde at købe på"
+		},
+		{
+			"text": "Ren HTML, CSS og JavaScript på Cloudflare Pages: ingen server, ingen database og intet at opdatere.",
+			"title": "Statisk med vilje"
+		},
+		{
+			"text": "Om-sektionen takker de lærere, der lærte kunstneren at tegne og male med olie. Det er en lille detalje, der betyder noget for den person, sitet handler om.",
+			"title": "Ære, hvem ære bør"
+		}
+	],
+	"brief": [
+		"Victó tegner og maler: grafit, kul, olie, oliepastel og farveblyant. Værkerne levede i skitsebøger, på vægge og i telefonbilleder, uden et sted at se dem samlet.",
+		"Det her var en gave, ikke et betalt projekt. Opgaven var enkel: giv værkerne et hjem, hvor alle kan kigge, og giv købere en måde at spørge efter et værk på.",
+		"Jeg designede og byggede sitet, og jeg holder det stadig opdateret, når nye værker kommer til."
+	],
+	"build": {
+		"body": [
+			"Sitet er håndskrevet HTML, CSS og JavaScript, udrullet til Cloudflare Pages fra Git. At tilføje et nyt værk betyder at tilføje et billede, en miniature og en post i galleriet og derefter pushe.",
+			"Strukturerede data forbinder sitet med kunstnerens Instagram og Pinterest, caching-headers gør gentagne besøg hurtige, og redirects holder gamle billedlinks i live, efter at filerne fik nye navne."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "Hele sitet, uden build-trin"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting, caching-headers og redirects"
+			},
+			{
+				"name": "FormSubmit",
+				"role": "Levering af kontaktformularen"
+			},
+			{
+				"name": "Strukturerede data",
+				"role": "Forbinder sitet med kunstnerens sociale profiler for søgemaskinerne"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Nye værker, nye billeder og enhver ændring går gennem mig, så det skulle være hurtigt og sikkert at opdatere sitet.",
+			"title": "Kunstneren rører ikke kode"
+		},
+		{
+			"text": "Sitet taler til kunstnerens publikum på kunstnerens eget sprog, fra navigationen til privatlivspolitikken.",
+			"title": "På kunstnerens sprog"
+		}
+	],
+	"hero": {
+		"alt": "Victós forside: kunstnerens navn over en video af en hånd, der tegner med blyant",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/victo/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Et galleri behøver ikke et framework. Et gitter, et filter og en lightbox viser 65 værker fint, og der er meget lidt, der kan gå i stykker.",
+			"title": "Nogle gange er det grundlæggende nok"
+		},
+		{
+			"text": "Kunstneren maler, og jeg opdaterer. Et site, der ændrer sig med få måneders mellemrum, har brug for en klar vej for nye værker, også når den vej er en besked til mig.",
+			"title": "Nogen skal eje opdateringerne"
+		},
+		{
+			"text": "At omdøbe billederne ryddede op på sitet, og redirects sørger for, at links, der allerede er delt på sociale medier og i billedsøgning, stadig lander på det rigtige billede.",
+			"title": "Hold gamle links i live"
+		}
+	],
+	"meta": {
+		"client": "Victó",
+		"role": "Design, udvikling og vedligeholdelse",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Ydeevne (desktop)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "99"
+		},
+		{
+			"label": "Ydeevne (mobil)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "97"
+		},
+		{
+			"label": "Tilgængelighed",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "95"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Sitet har været online siden 2022 og vokser med værkerne: nye værker kommer til en gang imellem, senest i 2026.",
+			"I år fik det også en effektiviseringsopdatering. Jeg fornyede galleriet, genkomprimerede billederne og gav hvert af dem faste mål, omdøbte filer med redirects, så gamle links stadig virker, tilføjede caching og flyttede privatlivspolitikken ind på siden. Siden gik fra 19,3 MB til 3,4 MB, ydeevnen på mobil fra 71 til 97, tilgængeligheden fra 83 til 95 og SEO fra 92 til 100. Tallene øverst er fra det live site efter den opdatering."
+		],
+		"screenshots": [
+			{
+				"alt": "Victós galleri filtreret til grafittegninger: et damplokomotiv, en tyr og en hest",
+				"caption": "Galleriet, filtreret til grafittegninger.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/victo/gallery-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Victós kontaktformular til køb af et værk med felter til navn, e-mail og besked og et afkrydsningsfelt for privatlivspolitikken",
+				"caption": "Formularen til køb af et værk.",
+				"device": "desktop",
+				"height": 334,
+				"src": "/images/screenshots/case-studies/victo/contact-form.webp",
+				"width": 635
+			},
+			{
+				"alt": "Victós forside på en Samsung Galaxy S25 Ultra",
+				"caption": "Forsiden på en Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 888,
+				"src": "/images/screenshots/case-studies/victo/hero-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Sådan byggede jeg et onlinegalleri til kunstneren Victó som en gave: 65 tegninger og malerier, der kan filtreres efter teknik og købes, holdes opdateret og for nylig blev over fem gange lettere.",
+		"title": "Victó-casestudie: et onlinegalleri til en kunstners værker"
+	},
+	"tagline": "Et galleri til en kunstners tegninger og malerier, bygget som en gave.",
+	"title": "Victó"
+}

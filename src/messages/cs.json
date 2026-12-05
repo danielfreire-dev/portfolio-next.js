@@ -14,6 +14,35 @@
 	"breadcrumbs": {
 		"home": "Domů"
 	},
+	"caseStudy": {
+		"approach": "Přístup a rozhodnutí",
+		"backToPortfolio": "Portfolio",
+		"brief": "Zadání",
+		"build": "Jak je to postavené",
+		"client": "Klient",
+		"constraints": "Omezení",
+		"diagrams": {
+			"muraryu": {
+				"title": "Jak prochází poptávka z kontaktního formuláře webem muraRyu",
+				"visitor": "Návštěvník",
+				"pages": "Statické stránky",
+				"form": "Kontaktní formulář",
+				"verify": "Kontrola proti botům",
+				"lead": "Upozornění na poptávku",
+				"confirmation": "Potvrzovací e-mail"
+			}
+		},
+		"faq": "Časté dotazy",
+		"lessons": "Ponaučení",
+		"link": "Případová studie",
+		"liveSite": "Navštívit web",
+		"metrics": "V číslech",
+		"outcome": "Výsledek",
+		"readTime": "{minutes} min čtení",
+		"role": "Role",
+		"stack": "Technologie",
+		"year": "Rok"
+	},
 	"contact": {
 		"btn": "odeslat zprávu",
 		"email": "email",
@@ -288,14 +317,17 @@
 		"projects-title": "Projekty",
 		"websites": [
 			{
+				"caseStudy": "muraryu",
 				"demo": "Živě",
 				"github": "",
 				"link": "https://muraryu.com",
-				"src": "/images/screenshots/muraryu.webp",
+				"src": "/images/screenshots/muraryu-card.webp",
+				"srcDark": "/images/screenshots/muraryu-card-dark.webp",
 				"summary": "MuraRyu je nová společnost pro správu bytových domů.",
 				"title": "muraRyu"
 			},
 			{
+				"caseStudy": "victo",
 				"demo": "Živě",
 				"github": "",
 				"link": "https://victo.pages.dev",
@@ -304,6 +336,7 @@
 				"title": "galerie Victóa"
 			},
 			{
+				"caseStudy": "insurbia",
 				"demo": "Živě",
 				"github": "",
 				"link": "https://insurbia.com",

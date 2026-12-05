@@ -11,7 +11,7 @@
 
 describe("Contact form page", () => {
 	beforeEach(() => {
-		cy.visit("https://daniel-freire.com/en/contact");
+		cy.visit("/en/contact");
 	});
 
 	it("should load the contact page successfully", () => {
@@ -47,8 +47,9 @@ describe("Contact form page", () => {
 	});
 
 	it("should have a Turnstile widget for bot protection", () => {
-		// The Turnstile widget is rendered by Cloudflare
-		cy.get("iframe[src*='turnstile']").should("exist");
+		// Turnstile renders its iframe in a closed shadow root, out of reach of
+		// cy.get(), so assert on the hidden response field it adds to the form.
+		cy.get("#turnstile-widget input[name='cf-turnstile-response']", { timeout: 15000 }).should("exist");
 	});
 
 	describe("form validation", () => {

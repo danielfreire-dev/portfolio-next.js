@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "Navrhl jsem logo a napsal texty v angličtině, jediném jazyce, který mají tým i publikum rozeseté po světě společný.",
+			"title": "Logo a hlas"
+		},
+		{
+			"text": "Architektura je vizuální, takže fotografie vyplňují celou obrazovku. Každá sekce má vlastní fotografii na pozadí a fotky se při procházení plynule prolínají.",
+			"title": "Ať mluví práce"
+		},
+		{
+			"text": "Úvod, O nás, Práce a Kontakt jsou na jediné stránce. Přepínání mezi nimi je rychlé prolnutí bez znovunačtení stránky.",
+			"title": "Jedna stránka, čtyři místnosti"
+		},
+		{
+			"text": "Sekce s prací je karusel náhledů. Po kliknutí se fotka v plném rozlišení otevře v lightboxu a stáhne se, až když ji někdo opravdu chce vidět.",
+			"title": "Galerie stvořená k prohlížení"
+		},
+		{
+			"text": "Jediný kontaktní formulář se dostane k celému kolektivu. Zprávy doručuje formulářová služba, takže není potřeba provozovat server, a návštěvníci před odesláním souhlasí se zásadami ochrany soukromí.",
+			"title": "Jedny vstupní dveře"
+		},
+		{
+			"text": "Čisté HTML, CSS a JavaScript na Cloudflare Pages: nic k záplatování, žádná databáze a hosting, který nestojí skoro nic.",
+			"title": "Statický záměrně"
+		}
+	],
+	"brief": [
+		"Insurbia je kolektiv sedmi architektů ze sedmi zemí. Měli projekty a fotografie, ale nikde je nemohli ukázat a neměli jedno místo, přes které by se klient dostal k celému týmu.",
+		"Potřebovali web, který ukáže jejich práci, řekne, kdo jsou, a dá potenciálním klientům jeden způsob, jak se ozvat, ať jsou kdekoli.",
+		"Navrhl jsem logo, napsal texty, postavil web a dodnes se o něj starám."
+	],
+	"build": {
+		"body": [
+			"Web je statický: ručně psané HTML, CSS a JavaScript nasazované na Cloudflare Pages přímo z Gitu. Každý push nejdřív zveřejní náhled, takže se změny dají ověřit na skutečné síti dřív, než jdou do ostrého provozu.",
+			"Vyhledávače dostávají sitemapu, soubor robots a čistá metadata a web je zaregistrovaný v Google Search Console a v Bingu. Stránka se zásadami ochrany soukromí a cookie lišta pokrývají právní stránku."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "Celý web, bez build kroku"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting s náhledy nasazení z Gitu"
+			},
+			{
+				"name": "Fabform",
+				"role": "Doručování kontaktního formuláře"
+			},
+			{
+				"name": "Google Search Console & Bing",
+				"role": "Indexace a sledování vyhledávání"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Každé rozhodnutí potřebovalo schválení týmu rozesetého přes několik časových pásem, takže každé kolo připomínek trvalo dny, ne hodiny.",
+			"title": "Sedm lidí, sedm zemí"
+		},
+		{
+			"text": "Fotky a popisy přicházely od různých lidí v různou dobu. Design musel fungovat s tím, co zrovna dorazilo.",
+			"title": "Obsah odevšad"
+		}
+	],
+	"hero": {
+		"alt": "Úvodní stránka Insurbie: logo a úvod přes fotografii budovy s dřevěnými lamelami na fasádě přes celou obrazovku",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/insurbia/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Ani po čtyřech letech Insurbia nepotřebovala záplatu serveru ani lepší hosting. Údržba znamenala vylepšování, ne hašení požárů.",
+			"title": "Statické weby se udržují naživu nejlevněji"
+		},
+		{
+			"text": "Fotky jsou produkt a zároveň to nejtěžší na stránce. Jejich nová komprese zmenšila stránku o 93 % bez viditelného rozdílu.",
+			"title": "U fotografického portfolia je váha obrázků rozpočtem na výkon"
+		},
+		{
+			"text": "Se sedmi lidmi v sedmi zemích se web stal jediným místem, kde se klient dostane k celému kolektivu.",
+			"title": "Rozptýlený tým potřebuje jedny vstupní dveře"
+		}
+	],
+	"meta": {
+		"client": "Insurbia",
+		"role": "Design, vývoj a údržba",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Výkon (desktop)",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "96"
+		},
+		{
+			"label": "Výkon (mobil)",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Přístupnost",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://insurbia.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Insurbia se spustila v září 2022 a od té doby běží bez přestaveb a bez serveru, o který by se muselo pečovat.",
+			"Pořád se o ni starám. V průběhu let to znamenalo vylepšení SEO, aktualizace kolem ochrany soukromí a v roce 2026 vizitku pro kolektiv. Letos jsem se vrátil i k obrázkům: nová komprese fotek a vyhrazené místo pro ně zmenšily stránku ze 4,6 MB na 0,34 MB, zvedly výkon na desktopu ze 78 na 96 a odstranily posun rozvržení. Čísla nahoře pocházejí z ostrého webu po této práci."
+		],
+		"screenshots": [
+			{
+				"alt": "Sekce s prací Insurbie: karusel fotografií architektury přes pozadí na celou obrazovku",
+				"caption": "Galerie prací. Fotky v plném rozlišení se otevírají v lightboxu.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/insurbia/work-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Kontaktní formulář Insurbie s poli pro jméno, e-mail a zprávu a zaškrtávacím polem pro zásady ochrany soukromí",
+				"caption": "Jeden kontaktní formulář pro celý kolektiv.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/insurbia/contact-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Úvodní stránka Insurbie na Samsungu Galaxy S25 Ultra",
+				"caption": "Úvodní stránka na Samsungu Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1782,
+				"src": "/images/screenshots/case-studies/insurbia/intro-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Jak jsem navrhl a postavil web pro Insurbii, kolektiv sedmi architektů ze sedmi zemí, a proč je i po čtyřech letech rychlý a levný na provoz.",
+		"title": "Případová studie Insurbia: web pro mezinárodní kolektiv architektů"
+	},
+	"tagline": "Jeden domov na webu pro sedm architektů ze sedmi zemí.",
+	"title": "Insurbia"
+}

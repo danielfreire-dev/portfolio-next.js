@@ -10,7 +10,7 @@
 describe("Navigation", () => {
 	describe("Sidenav links", () => {
 		beforeEach(() => {
-			cy.visit("https://daniel-freire.com/en");
+			cy.visit("/en");
 		});
 
 		it("should navigate to About page via sidenav link", () => {
@@ -41,22 +41,23 @@ describe("Navigation", () => {
 
 	describe("Locale switching", () => {
 		it("should switch to Portuguese locale", () => {
-			cy.visit("https://daniel-freire.com/en");
+			cy.visit("/en");
 
-			// Find the language selector and change to Portuguese
-			cy.get("#language-sidenav").select("pt");
+			// The desktop language picker is a disclosure: open it, then pick Portuguese
+			cy.get('button[aria-controls="locale-options"]').click();
+			cy.get("#locale-options").contains("button", "Português").click();
 			cy.url().should("include", "/pt");
 		});
 	});
 
 	describe("Social links", () => {
 		it("should have GitHub link in the sidenav", () => {
-			cy.visit("https://daniel-freire.com/en");
+			cy.visit("/en");
 			cy.get('a[href*="github.com"]').should("exist");
 		});
 
 		it("should have LinkedIn link in the sidenav", () => {
-			cy.visit("https://daniel-freire.com/en");
+			cy.visit("/en");
 			cy.get('a[href*="linkedin.com"]').should("exist");
 		});
 	});

@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "Die Startseite beginnt mit einer kurzen, stummen Schleife einer zeichnenden Hand, die mehr über die Arbeit sagt als jede Überschrift.",
+			"title": "Mit dem Künstler bei der Arbeit beginnen"
+		},
+		{
+			"text": "65 Werke an einer Wand sind viel. Besucher können die Galerie mit einem Klick auf Grafit, Kohle, Öl, Ölpastell oder Buntstift eingrenzen.",
+			"title": "Nach Technik filtern"
+		},
+		{
+			"text": "Die Galerie zeigt leichte Vorschaubilder. Ein Klick öffnet das Bild in voller Größe in einer Lightbox, die erst lädt, wenn jemand es wirklich sehen will.",
+			"title": "Volle Größe auf Wunsch"
+		},
+		{
+			"text": "Der Künstler möchte seine Werke verkaufen, also kann jeder über ein kurzes Formular nach einem Werk fragen, mit einem Kontrollkästchen für die Datenschutzerklärung, bevor etwas abgeschickt wird.",
+			"title": "Eine Möglichkeit zum Kaufen"
+		},
+		{
+			"text": "Reines HTML, CSS und JavaScript auf Cloudflare Pages: kein Server, keine Datenbank und nichts zu patchen.",
+			"title": "Bewusst statisch"
+		},
+		{
+			"text": "Der Bereich „Über“ dankt den Lehrkräften, die dem Künstler das Zeichnen und die Ölmalerei beigebracht haben. Ein kleines Detail, das der Person, um die es geht, wichtig ist.",
+			"title": "Ehre, wem Ehre gebührt"
+		}
+	],
+	"brief": [
+		"Victó zeichnet und malt: Grafit, Kohle, Öl, Ölpastell und Buntstift. Die Werke lebten in Skizzenbüchern, an Wänden und auf Handyfotos, ohne einen Ort, an dem man sie alle zusammen sehen konnte.",
+		"Das hier war ein Geschenk, kein bezahltes Projekt. Die Aufgabe war einfach: den Werken ein Zuhause geben, in dem alle stöbern können, und Käufern einen Weg, nach einem Werk zu fragen.",
+		"Ich habe die Seite gestaltet und gebaut und halte sie bis heute aktuell, wenn neue Werke dazukommen."
+	],
+	"build": {
+		"body": [
+			"Die Seite besteht aus handgeschriebenem HTML, CSS und JavaScript und wird aus Git auf Cloudflare Pages ausgeliefert. Ein neues Werk hinzuzufügen heißt: ein Bild, ein Vorschaubild und einen Galerieeintrag ergänzen, dann pushen.",
+			"Strukturierte Daten verbinden die Seite mit Instagram und Pinterest des Künstlers, Caching-Header machen wiederholte Besuche schnell, und Weiterleitungen halten alte Bildlinks am Leben, nachdem Dateien umbenannt wurden."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "Die gesamte Seite, ohne Build-Schritt"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting, Caching-Header und Weiterleitungen"
+			},
+			{
+				"name": "FormSubmit",
+				"role": "Zustellung des Kontaktformulars"
+			},
+			{
+				"name": "Strukturierte Daten",
+				"role": "Verbindet die Seite für Suchmaschinen mit den Social-Media-Profilen des Künstlers"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Neue Werke, neue Fotos und jede Änderung laufen über mich, also mussten Aktualisierungen schnell und risikoarm bleiben.",
+			"title": "Der Künstler fasst keinen Code an"
+		},
+		{
+			"text": "Die Seite spricht das Publikum des Künstlers in dessen eigener Sprache an, von der Navigation bis zur Datenschutzerklärung.",
+			"title": "In der Sprache des Künstlers"
+		}
+	],
+	"hero": {
+		"alt": "Die Startseite von Victó: der Name des Künstlers über einem Video einer Hand, die mit einem Bleistift zeichnet",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/victo/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Eine Galerie braucht kein Framework. Ein Raster, ein Filter und eine Lightbox zeigen 65 Werke gut, und es gibt sehr wenig, was kaputtgehen kann.",
+			"title": "Manchmal reichen die Grundlagen"
+		},
+		{
+			"text": "Der Künstler malt, ich aktualisiere. Eine Seite, die sich alle paar Monate ändert, braucht einen klaren Weg für neue Werke, auch wenn dieser Weg eine Nachricht an mich ist.",
+			"title": "Jemand muss die Updates verantworten"
+		},
+		{
+			"text": "Das Umbenennen der Bilder hat die Seite aufgeräumt, und Weiterleitungen sorgen dafür, dass Links, die schon in sozialen Medien und in der Bildersuche geteilt wurden, weiterhin beim richtigen Bild landen.",
+			"title": "Alte Links am Leben halten"
+		}
+	],
+	"meta": {
+		"client": "Victó",
+		"role": "Design, Entwicklung und Wartung",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Performance (Desktop)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "99"
+		},
+		{
+			"label": "Performance (Mobil)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "97"
+		},
+		{
+			"label": "Barrierefreiheit",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "95"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Die Seite ist seit 2022 online und wächst mit den Werken: Ab und zu kommen neue Stücke dazu, zuletzt 2026.",
+			"In diesem Jahr gab es außerdem ein Effizienz-Update. Ich habe die Galerie aufgefrischt, die Bilder neu komprimiert und jedem feste Maße gegeben, Dateien mit Weiterleitungen umbenannt, damit alte Links weiter funktionieren, Caching ergänzt und die Datenschutzerklärung in die Seite verlegt. Die Seite schrumpfte von 19,3 MB auf 3,4 MB, die mobile Performance stieg von 71 auf 97, die Barrierefreiheit von 83 auf 95 und die SEO von 92 auf 100. Die Zahlen oben stammen von der Live-Seite nach diesem Update."
+		],
+		"screenshots": [
+			{
+				"alt": "Die Galerie von Victó, gefiltert auf Grafitzeichnungen: eine Dampflok, ein Stier und ein Pferd",
+				"caption": "Die Galerie, gefiltert auf Grafitzeichnungen.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/victo/gallery-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Das Kontaktformular von Victó zum Kauf eines Werks mit Feldern für Name, E-Mail und Nachricht und einem Kontrollkästchen für die Datenschutzerklärung",
+				"caption": "Das Formular zum Kauf eines Werks.",
+				"device": "desktop",
+				"height": 334,
+				"src": "/images/screenshots/case-studies/victo/contact-form.webp",
+				"width": 635
+			},
+			{
+				"alt": "Die Startseite von Victó auf einem Samsung Galaxy S25 Ultra",
+				"caption": "Die Startseite auf einem Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 888,
+				"src": "/images/screenshots/case-studies/victo/hero-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Wie ich für den Künstler Victó als Geschenk eine Online-Galerie gebaut habe: 65 Zeichnungen und Gemälde, nach Technik filterbar und käuflich, laufend aktualisiert und zuletzt mehr als fünfmal leichter gemacht.",
+		"title": "Fallstudie Victó: eine Online-Galerie für die Werke eines Künstlers"
+	},
+	"tagline": "Eine Galerie für die Zeichnungen und Gemälde eines Künstlers, gebaut als Geschenk.",
+	"title": "Victó"
+}

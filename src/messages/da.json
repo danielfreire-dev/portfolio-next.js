@@ -14,6 +14,35 @@
 	"breadcrumbs": {
 		"home": "Hjem"
 	},
+	"caseStudy": {
+		"approach": "Tilgang og beslutninger",
+		"backToPortfolio": "Portfolio",
+		"brief": "Opgaven",
+		"build": "Sådan er det bygget",
+		"client": "Kunde",
+		"constraints": "Rammer",
+		"diagrams": {
+			"muraryu": {
+				"title": "Sådan bevæger en henvendelse fra kontaktformularen sig gennem muraRyu-sitet",
+				"visitor": "Besøgende",
+				"pages": "Statiske sider",
+				"form": "Kontaktformular",
+				"verify": "Bot-tjek",
+				"lead": "Besked om henvendelse",
+				"confirmation": "Bekræftelsesmail"
+			}
+		},
+		"faq": "Ofte stillede spørgsmål",
+		"lessons": "Erfaringer",
+		"link": "Casestudie",
+		"liveSite": "Besøg sitet",
+		"metrics": "I tal",
+		"outcome": "Resultat",
+		"readTime": "{minutes} min. læsning",
+		"role": "Rolle",
+		"stack": "Teknologier",
+		"year": "År"
+	},
 	"contact": {
 		"btn": "send besked",
 		"email": "e-mail",
@@ -288,14 +317,17 @@
 		"projects-title": "Projekter",
 		"websites": [
 			{
+				"caseStudy": "muraryu",
 				"demo": "Live",
 				"github": "",
 				"link": "https://muraryu.com",
-				"src": "/images/screenshots/muraryu.webp",
+				"src": "/images/screenshots/muraryu-card.webp",
+				"srcDark": "/images/screenshots/muraryu-card-dark.webp",
 				"summary": "MuraRyu er en ny virksomhed inden for administration af ejerforeninger.",
 				"title": "muraRyu"
 			},
 			{
+				"caseStudy": "victo",
 				"demo": "Live",
 				"github": "",
 				"link": "https://victo.pages.dev",
@@ -304,6 +336,7 @@
 				"title": "victó's art gallery"
 			},
 			{
+				"caseStudy": "insurbia",
 				"demo": "Live",
 				"github": "",
 				"link": "https://insurbia.com",

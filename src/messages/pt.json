@@ -14,6 +14,35 @@
 	"breadcrumbs": {
 		"home": "Início"
 	},
+	"caseStudy": {
+		"approach": "Abordagem e decisões",
+		"backToPortfolio": "Portfólio",
+		"brief": "O pedido",
+		"build": "Como foi construído",
+		"client": "Cliente",
+		"constraints": "Restrições",
+		"diagrams": {
+			"muraryu": {
+				"title": "Como um pedido de contacto percorre o site da muraRyu",
+				"visitor": "Visitante",
+				"pages": "Páginas estáticas",
+				"form": "Formulário de contacto",
+				"verify": "Verificação anti-bot",
+				"lead": "Aviso de novo contacto",
+				"confirmation": "Email de confirmação"
+			}
+		},
+		"faq": "Perguntas frequentes",
+		"lessons": "Lições",
+		"link": "Caso de estudo",
+		"liveSite": "Ver o site",
+		"metrics": "Em números",
+		"outcome": "Resultado",
+		"readTime": "{minutes} min de leitura",
+		"role": "Função",
+		"stack": "Tecnologias",
+		"year": "Ano"
+	},
 	"contact": {
 		"btn": "enviar mensagem",
 		"email": "email",
@@ -288,14 +317,17 @@
 		"projects-title": "Projetos",
 		"websites": [
 			{
+				"caseStudy": "muraryu",
 				"demo": "Ao vivo",
 				"github": "",
 				"link": "https://muraryu.com",
-				"src": "/images/screenshots/muraryu.webp",
+				"src": "/images/screenshots/muraryu-card.webp",
+				"srcDark": "/images/screenshots/muraryu-card-dark.webp",
 				"summary": "A MuraRyu é uma nova empresa de gestão de condomínios.",
 				"title": "muraRyu"
 			},
 			{
+				"caseStudy": "victo",
 				"demo": "Ao vivo",
 				"github": "",
 				"link": "https://victo.pages.dev",
@@ -304,6 +336,7 @@
 				"title": "victó's art gallery"
 			},
 			{
+				"caseStudy": "insurbia",
 				"demo": "Ao vivo",
 				"github": "",
 				"link": "https://insurbia.com",

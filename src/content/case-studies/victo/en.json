@@ -1,0 +1,158 @@
+{
+	"approach": [
+		{
+			"text": "The home page starts with a short, silent loop of a hand drawing, which says more about the work than any headline could.",
+			"title": "Open with the artist at work"
+		},
+		{
+			"text": "65 works on one wall is a lot. Visitors can narrow the gallery to graphite, charcoal, oil, oil pastel or coloured pencil with a single click.",
+			"title": "Filter by medium"
+		},
+		{
+			"text": "The gallery shows light thumbnails. Click one and the full-size image opens in a lightbox, which only downloads when someone asks to see it.",
+			"title": "Full size on demand"
+		},
+		{
+			"text": "The artist wants to sell the work, so a short form lets anyone ask about buying a piece, with a privacy consent checkbox before anything is sent.",
+			"title": "A way to buy"
+		},
+		{
+			"text": "Plain HTML, CSS and JavaScript on Cloudflare Pages: no server, no database and nothing to patch.",
+			"title": "Static on purpose"
+		},
+		{
+			"text": "The About section thanks the teachers who taught the artist to draw and paint in oil. It’s a small detail that matters to the person the site is about.",
+			"title": "Credit where it’s due"
+		}
+	],
+	"brief": [
+		"Victó draws and paints: graphite, charcoal, oil, oil pastel and coloured pencil. The work lived in sketchbooks, on walls and in phone photos, with nowhere to see it all together.",
+		"This one was a gift, not a paid project. The brief was simple: give the work a home where anyone can browse it, and give buyers a way to ask for a piece.",
+		"I designed and built the site, and I still keep it up to date as new pieces come in."
+	],
+	"build": {
+		"body": [
+			"The site is hand-written HTML, CSS and JavaScript, deployed to Cloudflare Pages from Git. Adding a new work means adding an image, a thumbnail and a gallery entry, then pushing.",
+			"Structured data links the site to the artist’s Instagram and Pinterest, caching headers keep repeat visits fast, and redirects keep old image links working after files were renamed."
+		],
+		"stack": [
+			{
+				"name": "HTML, CSS & JavaScript",
+				"role": "The whole site, with no build step"
+			},
+			{
+				"name": "Cloudflare Pages",
+				"role": "Hosting, caching headers and redirects"
+			},
+			{
+				"name": "FormSubmit",
+				"role": "Delivery of the contact form"
+			},
+			{
+				"name": "Structured data",
+				"role": "Links the site to the artist’s social profiles for search engines"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "New works, new photos and every change go through me, so updating the site had to stay quick and low-risk.",
+			"title": "The artist doesn’t touch code"
+		},
+		{
+			"text": "The site speaks to the artist’s audience in the artist’s own language, from the navigation to the privacy policy.",
+			"title": "In the artist’s language"
+		}
+	],
+	"hero": {
+		"alt": "The Victó home page: the artist’s name over a video of a hand drawing with a pencil",
+		"height": 900,
+		"src": "/images/screenshots/case-studies/victo/hero.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "A gallery doesn’t need a framework. A grid, a filter and a lightbox show 65 works well, and there’s very little that can break.",
+			"title": "Sometimes, the basics are enough"
+		},
+		{
+			"text": "The artist paints and I update. A site that changes every few months needs a clear path for new work, even when that path is a message to me.",
+			"title": "Someone has to own the updates"
+		},
+		{
+			"text": "Renaming the images tidied up the site, and redirects made sure links already shared on social media and in image search still land on the right picture.",
+			"title": "Keep old links working"
+		}
+	],
+	"meta": {
+		"client": "Victó",
+		"role": "Design, development & maintenance",
+		"stack": [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Cloudflare Pages"
+		],
+		"year": "2022"
+	},
+	"metrics": [
+		{
+			"label": "Performance (desktop)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "99"
+		},
+		{
+			"label": "Performance (mobile)",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "97"
+		},
+		{
+			"label": "Accessibility",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "95"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://victo.pages.dev, median of 3 runs, 2026-12-04",
+			"value": "100"
+		}
+	],
+	"outcome": {
+		"body": [
+			"Victó has been online since 2022 and grows with the work: new pieces are added every now and then, most recently in 2026.",
+			"This year it also got an efficiency update. I refreshed the gallery, recompressed the images and gave each one fixed dimensions, renamed files with redirects so old links still work, added caching and moved the privacy policy into the page. The page went from 19.3 MB to 3.4 MB, mobile performance from 71 to 97, accessibility from 83 to 95 and SEO from 92 to 100. The numbers at the top are from the live site after that update."
+		],
+		"screenshots": [
+			{
+				"alt": "The Victó gallery filtered to graphite drawings: a steam train, a bull and a horse",
+				"caption": "The gallery, filtered to graphite drawings.",
+				"device": "desktop",
+				"height": 900,
+				"src": "/images/screenshots/case-studies/victo/gallery-desktop.webp",
+				"width": 1440
+			},
+			{
+				"alt": "The Victó contact form for buying a piece, with name, email and message fields and a privacy policy checkbox",
+				"caption": "The form for buying a piece.",
+				"device": "desktop",
+				"height": 334,
+				"src": "/images/screenshots/case-studies/victo/contact-form.webp",
+				"width": 635
+			},
+			{
+				"alt": "The Victó home page on a Samsung Galaxy S25 Ultra",
+				"caption": "The home page on a Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 888,
+				"src": "/images/screenshots/case-studies/victo/hero-mobile.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "How I built an online gallery for the artist Victó as a gift: 65 drawings and paintings, filterable by medium and for sale, kept up to date and recently made more than five times lighter.",
+		"title": "Victó case study: an online gallery for an artist’s work"
+	},
+	"tagline": "A gallery for an artist’s drawings and paintings, built as a gift.",
+	"title": "Victó"
+}

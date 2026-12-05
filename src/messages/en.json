@@ -14,6 +14,35 @@
 	"breadcrumbs": {
 		"home": "Home"
 	},
+	"caseStudy": {
+		"approach": "Approach & decisions",
+		"backToPortfolio": "Portfolio",
+		"brief": "The brief",
+		"build": "How it's built",
+		"client": "Client",
+		"constraints": "Constraints",
+		"diagrams": {
+			"muraryu": {
+				"title": "How a contact form submission travels through the muraRyu site",
+				"visitor": "Visitor",
+				"pages": "Static pages",
+				"form": "Contact form",
+				"verify": "Bot check",
+				"lead": "Lead notification",
+				"confirmation": "Confirmation email"
+			}
+		},
+		"faq": "FAQ",
+		"lessons": "Lessons",
+		"link": "Case study",
+		"liveSite": "Visit the live site",
+		"metrics": "In numbers",
+		"outcome": "Outcome",
+		"readTime": "{minutes} min read",
+		"role": "Role",
+		"stack": "Stack",
+		"year": "Year"
+	},
 	"contact": {
 		"btn": "send message",
 		"email": "email",
@@ -288,14 +317,17 @@
 		"projects-title": "Projects",
 		"websites": [
 			{
+				"caseStudy": "muraryu",
 				"demo": "Live",
 				"github": "",
 				"link": "https://muraryu.com",
-				"src": "/images/screenshots/muraryu.webp",
+				"src": "/images/screenshots/muraryu-card.webp",
+				"srcDark": "/images/screenshots/muraryu-card-dark.webp",
 				"summary": "MuraRyu is a new condominium management company.",
 				"title": "muraRyu"
 			},
 			{
+				"caseStudy": "victo",
 				"demo": "Live",
 				"github": "",
 				"link": "https://victo.pages.dev",
@@ -304,6 +336,7 @@
 				"title": "victó's art gallery"
 			},
 			{
+				"caseStudy": "insurbia",
 				"demo": "Live",
 				"github": "",
 				"link": "https://insurbia.com",

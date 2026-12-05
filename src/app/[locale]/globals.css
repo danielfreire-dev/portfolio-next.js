@@ -265,6 +265,40 @@ a[href^="https"]:not([href*="daniel-freire.com"])::after {
 	background-image: none;
 }
 
+/* Case study screenshots: show the variant matching the active theme. */
+.theme-img-dark {
+	display: none;
+}
+
+html.dark .theme-img-dark,
+:root:has(#theme-toggle:checked) .theme-img-dark {
+	display: block;
+}
+
+html.dark .theme-img-light,
+:root:has(#theme-toggle:checked) .theme-img-light {
+	display: none;
+}
+
+.case-study::after {
+	content: "";
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	margin-left: 0.3em;
+
+	/* Use the SVG as a mask */
+	mask-image: url("/images/icons/study-case.svg");
+	mask-repeat: no-repeat;
+	mask-size: contain;
+
+	/* Fill the masked area with your theme color variable */
+	background-color: var(--text, currentColor);
+
+	/* Fallback for older browsers */
+	background-image: none;
+}
+
 /* eslint-disable-next-line css/no-invalid-at-rules */
 @theme inline {
 	--color-background: var(--background);

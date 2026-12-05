@@ -1,0 +1,175 @@
+{
+	"approach": [
+		{
+			"text": "Sem nada de onde partir, desenhei primeiro o logótipo e a identidade visual e só depois escrevi os textos. Claros, calmos e concretos: é assim que queremos que soe quem trata do dinheiro do nosso prédio.",
+			"title": "Uma marca antes de um website"
+		},
+		{
+			"text": "A administração de condomínios não é um setor conhecido pelos seus websites. Um layout limpo, muito espaço em branco, ilustrações de linhas simples e um tema claro ou escuro que segue o dispositivo do visitante fizeram a MuraRyu parecer uma empresa estabelecida desde o primeiro dia.",
+			"title": "Um design fresco e moderno"
+		},
+		{
+			"text": "O formulário de contacto pede a morada do condomínio e o número de frações. Esse campo extra diz ao cliente a dimensão do trabalho antes de ligar de volta.",
+			"title": "Um formulário que qualifica contactos"
+		},
+		{
+			"text": "As pessoas procuram administração de condomínios por zona. Cada página local tem textos próprios sobre essa zona e sobre o que implica gerir um prédio lá, além de ligações para zonas vizinhas. Ajudam os motores de pesquisa e mostram aos visitantes que a MuraRyu está perto.",
+			"title": "Dezenas de páginas locais"
+		},
+		{
+			"text": "O site corre na rede da Cloudflare: fiável, seguro e rápido onde quer que o visitante esteja. Como já estava lá, o Cloudflare Turnstile foi a forma natural de manter os bots fora do formulário sem obrigar ninguém a resolver puzzles.",
+			"title": "Alojado na Cloudflare"
+		},
+		{
+			"text": "A análise de tráfego começa com o consentimento recusado e só é ativada depois de o visitante aceitar no banner de cookies.",
+			"title": "Privacidade por defeito"
+		}
+	],
+	"brief": [
+		"A MuraRyu chegou até mim como uma empresa de administração de condomínios acabada de nascer. Sem logótipo, sem website, sem textos, sem fotografias. Apenas um negócio que precisava de ser levado a sério por quem gere prédios e por quem neles vive.",
+		"O objetivo era fácil de dizer e difícil de cumprir: transformar visitantes em pedidos de orçamento. Quem gere um prédio ou nele vive deve chegar ao site, perceber o que a MuraRyu faz, confiar nela e pedir um orçamento.",
+		"Fiquei com tudo: a marca, os textos, o design, o desenvolvimento, o SEO e a manutenção depois do lançamento."
+	],
+	"build": {
+		"body": [
+			"Por baixo, é um site em Next.js estilizado com Tailwind CSS e publicado em Cloudflare Workers através do OpenNext. As páginas são pré-renderizadas, por isso os visitantes recebem HTML estático a partir da edge, e o servidor só trabalha a sério quando alguém envia o formulário.",
+			"O formulário é enviado para uma server action. Esta verifica o token do Turnstile, limpa e valida cada campo e depois envia dois emails através do Resend: um aviso de novo contacto para a MuraRyu, com tudo o que precisam para ligar de volta, e uma confirmação para o visitante, para que saiba que a mensagem chegou.",
+			"Cada página local inclui dados estruturados que descrevem o serviço e a zona que abrange. Juntamente com o sitemap e os metadados de cada página, isso diz aos motores de pesquisa exatamente sobre o que é cada página."
+		],
+		"stack": [
+			{
+				"name": "Next.js",
+				"role": "Páginas pré-renderizadas e a server action do formulário"
+			},
+			{
+				"name": "Tailwind CSS",
+				"role": "Estilos, incluindo os temas claro e escuro"
+			},
+			{
+				"name": "Cloudflare Workers + OpenNext",
+				"role": "Alojamento na edge"
+			},
+			{
+				"name": "Cloudflare Turnstile",
+				"role": "Proteção contra bots no formulário de contacto"
+			},
+			{
+				"name": "Resend + React Email",
+				"role": "Aviso de novo contacto e email de confirmação para o visitante"
+			},
+			{
+				"name": "Google Analytics 4",
+				"role": "Dados de tráfego, apenas após consentimento de cookies"
+			}
+		]
+	},
+	"constraints": [
+		{
+			"text": "Cada hora tinha de ir para algo que um visitante notasse ou que um motor de pesquisa recompensasse, e os custos de funcionamento tinham de ficar perto de zero.",
+			"title": "Um orçamento reduzido"
+		},
+		{
+			"text": "Uma empresa nova não é encontrada sem website. A primeira versão tinha de ir para o ar depressa e continuar a melhorar depois do lançamento.",
+			"title": "Um prazo"
+		},
+		{
+			"text": "O cliente gere um negócio, não um website. Seria eu a mantê-lo, por isso tinha de ser simples de atualizar e difícil de estragar.",
+			"title": "Alguém tem de o manter"
+		}
+	],
+	"hero": {
+		"alt": "Secção do website da MuraRyu sobre gestão de condomínios com excelência e transparência, ao lado de uma ilustração de um edifício",
+		"height": 828,
+		"src": "/images/screenshots/case-studies/muraryu/hero.webp",
+		"srcDark": "/images/screenshots/case-studies/muraryu/hero-dark.webp",
+		"width": 1440
+	},
+	"lessons": [
+		{
+			"text": "Os visitantes julgam em segundos uma empresa de que nunca ouviram falar. No início, a marca, os textos e o design fizeram mais pela MuraRyu do que qualquer funcionalidade.",
+			"title": "Uma empresa nova precisa de credibilidade antes de funcionalidades"
+		},
+		{
+			"text": "Trocar o nome do sítio num modelo é fácil e inútil. Cada página justifica o seu lugar com textos escritos para essa zona.",
+			"title": "Páginas de SEO local precisam de conteúdo real e distinto"
+		},
+		{
+			"text": "Pedir o número de frações custa ao visitante uns segundos e afasta os meros curiosos antes de alguém pegar no telefone.",
+			"title": "Qualificar contactos no próprio formulário"
+		}
+	],
+	"meta": {
+		"client": "MuraRyu",
+		"role": "Desenvolvimento, SEO e manutenção",
+		"stack": [
+			"Next.js",
+			"Tailwind CSS",
+			"Cloudflare",
+			"Resend"
+		],
+		"year": "2025"
+	},
+	"metrics": [
+		{
+			"label": "Desempenho (desktop)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "99"
+		},
+		{
+			"label": "Desempenho (telemóvel)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "93"
+		},
+		{
+			"label": "SEO",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "100"
+		},
+		{
+			"label": "Deslocamento do layout (CLS)",
+			"source": "Lighthouse 12.6.1 on https://muraryu.com, median of 3 runs, 2026-12-01",
+			"value": "0"
+		}
+	],
+	"outcome": {
+		"body": [
+			"A MuraRyu entrou no ar cerca de seis semanas depois do primeiro commit, com uma marca, um website e um formulário de contacto pronto a receber pedidos de orçamento desde o primeiro dia.",
+			"Um ano depois, continuo a mantê-lo. Desde o lançamento, acrescentei as páginas locais, afinei o formulário, fiz várias rondas de melhorias de SEO e mantive a stack atualizada. Os números no topo são o que o Lighthouse mede hoje no site em produção."
+		],
+		"screenshots": [
+			{
+				"alt": "Secção de serviços da MuraRyu com seis serviços, cada um com um ícone e uma descrição curta",
+				"caption": "A visão geral dos serviços, em desktop.",
+				"device": "desktop",
+				"height": 1118,
+				"src": "/images/screenshots/case-studies/muraryu/services-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/services-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "Formulário de contacto da MuraRyu com campos para nome, email, telefone, morada do condomínio, número de frações e mensagem",
+				"caption": "O formulário pede o número de frações, por isso cada pedido chega já com a dimensão do trabalho.",
+				"device": "desktop",
+				"height": 1210,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-desktop.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-desktop-dark.webp",
+				"width": 1440
+			},
+			{
+				"alt": "O formulário de contacto da MuraRyu num Samsung Galaxy S25 Ultra",
+				"caption": "O mesmo formulário num Samsung Galaxy S25 Ultra.",
+				"device": "mobile",
+				"height": 1900,
+				"src": "/images/screenshots/case-studies/muraryu/contact-form-mobile.webp",
+				"srcDark": "/images/screenshots/case-studies/muraryu/contact-form-mobile-dark.webp",
+				"width": 824
+			}
+		]
+	},
+	"seo": {
+		"description": "Como criei a marca, escrevi os textos e construí um website rápido e preparado para os motores de pesquisa para a MuraRyu, uma nova empresa de administração de condomínios, e porque continuo a mantê-lo.",
+		"title": "Caso de estudo MuraRyu: marca e website para uma administração de condomínios"
+	},
+	"tagline": "Uma marca, um website e um formulário de contacto para uma empresa de administração de condomínios que começou do zero.",
+	"title": "MuraRyu"
+}
