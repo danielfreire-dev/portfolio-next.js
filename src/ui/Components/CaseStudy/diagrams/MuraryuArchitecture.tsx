@@ -118,11 +118,11 @@ function Edge({
  * Architecture of the muraRyu site: how pages and contact submissions flow.
  *
  * A visitor gets prerendered pages from a Cloudflare Worker (Next.js via
- * OpenNext).  The contact form posts to a server action, which checks the
- * Turnstile token and then sends two emails through Resend: a lead
- * notification to the owner and a confirmation to the visitor.  Facts
- * verified against the `CondoManagement` repo (`src/lib/sendContactForm.ts`,
- * `wrangler.jsonc`).
+ * OpenNext), grouped inside a dashed Worker container in the diagram.  The
+ * contact form posts to a server action, which checks the Turnstile token and
+ * then sends two emails through Resend: a lead notification to the owner and a
+ * confirmation to the visitor.  Facts verified against the `CondoManagement`
+ * repo (`src/lib/sendContactForm.ts`, `wrangler.jsonc`).
  *
  * Rendered as inline SVG with `role="img"` + `<title>` for assistive tech.
  * The wrapper scrolls horizontally on narrow screens instead of shrinking
@@ -153,7 +153,6 @@ export function MuraryuArchitecture({ labels }: { labels: MuraryuDiagramLabels }
 					</marker>
 				</defs>
 
-				{/* Worker container */}
 				<rect
 					x={180}
 					y={20}

@@ -48,15 +48,27 @@ function fieldErrorKey(el: HTMLInputElement | HTMLTextAreaElement): FieldErrorKe
  *
  * Field errors (WCAG 3.3.1 / 3.3.3): the form uses `noValidate` and shows its
  * own translated message under each invalid field, tied to it with
- * `aria-describedby` + `aria-invalid`. A field is checked when it loses focus
- * after being edited, re-checked as the user types once it shows an error, and
- * all fields are checked on submit, which moves focus to the first invalid one.
+ * `aria-describedby` + `aria-invalid`. `editedFields` tracks fields the user
+ * has edited so untouched fields aren't flagged on blur; checkboxes have no
+ * "while typing" phase, while other fields re-check once flagged. All fields
+ * are checked on submit, moving focus to the first invalid one.
+ *
+ * Layout: the input rows use `w-fit` to set the wrapper's width, and the
+ * textarea uses `w-0 min-w-[calc(100%-0.5rem)]` so it contributes no intrinsic
+ * width and stretches to match the input rows (minus the `ml-2` offset) on
+ * every breakpoint. The privacy policy link uses a plain `Link` (not
+ * `TransitionLink`) so it opens in a new tab without losing typed input; the
+ * internal route key is localized by next-intl (e.g. `/de/datenschutz`).
  *
  * Turnstile widget loading is handled with a progressive retry strategy:
  * if the Turnstile script hasn't fired onLoad within 3 seconds the widget
  * is force-remounted by bumping a React key; this repeats every 6 seconds
- * until the script loads. If the Turnstile site key environment variable
- * is missing the component renders nothing to avoid a broken widget.
+ * until the script loads. On load, `turnstileStatus` is only reset to
+ * `"required"` on initial load (never overwriting a previously successful
+ * verification on re-render). On verify, the single-use token is stored for
+ * server-side validation inside `submitContact`. If the Turnstile site key
+ * environment variable is missing the component renders nothing to avoid a
+ * broken widget.
  *
  * @todo Add form input sanitisation before sending data to the server.
  */
@@ -69,7 +81,6 @@ const ContactForm = () => {
 	const [turnstileLoaded, setTurnstileLoaded] = useState(false);
 	const [turnstileKeyCounter, setTurnstileKeyCounter] = useState(0);
 	const [fieldErrors, setFieldErrors] = useState<Partial<Record<ValidatedField, string>>>({});
-	/** Fields the user has edited; untouched fields aren't flagged on blur. */
 	const editedFields = useRef(new Set<string>());
 
 	const t = useTranslations("contact");
@@ -102,15 +113,6 @@ const ContactForm = () => {
 		return null;
 	}
 
-	/**
-	 * Handles form submission by delegating to the `submitContact` server
-	 * action, which validates the Turnstile token server-side.
-	 *
-	 * Skips the round-trip when the widget hasn't produced a token yet.
-	 * On success the form is hidden and a farewell message is shown; on
-	 * failure the error is surfaced via the `error` state and the widget
-	 * is reset so the user can retry with a fresh token.
-	 */
 	/** Validates one control, updates its message, and returns whether it is valid. */
 	function validateField(el: HTMLInputElement | HTMLTextAreaElement): boolean {
 		const key = fieldErrorKey(el);
@@ -122,13 +124,16 @@ const ContactForm = () => {
 	const errorProps = (field: ValidatedField) =>
 		fieldErrors[field] ? { "aria-invalid": true, "aria-describedby": `${field}-error` } : {};
 
-	/** The message element referenced by {@link errorProps}. */
+	/**
+	 * The message element referenced by {@link errorProps}.
+	 *
+	 * Uses `w-0` + `min-w` on text fields so a long message wraps to the field's
+	 * width instead of widening the `w-fit` wrapper (same trick as the textarea).
+	 */
 	const renderFieldError = (field: ValidatedField) =>
 		fieldErrors[field] ?
 			<p
 				id={`${field}-error`}
-				// Text fields: w-0 + min-w so a long message wraps to the field's width
-				// instead of widening the w-fit wrapper (same trick as the textarea).
 				className={`text-sm text-(--error) ${
 					field === "privacy-policy-check" ? "mt-1" : "w-0 min-w-[calc(100%-0.5rem)] ml-2 mb-1"
 				}`}>
@@ -136,6 +141,16 @@ const ContactForm = () => {
 			</p>
 		:	null;
 
+	/**
+	 * Handles form submission by delegating to the `submitContact` server
+	 * action, which validates the Turnstile token server-side.
+	 *
+	 * Skips the round-trip when the widget hasn't produced a token yet.
+	 * On success the form is hidden and a farewell message is shown; on
+	 * failure the error is surfaced via the `error` state and the widget
+	 * is remounted to obtain a fresh single-use token for a retry (since
+	 * the server has consumed the previous one).
+	 */
 	async function sendContactForm(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
 
@@ -167,8 +182,6 @@ const ContactForm = () => {
 			console.error("ContactForm submission failed:", result.error);
 			setError(result.error);
 			setLoading("error");
-			// Turnstile tokens are single-use and the server has consumed this
-			// one, so remount the widget to obtain a fresh token for a retry.
 			setTurnstileToken(null);
 			setTurnstileStatus("required");
 			setTurnstileKeyCounter((prev) => prev + 1);
@@ -183,7 +196,6 @@ const ContactForm = () => {
 				onChange={(e) => {
 					if (!isValidatedControl(e.target)) return;
 					editedFields.current.add(e.target.name);
-					// Checkboxes have no "while typing" phase; others re-check once flagged.
 					if (e.target.type === "checkbox" || fieldErrors[e.target.name as ValidatedField]) validateField(e.target);
 				}}
 				onBlur={(e) => {
@@ -193,9 +205,6 @@ const ContactForm = () => {
 				}}
 				aria-label={t("formAriaLabel")}
 				className={`mx-5 flex flex-col flex-nowrap items-center ${loading === "submitted" && "hidden"}`}>
-				{/* w-fit: the input rows set this wrapper's width; the textarea
-				    below then stretches to match them (first input's left edge to
-				    the last input's right edge) on every breakpoint. */}
 				<div className="flex flex-col w-fit">
 					<div className="name-div flex flex-col lg:flex-row">
 						<section className="flex flex-col">
@@ -299,8 +308,6 @@ const ContactForm = () => {
 							required
 							aria-required="true"
 							{...errorProps("message")}
-							// w-0 + min-w: contributes no intrinsic width to the w-fit wrapper,
-							// then fills it (minus the ml-2 offset shared with the inputs).
 							className="w-0 min-w-[calc(100%-0.5rem)] bg-(--surface) ml-2 my-1 field-sizing-content min-h-[4lh] user-valid:border-(--success) autofill:bg-(--secondary) user-invalid:border-(--error) aria-invalid:border-(--error)"
 							spellCheck
 						/>
@@ -323,9 +330,6 @@ const ContactForm = () => {
 							{...errorProps("privacy-policy-check")}
 						/>{" "}
 						{t("privacyPolicyCheck")}{" "}
-						{/* Plain Link (not TransitionLink): it must open in a new tab so the
-						    visitor doesn't lose what they've typed.  The internal route key
-						    is localized by next-intl (e.g. /de/datenschutz). */}
 						<Link
 							href="/privacy-policy"
 							target="_blank"
@@ -360,8 +364,6 @@ const ContactForm = () => {
 								setLoading("error");
 							}}
 							onLoad={() => {
-								// Only set "required" on initial load — never overwrite
-								// a previously successful verification (e.g. on re-render).
 								if (turnstileStatus === "required" || turnstileStatus === "error" || turnstileStatus === "expired") {
 									setTurnstileStatus("required");
 								}
@@ -369,8 +371,6 @@ const ContactForm = () => {
 								setTurnstileLoaded(true);
 							}}
 							onVerify={(token) => {
-								// The token is validated server-side inside the
-								// submitContact action (tokens are single-use).
 								setTurnstileToken(token);
 								setTurnstileStatus("success");
 								setError(null);

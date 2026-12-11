@@ -49,9 +49,9 @@ export function useIsActivePath(): (targetPath: string) => boolean {
 	/**
 	 * Determines whether a given target path matches the current URL.
 	 *
-	 * Handles the home route as a special case and uses prefix matching
-	 * (with a trailing slash guard) for all other routes so nested pages
-	 * are correctly identified as children.
+	 * Matches the home route (`"/"`) only against `"/"` or `""`, and uses exact
+	 * or child-route prefix matching (with a trailing slash guard, preventing
+	 * `/contact` from matching `/contact-us`) for all other routes.
 	 *
 	 * @param targetPath - The canonical path to check against (e.g., `"/contact"`).
 	 * @returns `true` if the current path matches or is a child of `targetPath`.
@@ -60,12 +60,10 @@ export function useIsActivePath(): (targetPath: string) => boolean {
 		const normalizedTarget = normalizePath(targetPath);
 		const normalizedPath = normalizePath(pathname);
 
-		// Home route: match exactly "/" or empty string
 		if (targetPath === "/") {
 			return normalizedPath === "/" || normalizedPath === "";
 		}
 
-		// Exact match or child route (prevents /contact matching /contact-us)
 		return normalizedPath === normalizedTarget || normalizedPath.startsWith(`${normalizedTarget}/`);
 	};
 

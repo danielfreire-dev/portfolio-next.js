@@ -79,10 +79,12 @@ const WebsiteCards = () => {
 	 * array of portfolio card elements.
 	 *
 	 * Reads the raw translation array for the given key and renders each item
-	 * as a card with an image, title, demo/GitHub links, and summary text.
-	 * The first card in each collection is loaded eagerly (eager) to improve
-	 * LCP; all subsequent cards use lazy loading. Each card is wrapped in
-	 * Suspense with a `WebsiteCardSkeleton` fallback to avoid layout shift.
+	 * as a card with an image, title (sharing one link so keyboard and
+	 * screen-reader users meet each project once instead of twice), demo/GitHub
+	 * links, and summary text. The first card in each collection is loaded
+	 * eagerly to improve LCP; all subsequent cards use lazy loading. Each card
+	 * is wrapped in Suspense with a `WebsiteCardSkeleton` fallback to avoid
+	 * layout shift.
 	 *
 	 * @param items - The translation key identifying the collection.
 	 * @returns An array of JSX card elements.
@@ -95,8 +97,6 @@ const WebsiteCards = () => {
 					fallback={<WebsiteCardSkeleton />}
 					key={item.title}>
 					<div className=" max-w-lg last:mr-0 mb-6 p-3 surface-cards">
-						{/* One link for title + screenshot, so keyboard and screen-reader
-						    users meet each project once instead of twice. */}
 						{studyHref ?
 							<TransitionLink
 								href={studyHref}

@@ -14,26 +14,27 @@ declare global {
 /**
  * Google Analytics 4 integration component.
  *
- * Injects the GA4 script tag and initialises gtag. The consent default is
- * `denied` unless the visitor previously granted analytics consent (read
- * from the CookieBanner's localStorage entry before any hit is sent), so
- * returning visitors are tracked without waiting for React to hydrate.
+ * Injects the GA4 library script (loaded asynchronously after the page becomes
+ * interactive) and the inline initialisation script that sets up `dataLayer`,
+ * reads the consent default from the CookieBanner's localStorage entry (`denied`
+ * unless analytics consent was previously granted, so returning visitors are
+ * tracked without waiting for React to hydrate), and records the initial page
+ * view.
  *
- * The inline init script sends the initial page view; subsequent
- * client-side navigations are tracked via `usePathname`/`useSearchParams`.
+ * Tracks `lastTrackedUrl` (null until first render) so subsequent client-side
+ * navigations via `usePathname`/`useSearchParams` only report actual URL
+ * changes, avoiding duplicate hits from the inline init script or Strict Mode
+ * effect re-runs.
  */
 export default function GoogleAnalytics({ GA_MEASUREMENT_ID }: { GA_MEASUREMENT_ID: string }) {
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
-	/** Last URL a page view was recorded for (null until first render). */
 	const lastTrackedUrl = useRef<string | null>(null);
 
 	useEffect(() => {
 		const query = searchParams.toString();
 		const url = query ? `${pathname}?${query}` : pathname;
 
-		// The inline init script already records the initial page view, and
-		// Strict Mode re-runs effects — only report actual URL changes.
 		if (lastTrackedUrl.current === null || lastTrackedUrl.current === url) {
 			lastTrackedUrl.current = url;
 			return;
@@ -49,13 +50,11 @@ export default function GoogleAnalytics({ GA_MEASUREMENT_ID }: { GA_MEASUREMENT_
 
 	return (
 		<>
-			{/* GA4 library script loaded asynchronously after page becomes interactive */}
 			<Script
 				strategy="afterInteractive"
 				src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
 			/>
 
-			{/* Initialisation script: sets up dataLayer, consent default (from stored choice), and initial page view */}
 			<Script
 				id="google-analytics"
 				strategy="afterInteractive"

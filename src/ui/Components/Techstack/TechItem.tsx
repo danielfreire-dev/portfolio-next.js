@@ -11,6 +11,12 @@ export type Tech = {
 	categories: string[];
 };
 
+/**
+ * Renders a single technology item card linking to its official site.
+ *
+ * The logo is decorative (`aria-hidden` / empty `alt`); the visible technology
+ * name below provides the link's accessible name.
+ */
 export function TechItem({ tech }: { tech: Tech }) {
 	const SvgComponent = tech.svgr && tech.svgr in SVGs ? (SVGs as Record<string, ElementType>)[tech.svgr] : undefined;
 
@@ -21,7 +27,6 @@ export function TechItem({ tech }: { tech: Tech }) {
 				target="_blank"
 				rel="noopener noreferrer"
 				className="surface-cards flex flex-col items-center justify-center p-4 hover:scale-105 transition-transform duration-300 h-full text-center group">
-				{/* Logo is decorative: the visible name below is the link's accessible name. */}
 				<div className="flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 mb-2">
 					{SvgComponent ?
 						<SvgComponent

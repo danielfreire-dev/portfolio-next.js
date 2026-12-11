@@ -4,8 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 /**
  * Generates the Web App Manifest for Progressive Web App (PWA) support.
  *
- * Uses the current locale for the app name and configures the display mode,
- * theme color, icons, and locale-scoped start URL for the installed app.
+ * Enables static rendering for the resolved locale, uses the current locale for
+ * the app name, and configures the display mode, theme color, icons, and
+ * locale-scoped start URL for the installed app.
  */
 export default async function manifest({
 	params,
@@ -14,7 +15,6 @@ export default async function manifest({
 }): Promise<MetadataRoute.Manifest> {
 	const { locale } = await params;
 
-	// Enable static rendering for this locale
 	setRequestLocale(locale);
 
 	const t = await getTranslations({ namespace: "metadata", locale });

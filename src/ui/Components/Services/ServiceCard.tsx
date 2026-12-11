@@ -14,16 +14,16 @@ interface ServiceCardProps {
 /**
  * Service card component.
  *
- * Renders an icon image, title, and description for a single service offering.
- * Uses a horizontal layout with a compact icon (matching TechCards sizing)
- * and the text content beside it.
+ * Renders a decorative icon image (empty `alt`, since the title right next to
+ * it already names the service), title, and description for a single service
+ * offering. Uses a horizontal layout with a compact icon (matching TechCards
+ * sizing) and the text content beside it.
  */
 const ServiceCard = ({ title, text, icon }: ServiceCardProps) => {
 	return (
 		<div className="flex flex-row items-start gap-4 w-full max-w-lg p-4 surface-cards h-full">
 			<Suspense fallback="Loading...">
 				<div className="shrink-0  rounded-md">
-					{/* Decorative: the title right next to it already names the service. */}
 					<Image
 						src={icon}
 						alt=""

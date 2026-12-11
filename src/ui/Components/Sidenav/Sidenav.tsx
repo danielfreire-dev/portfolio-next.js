@@ -17,20 +17,21 @@ import MobileSlideBtn from "./MobileSlideBtn";
  * Sidenav - Main sidebar navigation component.
  *
  * Renders a fixed/sticky sidebar containing:
- * - Site logo and role title (linked to home)
+ * - Site logo (rendered as a `<p>` rather than a heading, since every page
+ *   including home provides its own `<h1>`) and role title (linked to home)
  * - Navigation links via `NavigationList`
  * - Social icons (GitHub, LinkedIn)
  * - Locale switcher and theme toggle
  * - Footer blurb with attribution and legal links
  *
- * On mobile the sidenav slides in/out via `MobileSlideBtn`.
+ * On mobile the sidenav slides in/out via `MobileSlideBtn`; pressing Escape
+ * closes the mobile menu and returns focus to its toggle button.
  */
 const Sidenav = () => {
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const t = useTranslations("sidenav");
 	const toggleRef = useRef<HTMLButtonElement>(null);
 
-	// Escape closes the mobile menu and returns focus to its toggle button.
 	useEffect(() => {
 		if (!isOpen) return;
 		const onKeyDown = (e: KeyboardEvent) => {
@@ -56,7 +57,6 @@ const Sidenav = () => {
 						href="/"
 						isOpen={isOpen}
 						setIsOpen={setIsOpen}>
-						{/* Not a heading: every page, home included (hero), provides its own <h1>. */}
 						<p
 							className="text-5xl capitalize flex justify-center max-w-full truncate text-(--primary) mt-5 transition delay-150 duration-900 ease-in-out hover:text-(--accent1)"
 							id="logo">

@@ -18,27 +18,20 @@ type Phase = "idle" | "covering" | "uncovering";
  * 2. **Animation ends** → dispatches `transition:covered` so TransitionLink
  *    knows it's safe to navigate.
  * 3. **Pathname changes** → The overlay detects the URL change directly
- *    (it lives in the layout and persists across navigations).  If the
- *    curtain is covering, it auto-transitions to `"uncovering"`.
- * 4. **Animation ends** → Phase = `"idle"` → overlay unmounts.
+ *    (it lives in the layout and persists across navigations, surviving React
+ *    reconciliation even when TransitionLink instances unmount). Initial mount
+ *    is skipped via `isInitialMount` so it only reacts to actual navigation
+ *    changes; if the curtain is covering, it auto-transitions to `"uncovering"`.
+ * 4. **Animation ends** → Phase = `"idle"` → overlay unmounts (rendering
+ *    nothing while idle to avoid an empty DOM node).
  *
  * `<main>` remains a server component — only this thin overlay is client-side.
  */
 export function TransitionOverlay() {
 	const [phase, setPhase] = useState<Phase>("idle");
 	const pathname = usePathname();
-
-	/** Skip the initial mount — only react to *actual* navigation changes. */
 	const isInitialMount = useRef(true);
 
-	/**
-	 * Watch for URL changes.  When the curtain is covering and the pathname
-	 * updates (navigation completed), slide it out to reveal the new page.
-	 *
-	 * This approach survives React reconciliation — TransitionLink instances
-	 * may unmount during route changes, but TransitionOverlay persists in the
-	 * layout and detects the pathname change directly.
-	 */
 	useEffect(() => {
 		if (isInitialMount.current) {
 			isInitialMount.current = false;
@@ -68,7 +61,6 @@ export function TransitionOverlay() {
 		};
 	}, []);
 
-	/* Nothing to render while idle — avoids an empty DOM node. */
 	if (phase === "idle") return null;
 
 	return (

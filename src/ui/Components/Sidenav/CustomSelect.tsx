@@ -54,20 +54,17 @@ const CustomSelect = ({ defaultValue, locales }: CustomLocaleSelectProps) => {
 	 * Handles locale selection by updating the URL pathname with the new locale.
 	 *
 	 * Uses `router.replace` inside `startTransition` to avoid blocking the UI
-	 * while the new locale's message bundle is loaded. The `@ts-expect-error`
-	 * directive suppresses a TypeScript mismatch between the dynamic `params`
-	 * shape and the typed route path — at runtime these always align because
-	 * the current route's params and pathname come from the same URL.
+	 * while the new locale's message bundle is loaded. Passes the resolved
+	 * pathname string directly so next-intl's router matches it against the
+	 * routing config to find the template and generate the correct localized URL;
+	 * TypeScript types don't include dynamic route templates in the string
+	 * literal union, so the target is asserted.
 	 */
 	const handleLocaleChange = (nextLocale: string) => {
 		setSelectedLocale(nextLocale);
 		setIsOpen(false);
 
 		startTransition(() => {
-			// Use pathname string directly - next-intl's router will match the
-			// resolved pathname against the routing config to find the template
-			// and generate the correct localized URL. TypeScript types don't include
-			// dynamic route templates in the string literal union, so we assert.
 			router.replace(
 				switchLocaleHref(pathname, params as Record<string, string>, nextLocale) as Parameters<typeof router.replace>[0],
 				{ locale: nextLocale },

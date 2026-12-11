@@ -150,8 +150,11 @@ const googleAnalytics = process.env.NEXT_PUBLIC_GA4;
  * Root layout component for the application.
  *
  * Validates the incoming locale against the supported list (triggers 404 if
- * invalid), loads the corresponding i18n messages, and renders the full HTML
- * shell with font variables, analytics, cookie consent provider, and the
+ * invalid), loads the corresponding i18n messages (serialising only the subset
+ * needed by global Client Components while Server Components read the full set
+ * on the server), and renders the full HTML shell with font variables, a
+ * WCAG 2.4.1 skip-to-content link as the first focusable element so keyboard
+ * users can jump past the sidenav, analytics, cookie consent provider, and the
  * persistent sidenav navigation.
  *
  * @param children - Page content rendered inside the main content area.
@@ -171,8 +174,6 @@ export default async function RootLayout({
 
 	setRequestLocale(locale);
 
-	// Only the messages that global Client Components need are serialised
-	// into the page; Server Components read the full set on the server.
 	const messages = pickMessages(await getMessages(), GLOBAL_CLIENT_MESSAGES);
 	const a11y = await getTranslations("sidenav.a11y");
 
@@ -195,7 +196,6 @@ export default async function RootLayout({
 			</head>
 			<body
 				className={`${Logo.variable} ${Heading.variable} ${Text.variable} ${Small.variable} ${SmallItalic.variable} antialiased flex min-h-screen selection:bg-(--primary) selection:text-(--selector-txt) `}>
-				{/* WCAG 2.4.1: first focusable element, lets keyboard users jump past the sidenav. */}
 				<a
 					href="#main"
 					className="skip-link">

@@ -50,9 +50,7 @@ function loadConsent(): { prefs: ConsentPrefs } | null {
 function saveConsent(prefs: ConsentPrefs) {
 	try {
 		localStorage.setItem(STORAGE_KEY, JSON.stringify({ prefs, timestamp: Date.now() }));
-	} catch {
-		/* Storage full or unavailable — silently ignore */
-	}
+	} catch {}
 }
 
 /**
@@ -74,9 +72,15 @@ function updateAnalyticsConsent(granted: boolean) {
 /**
  * Root providers wrapper that replaces the `react-cookie-manager` library.
  *
- * Renders a fixed bottom cookie-consent banner with Accept All / Decline All /
- * Manage buttons. The Manage button opens a modal with granular toggles for
- * Analytics, Social and Advertising cookies (Essential is always on).
+ * Renders a fixed bottom cookie-consent banner (message + Accept All / Decline
+ * All / Manage / privacy-policy buttons). The Manage button opens a modal with a
+ * backdrop, modal panel, category toggles for Essential (always enabled,
+ * read-only), Analytics, Social, and Advertising cookies, and action buttons.
+ *
+ * Accessibility: sets `scrollPaddingBottom` while the banner is visible so
+ * focus-driven scrolling stops above the fixed banner (WCAG 2.4.11), and
+ * manages modal focus by moving focus into the dialog, trapping Tab inside it,
+ * closing on Escape, and returning focus to the opener on close.
  *
  * Consent is persisted to `localStorage` so the banner stays hidden once the
  * user has made a choice. Granting analytics consent calls `window.gtag` to
@@ -130,8 +134,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		updateAnalyticsConsent(consent.analytics);
 	}, [consent]);
 
-	// WCAG 2.4.11: the fixed banner must not hide the element that has focus.
-	// Scroll padding makes focus-driven scrolling stop above the banner.
 	useEffect(() => {
 		if (!showBanner || !bannerRef.current) return;
 		const root = document.documentElement;
@@ -141,8 +143,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		};
 	}, [showBanner, hydrated]);
 
-	// Modal focus management: move focus into the dialog, keep Tab inside it,
-	// close on Escape, and hand focus back to the opener when it closes.
 	useEffect(() => {
 		if (!showManage || !dialogRef.current) return;
 		const dialog = dialogRef.current;
@@ -184,7 +184,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		<>
 			{children}
 
-			{/* ---- Cookie Consent Banner ---- */}
 			{showBanner  && (
 					<div
 						ref={bannerRef}
@@ -198,7 +197,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 						<div
 							className="px-4 py-3 sm:px-6 sm:py-4 mx-auto max-w-5xl flex flex-col gap-3 sm:gap-4"
 							style={{ backgroundColor: "var(--surface)", color: "var(--text)" }}>
-							{/* Message */}
 							<div className="flex-1 min-w-0">
 								<h3
 									className="text-sm sm:text-base font-semibold mb-0.5"
@@ -212,7 +210,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 								</p>
 							</div>
 
-							{/* Buttons */}
 							<div className="flex flex-wrap items-center gap-2 shrink-0">
 								<button
 									onClick={grantAll}
@@ -256,7 +253,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 				)
 			}
 
-			{/* ---- Manage Preferences Modal ---- */}
 			{showManage && (
 				<div
 					ref={dialogRef}
@@ -264,14 +260,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 					role="dialog"
 					aria-modal="true"
 					aria-labelledby="cookie-manage-title">
-					{/* Backdrop */}
 					<div
 						className={`absolute inset-0 ${styles?.backdrop ?? ""}`}
 						onClick={() => setShowManage(false)}
 						aria-hidden="true"
 					/>
 
-					{/* Modal panel */}
 					<div
 						className="relative w-full max-w-lg rounded-xl shadow-lg p-5 sm:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
 						style={{
@@ -290,7 +284,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							{t("manageMessage")}
 						</p>
 
-						{/* Essential — always enabled, read-only */}
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
 								<h4
@@ -321,7 +314,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							</div>
 						</div>
 
-						{/* Analytics */}
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
 								<h4
@@ -347,7 +339,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							</div>
 						</div>
 
-						{/* Social */}
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
 								<h4
@@ -373,7 +364,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							</div>
 						</div>
 
-						{/* Advertising */}
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
 								<h4
@@ -399,7 +389,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							</div>
 						</div>
 
-						{/* Actions */}
 						<div className="flex flex-wrap justify-end gap-2 mt-2">
 							<button
 								onClick={() => setShowManage(false)}

@@ -39,7 +39,8 @@ interface CarouselItemProps {
  * Image carousel component.
  *
  * Displays a horizontal sliding carousel with previous/next navigation.
- * Supports infinite looping by rotating the item order in state.
+ * Supports infinite looping by rotating the item order in state and creating
+ * a unique key per slide using its version number.
  */
 export default function Slider({ items }: SliderProps) {
 	const [slideOrder, setSlideOrder] = useState<number[]>(Array.from({ length: items.length }, (_, i) => i));
@@ -47,12 +48,12 @@ export default function Slider({ items }: SliderProps) {
 	const [isPaused, setIsPaused] = useState(false);
 	const [itemVersions, setItemVersions] = useState<Record<string, number>>({});
 
+	/** Advances to the next slide and increments the version for the moved item. */
 	const goNext = useCallback(() => {
 		setSlideOrder((prev) => {
 			const firstItemIndex = prev[0];
 			const firstItem = items[firstItemIndex];
 
-			// Update version for moved item
 			setItemVersions((prevVersions) => ({
 				...prevVersions,
 				[firstItem.imageUrl]: (prevVersions[firstItem.imageUrl] || 0) + 1,
@@ -62,12 +63,12 @@ export default function Slider({ items }: SliderProps) {
 		});
 	}, [items]);
 
+	/** Moves to the previous slide and increments the version for the moved item. */
 	const goPrev = useCallback(() => {
 		setSlideOrder((prev) => {
 			const lastItemIndex = prev[prev.length - 1];
 			const lastItem = items[lastItemIndex];
 
-			// Update version for moved item
 			setItemVersions((prevVersions) => ({
 				...prevVersions,
 				[lastItem.imageUrl]: (prevVersions[lastItem.imageUrl] || 0) + 1,
@@ -100,7 +101,6 @@ export default function Slider({ items }: SliderProps) {
 				aria-label={i("carouselSlidesLabel")}>
 				{slideOrder.map((itemIndex) => {
 					const itemSlice: CarouselItemProps = items[itemIndex];
-					/* Create unique key with version number */
 					const uniqueKey = `${itemSlice.imageUrl}-${itemVersions[itemSlice.imageUrl] || 0}`;
 
 					return (

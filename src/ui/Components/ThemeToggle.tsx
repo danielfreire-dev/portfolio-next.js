@@ -25,15 +25,16 @@ function getStoredTheme(): string | null {
 /**
  * Persists the theme preference to localStorage.
  *
+ * Silently ignores storage errors (e.g., private mode or quota exceeded) so
+ * the theme still applies for the current session.
+ *
  * @param value - The theme value to store.
  */
 function setStoredTheme(value: string): void {
 	if (typeof window === "undefined") return;
 	try {
 		localStorage.setItem(THEME_KEY, value);
-	} catch {
-		/* Storage unavailable (private mode, quota) — theme still applies for this session. */
-	}
+	} catch {}
 }
 
 /** Applies the theme to both the Zustand store and the `<html>` class list. */
@@ -45,11 +46,18 @@ function applyTheme(isDark: boolean, setValue: (value: boolean) => void): void {
 /**
  * Dark/light theme toggle component.
  *
- * Renders a visually hidden (but focusable) switch that controls the theme
- * state via Zustand; the visible sun/moon icon is its label.
- * On mount, reads the persisted preference from localStorage; if none
- * exists, falls back to the system `prefers-color-scheme` media query
- * and listens for OS-level changes so the theme stays in sync.
+ * Renders a visually hidden (but focusable per WCAG 2.1.1, since `hidden`
+ * would remove it from the tab order) input with `role="switch"` (announced as
+ * "Dark mode, switch, on/off") that controls the theme state via Zustand; the
+ * visible sun/moon icon is its label.
+ *
+ * On mount, re-adds the `theme-ready` class to `<html>`: locale switches
+ * remount the root `<html>` element and drop `theme-ready` set by the blocking
+ * script, without which `html:not(.theme-ready) *` in `globals.css` disables
+ * every animation (including the page-transition curtain). It then reads the
+ * persisted preference from localStorage; if none exists, falls back to the
+ * system `prefers-color-scheme` media query and listens for OS-level changes
+ * so the theme stays in sync.
  *
  * When toggled, the component immediately writes the choice to three
  * places to eliminate any flash of incorrect theme (FOUC):
@@ -64,11 +72,6 @@ const ThemeToggle = () => {
 	const t = useTranslations("sidenav");
 
 	useEffect(() => {
-		// Locale switches remount the root <html> element and drop the
-		// `theme-ready` class set by the blocking script. Without it the
-		// `html:not(.theme-ready) *` rule in globals.css disables every
-		// animation, including the page-transition curtain, so navigation
-		// never starts. Re-adding it here restores animations after a switch.
 		document.documentElement.classList.add("theme-ready");
 
 		const savedTheme = getStoredTheme();
@@ -113,8 +116,6 @@ const ThemeToggle = () => {
 
 	return (
 		<>
-			{/* Visually hidden but focusable (WCAG 2.1.1): `hidden` would take it out of
-			    the tab order. role="switch" announces "Dark mode, switch, on/off". */}
 			<input
 				type="checkbox"
 				role="switch"
