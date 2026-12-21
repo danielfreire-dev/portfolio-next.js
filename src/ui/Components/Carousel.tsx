@@ -43,7 +43,8 @@ interface CarouselItemProps {
  * a unique key per slide using its version number.
  */
 export default function Slider({ items }: SliderProps) {
-	const [slideOrder, setSlideOrder] = useState<number[]>(Array.from({ length: items.length }, (_, i) => i));
+	// The CSS shows the second position, so start with the last item in front to make the first item visible.
+	const [slideOrder, setSlideOrder] = useState<number[]>(items.map((_, i) => (i + items.length - 1) % items.length));
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isPaused, setIsPaused] = useState(false);
 	const [itemVersions, setItemVersions] = useState<Record<string, number>>({});
@@ -99,7 +100,7 @@ export default function Slider({ items }: SliderProps) {
 				className="slider"
 				aria-live="polite"
 				aria-label={i("carouselSlidesLabel")}>
-				{slideOrder.map((itemIndex) => {
+				{slideOrder.map((itemIndex, position) => {
 					const itemSlice: CarouselItemProps = items[itemIndex];
 					const uniqueKey = `${itemSlice.imageUrl}-${itemVersions[itemSlice.imageUrl] || 0}`;
 
@@ -111,14 +112,15 @@ export default function Slider({ items }: SliderProps) {
 								src={itemSlice.imageUrl}
 								alt={itemSlice.alt}
 								fill
-								quality={100}
-								placeholder="blur"
-								blurDataURL={itemSlice.imageUrl}
+								// First two slides are full-screen; the third expands next, so it is fetched large ahead of time.
+								sizes={position < 3 ? "100vw" : "200px"}
 								objectPosition="center"
 								style={{
 									objectFit: "cover",
 								}}
-								loading={itemSlice.loading}
+								// The second position covers the first, so it holds the LCP image. next/image rejects priority + lazy.
+								priority={position === 1}
+								loading={position === 1 ? undefined : itemSlice.loading}
 							/>
 							<div className="content">
 								<h2 className="capitalize">{itemSlice.title}</h2>
