@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ComponentProps, useEffect } from "react";
+import React, { ComponentProps } from "react";
 import { useParams } from "next/navigation";
 import { useRouter, usePathname, getPathname } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
@@ -63,12 +63,6 @@ export const TransitionLink = ({
 	const currentParams = useParams();
 	const locale = useLocale();
 
-	useEffect(() => {
-		if (setIsOpen && isOpen) {
-			setIsOpen((prev) => !prev);
-		}
-	}, [pathname, isOpen, setIsOpen]);
-
 	/**
 	 * Handles link click by resolving the target pathname, checking whether it
 	 * points to the current page, and running the curtain transition before
@@ -113,7 +107,7 @@ export const TransitionLink = ({
 
 			router.push(href as Parameters<typeof router.push>[0]);
 		}
-		setIsOpen && isOpen && setIsOpen((prev) => !prev);
+		if (isOpen) setIsOpen?.(false);
 	};
 
 	return (

@@ -58,7 +58,7 @@ export function NumberedCards({ items }: { items: CaseStudyItem[] }) {
 			{items.map((item, i) => (
 				<li
 					key={item.title}
-					className="surface-cards p-5 flex gap-4">
+					className="surface-cards min-w-0 p-5 flex gap-4">
 					<span
 						aria-hidden="true"
 						className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-(--text-tertiary) text-sm font-semibold tabular-nums">

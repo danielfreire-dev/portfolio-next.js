@@ -84,8 +84,8 @@ function updateAnalyticsConsent(granted: boolean) {
  *
  * Consent is persisted to `localStorage` so the banner stays hidden once the
  * user has made a choice. Granting analytics consent calls `window.gtag` to
- * update Google Analytics consent defaults. While hydrating from localStorage
- * on first render, only children are rendered to avoid a banner flash.
+ * update Google Analytics consent defaults. The banner
+ * stays hidden until localStorage has been read, to avoid a flash.
  */
 export function Providers({ children }: { children: React.ReactNode }) {
 	const t = useTranslations("cookies");
@@ -97,7 +97,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		social: false,
 		marketing: false,
 	});
-	const [hydrated, setHydrated] = useState(false);
 	const bannerRef = useRef<HTMLDivElement>(null);
 	const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -108,7 +107,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		} else {
 			setShowBanner(true);
 		}
-		setHydrated(true);
 	}, []);
 
 	const grantAll = useCallback(() => {
@@ -137,11 +135,21 @@ export function Providers({ children }: { children: React.ReactNode }) {
 	useEffect(() => {
 		if (!showBanner || !bannerRef.current) return;
 		const root = document.documentElement;
-		root.style.scrollPaddingBottom = `${bannerRef.current.offsetHeight + 24}px`;
-		return () => {
-			root.style.scrollPaddingBottom = "";
+		const banner = bannerRef.current;
+		// Kept in sync on resize and zoom; the mobile menu reads the CSS variable.
+		const update = () => {
+			const height = `${banner.offsetHeight + 24}px`;
+			root.style.scrollPaddingBottom = height;
+			root.style.setProperty("--cookie-banner-height", height);
 		};
-	}, [showBanner, hydrated]);
+		update();
+		window.addEventListener("resize", update);
+		return () => {
+			window.removeEventListener("resize", update);
+			root.style.scrollPaddingBottom = "";
+			root.style.removeProperty("--cookie-banner-height");
+		};
+	}, [showBanner]);
 
 	useEffect(() => {
 		if (!showManage || !dialogRef.current) return;
@@ -176,18 +184,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		};
 	}, [showManage]);
 
-	if (!hydrated) {
-		return <>{children}</>;
-	}
-
 	return (
 		<>
-			{children}
-
-			{showBanner  && (
+			{/* Before the page content, so keyboard users reach it first. */}
+			{showBanner && (
 					<div
 						ref={bannerRef}
-						className={`fixed bottom-4 left-4 right-4 sm:left-1/2 sm:-translate-x-1/2 z-99999 w-auto sm:w-full sm:max-w-5xl rounded-xl sm:rounded-none ${styles?.banner ?? ""}`}
+						className={`fixed bottom-4 inset-x-4 lg:left-[calc(var(--spacing)*64+1rem)] z-99999 mx-auto max-w-5xl max-h-[50dvh] overflow-y-auto rounded-xl sm:rounded-none ${styles?.banner ?? ""}`}
 						style={{
 							borderTop: "3px solid var(--primary)",
 							boxShadow: "0 -4px 24px rgba(0, 0, 0, 0.18)",
@@ -252,6 +255,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
 					</div>
 				)
 			}
+
+			{children}
 
 			{showManage && (
 				<div

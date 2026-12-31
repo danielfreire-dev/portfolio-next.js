@@ -42,7 +42,7 @@ const SelectedWork = () => {
 						target="_blank"
 						rel="noopener noreferrer"
 						tabIndex={hidden ? -1 : undefined}
-						className="surface-cards flex flex-col w-60 sm:w-72 h-full p-2 hover:scale-[1.03] transition-transform duration-300">
+						className="surface-cards flex flex-col w-60 max-w-[80vw] sm:w-72 h-full p-2 hover:scale-[1.03] transition-transform duration-300">
 						<Image
 							src={item.src}
 							alt=""

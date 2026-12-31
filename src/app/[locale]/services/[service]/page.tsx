@@ -140,7 +140,7 @@ const ServiceDetailPage = ({ params }: Props) => {
 					__html: JSON.stringify(generateServiceSchema(service.title, service.text, service.features, toEnglishSlug(slug), canonicalUrl)),
 				}}
 			/>
-			<article className="mx-auto max-w-3xl px-4 sm:px-6">
+			<article className="mx-auto w-full max-w-3xl px-4 sm:px-6">
 				<TransitionLink
 					href="/services"
 					className="inline-flex items-center gap-1 text-sm text-(--text-tertiary) hover:text-(--text-primary) transition-colors mb-8 whitespace-nowrap">
@@ -173,7 +173,7 @@ const ServiceDetailPage = ({ params }: Props) => {
 							/>
 						</div>
 					)}
-					<h1 className="text-3xl sm:text-4xl font-bold capitalize text-center sm:text-left">{service.title}</h1>
+					<h1 className="text-3xl sm:text-4xl font-bold capitalize text-center sm:text-left min-w-0 max-w-full">{service.title}</h1>
 				</header>
 
 				<div className="space-y-4 mb-10">
@@ -196,7 +196,7 @@ const ServiceDetailPage = ({ params }: Props) => {
 								<li
 									key={`${slug}-${feature}`}
 									className="flex gap-3">
-									<span className="text-base text-(--text-secondary)">{feature}</span>
+									<span className="min-w-0 text-base text-(--text-secondary)">{feature}</span>
 								</li>
 							))}
 						</ul>
