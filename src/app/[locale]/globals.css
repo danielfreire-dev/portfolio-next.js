@@ -372,6 +372,14 @@ button {
 	line-height: 1;
 	font-weight: 500;
 }
+/* --accent1 is only readable as text on the dark background (1.6:1 on light). */
+#logo:hover {
+	color: var(--primary-text);
+}
+html.dark #logo:hover,
+:root:has(#theme-toggle:checked) #logo:hover {
+	color: var(--accent1);
+}
 
 h1,
 h2,
@@ -436,13 +444,14 @@ textarea {
 	}
 
 	&:focus {
-		outline: none;
+		/* Invisible normally, but drawn in forced-colors (high contrast) mode,
+		   where the box-shadow below is not. */
+		outline: 2px solid transparent;
 		border-color: var(--primary);
 		box-shadow: 0 0 0 2px var(--primary);
 		caret-color: var(--primary);
 	}
 	&:hover {
-		outline: none;
 		border-color: var(--primary);
 		box-shadow: 0 0 0 2px var(--primary);
 	}
@@ -451,14 +460,28 @@ textarea {
 		border-color: var(--success);
 	}
 	&:user-invalid {
-		outline: none;
 		border-color: var(--error);
 	}
 }
 h1,
 h2 {
-	font-size: 2.5rem;
+	/* Slightly smaller below 400px, so long words fit (WCAG 1.4.10). */
+	font-size: clamp(1.9rem, 10vw, 2.5rem);
 	font-weight: 700;
+}
+
+/* Room to scroll the end of the page clear of the cookie banner (WCAG 2.4.11). */
+body {
+	padding-bottom: var(--cookie-banner-height, 0px);
+}
+
+/* Wrap long words instead of cutting them off (WCAG 1.4.10, 1.4.12). */
+#main {
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+#main :is(h1, h2, h3) {
+	hyphens: auto;
 }
 
 h3 {

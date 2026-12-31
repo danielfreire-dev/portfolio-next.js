@@ -50,6 +50,7 @@ const Services = ({ headingLevel: Heading = "h2", children }: ServicesProps) => 
 								icon={service.icon}
 								title={service.title}
 								text={service.text}
+								headingLevel={Heading === "h1" ? "h2" : "h3"}
 							/>
 						</TransitionLink>
 					))}

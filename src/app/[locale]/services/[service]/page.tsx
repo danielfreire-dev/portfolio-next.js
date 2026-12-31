@@ -36,13 +36,15 @@ export function generateStaticParams() {
 /**
  * Generates localized metadata for a service detail page.
  *
- * Looks up the service by slug in the locale's translations and builds
- * the page title, description, and Open Graph data from the service data.
+ * Uses `getMessages` to access the raw services array, looks up the service
+ * by slug in the locale's translations, resolves the canonical English slug
+ * so per-locale hreflang alternates use each locale's own translation of the
+ * slug (not the slug from the current locale), and builds the page title,
+ * description, and Open Graph data.
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale, service: slug } = await params;
 
-	// Use getMessages to access the raw services array
 	const messages = (await getMessages({ locale })) as {
 		services: Array<{
 			slug: string;
@@ -57,9 +59,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		return { title: "Service Not Found" };
 	}
 
-	// Resolve the canonical English slug so we can produce correct
-	// per-locale hreflang alternates (each locale needs its own translation
-	// of the slug, not the slug from the current locale).
 	const englishSlug = toEnglishSlug(slug);
 
 	return buildPageMetadata({
@@ -141,8 +140,7 @@ const ServiceDetailPage = ({ params }: Props) => {
 					__html: JSON.stringify(generateServiceSchema(service.title, service.text, service.features, toEnglishSlug(slug), canonicalUrl)),
 				}}
 			/>
-			<article className="mx-auto max-w-3xl px-4 sm:px-6">
-				{/* Back link */}
+			<article className="mx-auto w-full max-w-3xl px-4 sm:px-6">
 				<TransitionLink
 					href="/services"
 					className="inline-flex items-center gap-1 text-sm text-(--text-tertiary) hover:text-(--text-primary) transition-colors mb-8 whitespace-nowrap">
@@ -163,23 +161,21 @@ const ServiceDetailPage = ({ params }: Props) => {
 					{t("metadata.title.services")}
 				</TransitionLink>
 
-				{/* Hero section */}
 				<header className="flex flex-col sm:flex-row items-center gap-6 mb-10">
 					{service.iconLarge && (
 						<div className="shrink-0">
 							<Image
 								src={service.iconLarge}
-								alt={service.title}
+								alt=""
 								width={96}
 								height={96}
 								className="service-card-icon"
 							/>
 						</div>
 					)}
-					<h1 className="text-3xl sm:text-4xl font-bold capitalize text-center sm:text-left">{service.title}</h1>
+					<h1 className="text-3xl sm:text-4xl font-bold capitalize text-center sm:text-left min-w-0 max-w-full">{service.title}</h1>
 				</header>
 
-				{/* Long description */}
 				<div className="space-y-4 mb-10">
 					{descriptionParagraphs.map((paragraph) => (
 						<p
@@ -190,7 +186,6 @@ const ServiceDetailPage = ({ params }: Props) => {
 					))}
 				</div>
 
-				{/* Features list */}
 				{service.features.length > 0 && (
 					<section className="mb-10 surface-cards p-6">
 						<h2 className="text-xl! font-semibold mb-4">
@@ -201,14 +196,13 @@ const ServiceDetailPage = ({ params }: Props) => {
 								<li
 									key={`${slug}-${feature}`}
 									className="flex gap-3">
-									<span className="text-base text-(--text-secondary)">{feature}</span>
+									<span className="min-w-0 text-base text-(--text-secondary)">{feature}</span>
 								</li>
 							))}
 						</ul>
 					</section>
 				)}
 
-				{/* Contextual contact link */}
 				<p className="text-center text-base text-(--text-secondary) mb-10">
 					{t("serviceDetail.ctaPrompt")}{" "}
 					<TransitionLink
@@ -218,7 +212,6 @@ const ServiceDetailPage = ({ params }: Props) => {
 					</TransitionLink>
 				</p>
 
-				{/* Other services */}
 				{otherServices.length > 0 && (
 					<nav
 						className="mb-10"

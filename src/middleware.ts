@@ -87,6 +87,7 @@ const KNOWN_PATHS: Record<string, Set<string>> = Object.fromEntries(
 /**
  * Whether `/{locale}/{rest...}` matches a real page.
  *
+ * An empty `rest` array (the locale home page) always matches.
  * One segment must be a known (localized or internal) pathname.  Two
  * segments must be a service detail (any locale's service slug; mismatches
  * are redirected) or a case study visible in this environment.
@@ -95,7 +96,7 @@ const KNOWN_PATHS: Record<string, Set<string>> = Object.fromEntries(
  * @param rest   - The remaining URL segments.
  */
 export function isKnownLocalizedPath(locale: string, rest: string[]): boolean {
-	if (rest.length === 0) return true; // home
+	if (rest.length === 0) return true;
 	if (rest.length === 1 && LOCALE_FILES.has(rest[0])) return true;
 	const known = KNOWN_PATHS[locale];
 	if (!known) return false;
@@ -118,15 +119,21 @@ function isServicesSegment(segment: string, locale: string): boolean {
 	return segment === "services" || `/${segment}` === localizedPath("/services", locale);
 }
 
+/**
+ * Next.js middleware handling canonical service slugs, localized 404s, and i18n routing.
+ *
+ * 1. Canonical slug redirect for service-detail pages: extracts the slug from
+ *    the URL (expected shape `[locale, localized-services-path, slug]`),
+ *    normalizes it through the English-canonical round-trip (`toEnglishSlug`
+ *    -> `getLocalizedSlug`), and redirects if it does not match the canonical
+ *    form for the requested locale.
+ * 2. Unknown URLs under a valid locale are rewritten to the server-rendered
+ *    localized 404 page with status 404.
+ * 3. All other requests delegate to `intlMiddleware`.
+ */
 export default function middleware(req: NextRequest) {
-	// Canonical slug redirect for service-detail pages.
-	// Extracts the slug from the URL, normalizes it through the
-	// English-canonical round-trip (toEnglishSlug → getLocalizedSlug),
-	// and redirects if the URL slug doesn't match the canonical form
-	// for the requested locale.
 	const pathname = req.nextUrl.pathname;
 	const segments = pathname.split("/").filter(Boolean);
-	// Expected shape: [locale, localized-services-path, slug]
 
 	if (segments.length === 3) {
 		const [urlLocale, urlServicesPath, urlSlug] = segments;
@@ -143,7 +150,6 @@ export default function middleware(req: NextRequest) {
 		}
 	}
 
-	// Unknown URL under a valid locale → server-rendered localized 404 page.
 	if (segments.length > 0 && (routing.locales as readonly string[]).includes(segments[0])) {
 		const [locale, ...rest] = segments;
 		if (!isKnownLocalizedPath(locale, rest.map(safeDecode))) {

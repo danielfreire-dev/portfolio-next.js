@@ -54,20 +54,17 @@ const CustomSelect = ({ defaultValue, locales }: CustomLocaleSelectProps) => {
 	 * Handles locale selection by updating the URL pathname with the new locale.
 	 *
 	 * Uses `router.replace` inside `startTransition` to avoid blocking the UI
-	 * while the new locale's message bundle is loaded. The `@ts-expect-error`
-	 * directive suppresses a TypeScript mismatch between the dynamic `params`
-	 * shape and the typed route path — at runtime these always align because
-	 * the current route's params and pathname come from the same URL.
+	 * while the new locale's message bundle is loaded. Passes the resolved
+	 * pathname string directly so next-intl's router matches it against the
+	 * routing config to find the template and generate the correct localized URL;
+	 * TypeScript types don't include dynamic route templates in the string
+	 * literal union, so the target is asserted.
 	 */
 	const handleLocaleChange = (nextLocale: string) => {
 		setSelectedLocale(nextLocale);
 		setIsOpen(false);
 
 		startTransition(() => {
-			// Use pathname string directly - next-intl's router will match the
-			// resolved pathname against the routing config to find the template
-			// and generate the correct localized URL. TypeScript types don't include
-			// dynamic route templates in the string literal union, so we assert.
 			router.replace(
 				switchLocaleHref(pathname, params as Record<string, string>, nextLocale) as Parameters<typeof router.replace>[0],
 				{ locale: nextLocale },
@@ -143,14 +140,14 @@ const CustomSelect = ({ defaultValue, locales }: CustomLocaleSelectProps) => {
 			<button
 				ref={toggleRef}
 				type="button"
-				className="inline-flex justify-center w-full px-3 py-2 text-sm font-medium text-(--text) border-none hover:bg-(--surface) focus:outline-none focus:bg-(--surface) focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:text-(--text) transition-colors duration-200"
+				className="inline-flex justify-center w-full px-3 py-2 text-sm font-medium text-(--text) border-none hover:bg-(--surface) focus:outline-2 focus:outline-transparent focus:bg-(--surface) focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:text-(--text) transition-colors duration-200"
 				onClick={() => setIsOpen(!isOpen)}
 				onKeyDown={closeOnEscape}
 				disabled={isPending}
 				aria-expanded={isOpen}
 				aria-controls="locale-options"
-				aria-label={t("select.languageSelectAriaLabel")}
 				title={t("select.languageSelectTitle")}>
+				<span className="sr-only">{t("select.languageSelectAriaLabel")}: </span>
 				<span className="flex items-center">
 					<span className="mr-2">{selectedOption && renderLabel(selectedOption.label, selectedOption.value)}</span>
 					{isPending ? loadingIndicator : chevron}

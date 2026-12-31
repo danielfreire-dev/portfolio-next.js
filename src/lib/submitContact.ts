@@ -56,11 +56,11 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * of the wrong type, or exceeds its length limit.
  */
 function parseContactFields(data: Record<string, unknown>): ContactFields | null {
+	/** Collapses line breaks in single-line fields (used in the subject) and validates length. */
 	const str = (key: string, max: number, required: boolean): string | null => {
 		const raw = data[key];
 		if (raw === undefined || raw === null) return required ? null : "";
 		if (typeof raw !== "string") return null;
-		// Collapse line breaks in single-line fields (used in the subject).
 		const value = (key === "message" ? raw : raw.replace(/[\r\n]+/g, " ")).trim();
 		if (required && value.length === 0) return null;
 		if (value.length > max) return null;
@@ -114,7 +114,6 @@ type SubmitResult = { success: true } | { success: false; error: string };
  *       abuse of the contact form endpoint.
  */
 export const submitContact = async (token: string, data: Record<string, unknown>): Promise<SubmitResult> => {
-	// Load contact translations first so all error paths can use them.
 	let c: ReturnType<typeof getTranslations> extends Promise<infer T> ? T : never;
 	try {
 		c = await getTranslations("contact");

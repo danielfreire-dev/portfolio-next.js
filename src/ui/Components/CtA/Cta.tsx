@@ -48,8 +48,6 @@ const Cta = () => {
 	const pathname = usePathname();
 	const labels: string[] = t.raw("button");
 	const [isNotFound, setIsNotFound] = useState(false);
-	// Server render and first client render must match, so start from a
-	// deterministic label and only randomise after hydration.
 	const [label, setLabel] = useState<string | null>(labels[0] ?? null);
 
 	useEffect(() => {
@@ -57,7 +55,6 @@ const Cta = () => {
 		setLabel(getRandomItem(t.raw("button")));
 	}, [pathname, t]);
 
-	// Hide on the contact page and its children, or on 404 / not-found pages.
 	if (isActive("/contact") || isActive("/404") || isNotFound) {
 		return null;
 	}

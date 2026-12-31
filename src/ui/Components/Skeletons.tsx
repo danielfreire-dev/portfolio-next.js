@@ -129,7 +129,7 @@ export function LatestInvoicesSkeleton() {
 export function TurnstileSkeleton() {
 	return (
 		<div
-			className={`${shimmer} relative overflow-hidden rounded border border-(--surface-hover) bg-(--surface) p-3 w-full min-w-75`}
+			className={`${shimmer} relative overflow-hidden rounded border border-(--surface-hover) bg-(--surface) p-3 w-[300px] max-w-full`}
 			data-testid="turnstile-skeleton">
 			<div className="flex items-center gap-3">
 				<div className="h-6 w-6 rounded-sm bg-(--surface-hover) flex-shrink-0" />
@@ -216,7 +216,7 @@ export function WebsiteCardSkeleton() {
  */
 export function WebsiteCardsSkeleton() {
 	return (
-		<div className="mx-15 text-center flex flex-wrap flex-col justify-center">
+		<div className="mx-4 sm:mx-15 text-center flex flex-col justify-center">
 			<div className="h-8 w-48 rounded-md bg-gray-200 mb-4" />
 			<section className="flex flex-row flex-wrap justify-center gap-x-7">
 				<WebsiteCardSkeleton />

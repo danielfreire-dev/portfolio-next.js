@@ -30,7 +30,7 @@ const ClientSideAbout = () => {
 					/>
 				</div>
 				<div className="">
-					<h1 className="text-justify">{t("title1")}</h1>
+					<h1 className="text-start">{t("title1")}</h1>
 
 					<p className="mb-2">{t("paragraph1")}</p>
 					<p className="mb-2">{t("paragraph2")}</p>

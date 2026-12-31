@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ComponentProps, useEffect } from "react";
+import React, { ComponentProps } from "react";
 import { useParams } from "next/navigation";
 import { useRouter, usePathname, getPathname } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
@@ -22,7 +22,6 @@ interface TransitionLinkProps extends ComponentProps<typeof Link> {
 	/** Tooltip text for the link. */
 	title?: string;
 	/** Additional accessible details for the link. */
-	ariaDetails?: string;
 }
 
 /**
@@ -38,7 +37,9 @@ interface TransitionLinkProps extends ComponentProps<typeof Link> {
  *    the overlay.
  * 4. **TransitionOverlay detects pathname change** → curtain slides OUT
  *    automatically, revealing the new page.
- * 5. **`useEffect` on `pathname`** → closes the mobile sidenav.
+ * 5. **`useEffect` on `pathname`** → closes the mobile sidenav when the URL
+ *    changes after navigation (surviving route changes where TransitionLink
+ *    instances for dynamic routes like `/services/[slug]` may unmount).
  *
  * No timer (`sleep`) is used — timing is driven by CSS `animationend` events.
  * The reveal is handled by `TransitionOverlay` watching `pathname` directly
@@ -54,7 +55,6 @@ export const TransitionLink = ({
 	setIsOpen,
 	ariaLabel,
 	title,
-	ariaDetails,
 	className,
 	...props
 }: TransitionLinkProps) => {
@@ -64,29 +64,27 @@ export const TransitionLink = ({
 	const locale = useLocale();
 
 	/**
-	 * Closes the mobile sidenav when the URL changes after navigation.
+	 * Handles link click by resolving the target pathname, checking whether it
+	 * points to the current page, and running the curtain transition before
+	 * navigating.
 	 *
-	 * The curtain reveal itself is handled by `TransitionOverlay` watching
-	 * `pathname` — that component persists in the layout and survives
-	 * React reconciliation, unlike TransitionLink instances which may
-	 * unmount during route changes (e.g. dynamic routes like `/services/[slug]`).
+	 * Resolves dynamic routes with `getPathname` (using the same API as
+	 * `alternates.ts`) so `pathname === resolvedHrefPath` accurately detects
+	 * same-page clicks. When navigating to a different page:
+	 * 1. Dispatches `transition:start` to slide the curtain in.
+	 * 2. Awaits `transition:covered` until the curtain covers old content.
+	 * 3. Calls `router.push` with the original `href` object (including params
+	 *    for dynamic routes) so next-intl generates the correct localized URL.
 	 */
-	useEffect(() => {
-		if (setIsOpen && isOpen) {
-			setIsOpen((prev) => !prev);
-		}
-	}, [pathname, isOpen, setIsOpen]);
-
 	const HandleTransition = async (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+		// Let the browser open a new tab/window or download the link.
+		if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 		e.preventDefault();
 
-		// Resolve the href to a localized pathname for comparison.
-		// For dynamic routes, we need to use getPathname with params.
 		const hrefPathname = typeof href === "string" ? href : href.pathname;
 		const hrefParams =
 			typeof href === "object" && "params" in href ? (href.params as Record<string, string | number>) : undefined;
 
-		// Get the localized pathname for the target route using the same API as alternates.ts
 		const resolvedHrefPath =
 			hrefParams ?
 				getPathname({ locale, href: { pathname: hrefPathname, params: hrefParams } } as Parameters<
@@ -94,14 +92,11 @@ export const TransitionLink = ({
 				>[0])
 			:	hrefPathname;
 
-		// Compare resolved pathnames to determine if it's the same page
 		const isSamePage = pathname === resolvedHrefPath;
 
 		if (!isSamePage) {
-			// 1. Start the curtain sliding in.
 			document.dispatchEvent(new CustomEvent("transition:start"));
 
-			// 2. Wait for the curtain to fully cover the old content.
 			await new Promise<void>((resolve) => {
 				const onCovered = () => {
 					document.removeEventListener("transition:covered", onCovered);
@@ -110,12 +105,9 @@ export const TransitionLink = ({
 				document.addEventListener("transition:covered", onCovered);
 			});
 
-			// 3. Navigate while the page is hidden behind the overlay.
-			// Pass the href object (with params for dynamic routes) so next-intl
-			// generates the correct localized URL.
 			router.push(href as Parameters<typeof router.push>[0]);
 		}
-		setIsOpen && isOpen && setIsOpen((prev) => !prev);
+		if (isOpen) setIsOpen?.(false);
 	};
 
 	return (
@@ -125,7 +117,6 @@ export const TransitionLink = ({
 			onClick={HandleTransition}
 			aria-label={ariaLabel}
 			title={title}
-			aria-details={ariaDetails}
 			className={className || "truncate"}>
 			{children}
 		</Link>

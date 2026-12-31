@@ -39,7 +39,7 @@ const MobileSlideBtn = forwardRef<HTMLButtonElement, MobileSlideBtnProps>(({ isO
 			aria-expanded={isOpen}
 			aria-controls="sidenav"
 			aria-label={t("a11y.menu")}
-			className={`lg:hidden fixed top-2 z-50 m-2 inline-flex items-center justify-center min-w-11 min-h-11 cursor-pointer hover:bg-(--surface) text-(--text-hover)
+			className={`lg:hidden fixed top-2 z-[60] m-2 inline-flex items-center justify-center min-w-11 min-h-11 cursor-pointer hover:bg-(--surface) text-(--text-hover)
 		focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)
 		transition-all duration-550 ease-in-out
 		${isOpen ? "left-48" : "left-4"}`}>

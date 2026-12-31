@@ -87,38 +87,38 @@ const PrivacyPolicy = ({ params }: Props) => {
 			/>
 			<section className="m-7">
 				<h1>{t("title")}</h1>
-				<h3>{t("header1")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header1")}</h2>
 				<p>
-					{t("paragraph1")} <a href={`mailto:${t("contactEmail")}`}>{t("contactEmail")}</a>.
+					{t("paragraph1")} <a className="underline" href={`mailto:${t("contactEmail")}`}>{t("contactEmail")}</a>.
 				</p>
-				<h3>{t("header2")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header2")}</h2>
 				<p>{t("paragraph2")}</p>
 				<ul className="pl-2 list-inside list-disc">
 					<ListParagraph list={Array.isArray(t.raw("paragraph2li")) ? t.raw("paragraph2li") : []} />
 				</ul>
 
-				<h3>{t("header3")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header3")}</h2>
 				<p>{t("paragraph3")}</p>
-				<h3>{t("header4")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header4")}</h2>
 				<p>{t("paragraph4")}</p>
-				<h3>{t("header5")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header5")}</h2>
 				<p>{t("paragraph5")}</p>
-				<h3>{t("header6")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header6")}</h2>
 				<p>{t("paragraph6")}</p>
-				<h3>{t("header7")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header7")}</h2>
 				<p>{t("paragraph7")}</p>
 				<ul className="pl-2 list-inside list-disc">
 					<ListParagraph list={Array.isArray(t.raw("paragraph7li")) ? t.raw("paragraph7li") : []} />
 				</ul>
-				<h3>{t("header8")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header8")}</h2>
 				<p>{t("paragraph8")}</p>
-				<h3>{t("header9")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header9")}</h2>
 				<p>{t("paragraph9")}</p>
-				<h3>{t("header10")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header10")}</h2>
 				<p>{t("paragraph10")}</p>
-				<h3>{t("header11")}</h3>
+				<h2 className="text-[1.5rem]!">{t("header11")}</h2>
 				<p>
-					{t("paragraph11")} <a href={`mailto:${t("contactEmail")}`}>{t("contactEmail")}</a>.
+					{t("paragraph11")} <a className="underline" href={`mailto:${t("contactEmail")}`}>{t("contactEmail")}</a>.
 				</p>
 			</section>
 		</>

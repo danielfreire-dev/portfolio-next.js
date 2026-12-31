@@ -499,6 +499,7 @@
 		"a11y": {
 			"darkMode": "Tryb ciemny",
 			"menu": "Menu",
+			"opensInNewTab": "otwiera się w nowej karcie",
 			"skipToContent": "Przejdź do treści głównej"
 		},
 		"footer": {
@@ -530,9 +531,6 @@
 			"impressumLink": "/impressum",
 			"impressumName": "impressum",
 			"privacyLink": "/privacy-policy",
-			"privacyLinkAriaDetails": "Polityka prywatności",
-			"privacyLinkAriaLabel": "Polityka prywatności",
-			"privacyLinkTitle": "Polityka prywatności",
 			"privacyName": "polityka prywatności"
 		},
 		"links": [

@@ -85,6 +85,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 /** A valid route path that can be passed to `getPathname`. */
 type Href = Parameters<typeof getPathname>[0]["href"];
 
+/** OG image URL shared across all sitemap pages. */
+const OG_IMAGE = "https://daniel-freire.com/metadata/open-graph-initials5.png";
+
 /**
  * Creates sitemap entries for a given static route across all supported
  * locales, enriched with priority, change frequency, and lastModified.
@@ -92,9 +95,6 @@ type Href = Parameters<typeof getPathname>[0]["href"];
  * @param href - The route path (e.g., "/about").
  * @returns An array of sitemap entries, one per locale.
  */
-/** OG image URL shared across all sitemap pages. */
-const OG_IMAGE = "https://daniel-freire.com/metadata/open-graph-initials5.png";
-
 function getEntries(href: Href) {
 	const priority = ROUTE_PRIORITY[href as string] ?? 0.5;
 	const changeFrequency = ROUTE_CHANGE_FREQ[href as string] ?? "monthly";

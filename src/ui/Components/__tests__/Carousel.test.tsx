@@ -21,10 +21,12 @@ vi.mock("next-intl", () => ({
 
 // Mock next/image
 vi.mock("next/image", () => ({
-	default: ({ src, alt }: { src: string; alt: string }) => (
+	default: ({ src, alt, sizes, priority }: { src: string; alt: string; sizes?: string; priority?: boolean }) => (
 		<img
 			src={src}
 			alt={alt}
+			sizes={sizes}
+			data-priority={priority}
 			data-testid="next-image"
 		/>
 	),
@@ -104,6 +106,28 @@ describe("Carousel (Slider)", () => {
 		});
 	});
 
+	describe("visible slide", () => {
+		// carousel.css shows the content of the second list item only
+		const visibleTitle = () => document.querySelector(".item:nth-of-type(2) h2")?.textContent;
+
+		it("should start on the first item", () => {
+			renderWithProviders(<Slider items={mockItems} />);
+			expect(visibleTitle()).toBe("First Slide");
+		});
+
+		it("should show the second item after next", () => {
+			renderWithProviders(<Slider items={mockItems} />);
+			fireEvent.click(document.querySelector(".btn.next") as HTMLElement);
+			expect(visibleTitle()).toBe("Second Slide");
+		});
+
+		it("should show the last item after prev", () => {
+			renderWithProviders(<Slider items={mockItems} />);
+			fireEvent.click(document.querySelector(".btn.prev") as HTMLElement);
+			expect(visibleTitle()).toBe("Third Slide");
+		});
+	});
+
 	describe("navigation", () => {
 		it("should advance to the next slide when next button is clicked", () => {
 			renderWithProviders(<Slider items={mockItems} />);
@@ -148,6 +172,27 @@ describe("Carousel (Slider)", () => {
 			fireEvent.click(prevBtn);
 
 			expect(screen.getByText("Third Slide")).toBeInTheDocument();
+		});
+	});
+
+	describe("image loading", () => {
+		const fourItems = [...mockItems, { ...mockItems[0], id: 4, alt: "Slide 4", imageUrl: "/images/slide4.webp" }];
+
+		it("should request full-width images only for the first three positions, and prioritise the visible one", () => {
+			renderWithProviders(<Slider items={fourItems} />);
+
+			expect(screen.getByAltText("Slide 2")).toHaveAttribute("sizes", "100vw");
+			expect(screen.getByAltText("Slide 3")).toHaveAttribute("sizes", "200px");
+			expect(document.querySelectorAll('[data-priority="true"]')).toHaveLength(1);
+			expect(screen.getByAltText("Slide 1")).toHaveAttribute("data-priority", "true");
+		});
+
+		it("should upgrade a card to full width before it expands", () => {
+			renderWithProviders(<Slider items={fourItems} />);
+			fireEvent.click(document.querySelector(".btn.next") as HTMLElement);
+
+			expect(screen.getByAltText("Slide 3")).toHaveAttribute("sizes", "100vw");
+			expect(screen.getByAltText("Slide 2")).toHaveAttribute("data-priority", "true");
 		});
 	});
 

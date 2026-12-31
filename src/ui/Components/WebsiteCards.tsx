@@ -79,10 +79,12 @@ const WebsiteCards = () => {
 	 * array of portfolio card elements.
 	 *
 	 * Reads the raw translation array for the given key and renders each item
-	 * as a card with an image, title, demo/GitHub links, and summary text.
-	 * The first card in each collection is loaded eagerly (eager) to improve
-	 * LCP; all subsequent cards use lazy loading. Each card is wrapped in
-	 * Suspense with a `WebsiteCardSkeleton` fallback to avoid layout shift.
+	 * as a card with an image, title (sharing one link so keyboard and
+	 * screen-reader users meet each project once instead of twice), demo/GitHub
+	 * links, and summary text. The first card in each collection is loaded
+	 * eagerly to improve LCP; all subsequent cards use lazy loading. Each card
+	 * is wrapped in Suspense with a `WebsiteCardSkeleton` fallback to avoid
+	 * layout shift.
 	 *
 	 * @param items - The translation key identifying the collection.
 	 * @returns An array of JSX card elements.
@@ -94,9 +96,7 @@ const WebsiteCards = () => {
 				<Suspense
 					fallback={<WebsiteCardSkeleton />}
 					key={item.title}>
-					<div className=" max-w-lg last:mr-0 mb-6 p-3 surface-cards">
-						{/* One link for title + screenshot, so keyboard and screen-reader
-						    users meet each project once instead of twice. */}
+					<div className="w-full max-w-lg last:mr-0 mb-6 p-3 surface-cards">
 						{studyHref ?
 							<TransitionLink
 								href={studyHref}
@@ -114,7 +114,7 @@ const WebsiteCards = () => {
 						}
 
 						<div className="mt-4 box-border">
-							<div className="flex justify-center gap-1 mb-1">
+							<div className="flex flex-wrap justify-center gap-1 mb-1">
 								<a
 									href={item.link}
 									target="_blank"
@@ -142,7 +142,7 @@ const WebsiteCards = () => {
 									</TransitionLink>
 								)}
 							</div>
-							<small className="block text-(--text-tertiary) text-sm wrap-break-words mt-1">{item.summary}</small>
+							<small className="block text-(--text-tertiary) text-sm wrap-break-word mt-1">{item.summary}</small>
 						</div>
 					</div>
 				</Suspense>
@@ -151,7 +151,7 @@ const WebsiteCards = () => {
 	};
 
 	return (
-		<div className="mx-15 text-center flex flex-wrap flex-col justify-center">
+		<div className="mx-4 sm:mx-15 text-center flex flex-col justify-center">
 			<h2>{t("websites-title")}</h2>
 			<section className="flex flex-row flex-wrap justify-center gap-x-7 websites-title">
 				{collectionMap("websites")}

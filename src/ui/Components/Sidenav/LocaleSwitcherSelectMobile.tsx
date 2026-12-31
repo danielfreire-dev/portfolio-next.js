@@ -33,15 +33,15 @@ export default function LocaleSwitcherSelectMobile({ children, defaultValue }: P
 	 * Reads the new locale value from the change event and performs a
 	 * client-side navigation via `router.replace` inside `startTransition`
 	 * so the UI remains responsive while the new locale's messages load.
+	 * Passes the resolved pathname string directly so next-intl's router
+	 * matches it against the routing config to find the template and generate
+	 * the correct localized URL.
 	 *
 	 * @param event - The change event from the `<select>` element.
 	 */
 	function onSelectChange(event: ChangeEvent<HTMLSelectElement>) {
 		const nextLocale = event.target.value as Locale;
 		startTransition(() => {
-			// Use pathname string directly - next-intl's router will match the
-			// resolved pathname against the routing config to find the template
-			// and generate the correct localized URL.
 			router.replace(
 				switchLocaleHref(pathname, params as Record<string, string>, nextLocale) as Parameters<typeof router.replace>[0],
 				{ locale: nextLocale },

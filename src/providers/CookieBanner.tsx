@@ -50,9 +50,7 @@ function loadConsent(): { prefs: ConsentPrefs } | null {
 function saveConsent(prefs: ConsentPrefs) {
 	try {
 		localStorage.setItem(STORAGE_KEY, JSON.stringify({ prefs, timestamp: Date.now() }));
-	} catch {
-		/* Storage full or unavailable — silently ignore */
-	}
+	} catch {}
 }
 
 /**
@@ -74,14 +72,20 @@ function updateAnalyticsConsent(granted: boolean) {
 /**
  * Root providers wrapper that replaces the `react-cookie-manager` library.
  *
- * Renders a fixed bottom cookie-consent banner with Accept All / Decline All /
- * Manage buttons. The Manage button opens a modal with granular toggles for
- * Analytics, Social and Advertising cookies (Essential is always on).
+ * Renders a fixed bottom cookie-consent banner (message + Accept All / Decline
+ * All / Manage / privacy-policy buttons). The Manage button opens a modal with a
+ * backdrop, modal panel, category toggles for Essential (always enabled,
+ * read-only), Analytics, Social, and Advertising cookies, and action buttons.
+ *
+ * Accessibility: sets `scrollPaddingBottom` while the banner is visible so
+ * focus-driven scrolling stops above the fixed banner (WCAG 2.4.11), and
+ * manages modal focus by moving focus into the dialog, trapping Tab inside it,
+ * closing on Escape, and returning focus to the opener on close.
  *
  * Consent is persisted to `localStorage` so the banner stays hidden once the
  * user has made a choice. Granting analytics consent calls `window.gtag` to
- * update Google Analytics consent defaults. While hydrating from localStorage
- * on first render, only children are rendered to avoid a banner flash.
+ * update Google Analytics consent defaults. The banner
+ * stays hidden until localStorage has been read, to avoid a flash.
  */
 export function Providers({ children }: { children: React.ReactNode }) {
 	const t = useTranslations("cookies");
@@ -93,7 +97,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		social: false,
 		marketing: false,
 	});
-	const [hydrated, setHydrated] = useState(false);
 	const bannerRef = useRef<HTMLDivElement>(null);
 	const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -104,7 +107,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		} else {
 			setShowBanner(true);
 		}
-		setHydrated(true);
 	}, []);
 
 	const grantAll = useCallback(() => {
@@ -130,19 +132,25 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		updateAnalyticsConsent(consent.analytics);
 	}, [consent]);
 
-	// WCAG 2.4.11: the fixed banner must not hide the element that has focus.
-	// Scroll padding makes focus-driven scrolling stop above the banner.
 	useEffect(() => {
 		if (!showBanner || !bannerRef.current) return;
 		const root = document.documentElement;
-		root.style.scrollPaddingBottom = `${bannerRef.current.offsetHeight + 24}px`;
-		return () => {
-			root.style.scrollPaddingBottom = "";
+		const banner = bannerRef.current;
+		// Kept in sync on resize and zoom; the mobile menu reads the CSS variable.
+		const update = () => {
+			const height = `${banner.offsetHeight + 24}px`;
+			root.style.scrollPaddingBottom = height;
+			root.style.setProperty("--cookie-banner-height", height);
 		};
-	}, [showBanner, hydrated]);
+		update();
+		window.addEventListener("resize", update);
+		return () => {
+			window.removeEventListener("resize", update);
+			root.style.scrollPaddingBottom = "";
+			root.style.removeProperty("--cookie-banner-height");
+		};
+	}, [showBanner]);
 
-	// Modal focus management: move focus into the dialog, keep Tab inside it,
-	// close on Escape, and hand focus back to the opener when it closes.
 	useEffect(() => {
 		if (!showManage || !dialogRef.current) return;
 		const dialog = dialogRef.current;
@@ -176,19 +184,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 		};
 	}, [showManage]);
 
-	if (!hydrated) {
-		return <>{children}</>;
-	}
-
 	return (
 		<>
-			{children}
-
-			{/* ---- Cookie Consent Banner ---- */}
-			{showBanner  && (
+			{/* Before the page content, so keyboard users reach it first. */}
+			{showBanner && (
 					<div
 						ref={bannerRef}
-						className={`fixed bottom-4 left-4 right-4 sm:left-1/2 sm:-translate-x-1/2 z-99999 w-auto sm:w-full sm:max-w-5xl rounded-xl sm:rounded-none ${styles?.banner ?? ""}`}
+						className={`fixed bottom-4 inset-x-4 lg:left-[calc(var(--spacing)*64+1rem)] z-99999 mx-auto max-w-5xl max-h-[50dvh] overflow-y-auto rounded-xl sm:rounded-none ${styles?.banner ?? ""}`}
 						style={{
 							borderTop: "3px solid var(--primary)",
 							boxShadow: "0 -4px 24px rgba(0, 0, 0, 0.18)",
@@ -198,13 +200,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 						<div
 							className="px-4 py-3 sm:px-6 sm:py-4 mx-auto max-w-5xl flex flex-col gap-3 sm:gap-4"
 							style={{ backgroundColor: "var(--surface)", color: "var(--text)" }}>
-							{/* Message */}
 							<div className="flex-1 min-w-0">
-								<h3
-									className="text-sm sm:text-base font-semibold mb-0.5"
+								<h2
+									className="text-[1.5rem]! font-semibold mb-0.5"
 									style={{ color: "var(--text)" }}>
 									{t("title")}
-								</h3>
+								</h2>
 								<p
 									className="text-xs sm:text-sm leading-relaxed"
 									style={{ color: "var(--text)" }}>
@@ -212,7 +213,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 								</p>
 							</div>
 
-							{/* Buttons */}
 							<div className="flex flex-wrap items-center gap-2 shrink-0">
 								<button
 									onClick={grantAll}
@@ -256,7 +256,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
 				)
 			}
 
-			{/* ---- Manage Preferences Modal ---- */}
+			{children}
+
 			{showManage && (
 				<div
 					ref={dialogRef}
@@ -264,40 +265,37 @@ export function Providers({ children }: { children: React.ReactNode }) {
 					role="dialog"
 					aria-modal="true"
 					aria-labelledby="cookie-manage-title">
-					{/* Backdrop */}
 					<div
 						className={`absolute inset-0 ${styles?.backdrop ?? ""}`}
 						onClick={() => setShowManage(false)}
 						aria-hidden="true"
 					/>
 
-					{/* Modal panel */}
 					<div
 						className="relative w-full max-w-lg rounded-xl shadow-lg p-5 sm:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
 						style={{
 							backgroundColor: "var(--surface)",
 							color: "var(--text)",
 						}}>
-						<h3
+						<h2
 							id="cookie-manage-title"
-							className="text-lg font-semibold"
+							className="text-[1.5rem]! font-semibold"
 							style={{ color: "var(--text)" }}>
 							{t("manageTitle")}
-						</h3>
+						</h2>
 						<p
 							className="text-sm leading-relaxed"
 							style={{ color: "var(--text)" }}>
 							{t("manageMessage")}
 						</p>
 
-						{/* Essential — always enabled, read-only */}
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
-								<h4
-									className="text-sm font-medium"
+								<h3
+									className="text-[1.25rem]! font-medium"
 									style={{ color: "var(--text)" }}>
 									{t("manageEssentialTitle")}
-								</h4>
+								</h3>
 								<p
 									className="text-xs"
 									style={{ color: "var(--text-tertiary)" }}>
@@ -321,14 +319,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							</div>
 						</div>
 
-						{/* Analytics */}
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
-								<h4
-									className="text-sm font-medium"
+								<h3
+									className="text-[1.25rem]! font-medium"
 									style={{ color: "var(--text)" }}>
 									{t("manageAnalyticsTitle")}
-								</h4>
+								</h3>
 								<p
 									className="text-xs"
 									style={{ color: "var(--text-tertiary)" }}>
@@ -347,14 +344,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							</div>
 						</div>
 
-						{/* Social */}
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
-								<h4
-									className="text-sm font-medium"
+								<h3
+									className="text-[1.25rem]! font-medium"
 									style={{ color: "var(--text)" }}>
 									{t("manageSocialTitle")}
-								</h4>
+								</h3>
 								<p
 									className="text-xs"
 									style={{ color: "var(--text-tertiary)" }}>
@@ -373,14 +369,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							</div>
 						</div>
 
-						{/* Advertising */}
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
-								<h4
-									className="text-sm font-medium"
+								<h3
+									className="text-[1.25rem]! font-medium"
 									style={{ color: "var(--text)" }}>
 									{t("manageAdvertTitle")}
-								</h4>
+								</h3>
 								<p
 									className="text-xs"
 									style={{ color: "var(--text-tertiary)" }}>
@@ -399,7 +394,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							</div>
 						</div>
 
-						{/* Actions */}
 						<div className="flex flex-wrap justify-end gap-2 mt-2">
 							<button
 								onClick={() => setShowManage(false)}

@@ -499,6 +499,7 @@
 		"a11y": {
 			"darkMode": "Mørk tilstand",
 			"menu": "Menu",
+			"opensInNewTab": "åbner i en ny fane",
 			"skipToContent": "Spring til hovedindhold"
 		},
 		"footer": {
@@ -530,9 +531,6 @@
 			"impressumLink": "/impressum",
 			"impressumName": "impressum",
 			"privacyLink": "/privacy-policy",
-			"privacyLinkAriaDetails": "Privatlivspolitik",
-			"privacyLinkAriaLabel": "Privatlivspolitik",
-			"privacyLinkTitle": "Privatlivspolitik",
 			"privacyName": "privatlivspolitik"
 		},
 		"links": [

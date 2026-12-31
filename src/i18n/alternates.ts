@@ -88,8 +88,6 @@ export function getAlternates({
 		routing.locales.map((cur) => [cur, getCanonicalUrl(hrefForLocale ? hrefForLocale(cur) : href, cur)]),
 	);
 
-	// x-default: for users whose language preference doesn't match any
-	// supported locale, fall back to the English version.
 	languages["x-default"] = getCanonicalUrl(hrefForLocale ? hrefForLocale("en") : href, "en");
 
 	return {
