@@ -132,3 +132,9 @@ describe("i18n routing configuration", () => {
 		});
 	});
 });
+
+describe("hreflang Link header", () => {
+	it("is disabled, so the pages' own hreflang tags are the only ones", () => {
+		expect(routing.alternateLinks).toBe(false);
+	});
+});

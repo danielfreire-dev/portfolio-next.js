@@ -13,6 +13,19 @@ export const routing = defineRouting({
 	/** Default locale used when no locale matches the request. */
 	defaultLocale: "en",
 
+	/**
+	 * Don't let the middleware send an hreflang `Link` response header.
+	 *
+	 * Every page already emits correct hreflang tags in its HTML via
+	 * `getAlternates`.  next-intl's header duplicated them with different
+	 * URLs: an unprefixed `x-default` (e.g. `/about`, which redirects to
+	 * `/en/about`), the current locale's service slug in every other locale
+	 * (e.g. `/en/services/desenvolvimento-web`, which 308-redirects) and the
+	 * request's own protocol.  Crawlers then saw two URLs per language, many
+	 * of them redirects.
+	 */
+	alternateLinks: false,
+
 	/** Pathname-based routing with per-locale overrides. */
 	pathnames: {
 		"/": "/",

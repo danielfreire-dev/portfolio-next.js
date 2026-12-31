@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { routing } from "@/i18n/routing";
+import { SITE_NAME } from "@/i18n/pageMetadata";
 import { CASE_STUDY_SLUGS } from "@/content/case-studies/registry";
 import type { CaseStudyContent } from "@/content/case-studies/types";
 
@@ -84,6 +85,14 @@ describe.each(CASE_STUDY_SLUGS)("case study %s", (slug) => {
 
 	describe.each(routing.locales)("%s", (locale) => {
 		const content = read(slug, locale);
+
+		it("has a search title and description within SEO length limits", () => {
+			// The layout appends " | Daniel Freire" to the title; crawlers flag
+			// titles over 70 characters and descriptions outside 100–160.
+			expect(`${content.seo.title} | ${SITE_NAME}`.length).toBeLessThanOrEqual(70);
+			expect(content.seo.description.length).toBeGreaterThanOrEqual(100);
+			expect(content.seo.description.length).toBeLessThanOrEqual(160);
+		});
 
 		it("has no empty strings", () => {
 			const empty = strings(content).filter(([, s]) => !s.trim());

@@ -37,6 +37,7 @@
 		"link": "Studium przypadku",
 		"liveSite": "Zobacz stronę",
 		"metrics": "W liczbach",
+		"moreCaseStudies": "Więcej studiów przypadku",
 		"outcome": "Rezultat",
 		"readTime": "{minutes} min czytania",
 		"role": "Rola",
@@ -412,7 +413,7 @@
 			"iconLarge": "/images/icons/business-processes.svg",
 			"longDescription": "Gotowe oprogramowanie zmusza Twój zespół do pracy tak, jak chce tego program. Tworzę aplikacje webowe dopasowane do tego, jak Twoja firma już działa: do Twoich procesów i liczb, które sprawdzasz każdego ranka. Pracuję w krótkich iteracjach, zaczynając od MVP, więc szybko widzisz coś użytecznego, a potem dostosowujemy to do tego, jak ludzie z tego korzystają.\n\nKażdy projekt zaczyna się od przyjrzenia się procesowi, który oprogramowanie ma wspierać. CRM powstaje wokół Twojego lejka sprzedażowego; dashboard pokazuje wskaźniki, które śledzisz, a nie ogólny zestaw. Twój zespół chętniej skorzysta z narzędzia, które zbudowano z myślą o nim.\n\nKorzystam z React, Next.js i PostgreSQL, z wdrożeniem na AWS, i buduję z modułowych komponentów wielokrotnego użytku, aby aplikację łatwo było utrzymywać i rozbudowywać, gdy Twoja firma się zmienia.",
 			"slug": "dedykowane-oprogramowanie-biznesowe",
-			"text": "Aplikacje internetowe szyte na miarę: systemy CRM, dashboardy i narzędzia wewnętrzne, budowane z modułowych komponentów w zwinnym procesie i dopasowane do sposobu działania Twojej firmy.",
+			"text": "Aplikacje internetowe na miarę: CRM, dashboardy i narzędzia wewnętrzne z modułowych komponentów, tworzone zwinnie i dopasowane do sposobu działania firmy.",
 			"title": "Dedykowane oprogramowanie biznesowe"
 		},
 		{
@@ -467,7 +468,7 @@
 			"iconLarge": "/images/icons/ibm-watson--machine-learning.svg",
 			"longDescription": "Nawet dobra strona potrzebuje, by znaleźli ją właściwi ludzie. Zanim zostałem developerem, pracowałem w marketingu cyfrowym, więc patrzę na SEO z obu stron: na co reagują wyszukiwarki i użytkownicy oraz co trzeba zmienić w kodzie, żeby to osiągnąć.\n\nKażdy audyt zaczyna się od danych. Sprawdzam architekturę techniczną Twojej strony, Core Web Vitals, strukturę treści i to, jak wypadasz na tle konkurencji w wyszukiwarce. Szczególną uwagę poświęcam czasowi ładowania, bo wpływa zarówno na pozycje, jak i na konwersje. Otrzymujesz plan działań uporządkowany według priorytetów, w którym każda rekomendacja jest powiązana z wynikiem biznesowym, który ma poprawić.\n\nŻadnych sztuczek. Praca jest zgodna z wytycznymi wyszukiwarek, a ja mówię wprost, co moim zdaniem coś zmieni, a co nie.",
 			"slug": "seo-doradztwo-techniczne",
-			"text": "Techniczne audyty SEO, optymalizacja szybkości i strategia wyszukiwania, dzięki którym Twoja firma będzie łatwiej znajdowana, a odwiedziny zamienią się w klientów.",
+			"text": "Techniczne audyty SEO, optymalizacja szybkości i strategia wyszukiwania, dzięki którym łatwiej Cię znaleźć, a odwiedziny zamieniają się w klientów.",
 			"title": "SEO i doradztwo techniczne"
 		}
 	],

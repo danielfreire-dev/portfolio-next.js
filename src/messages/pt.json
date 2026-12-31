@@ -37,6 +37,7 @@
 		"link": "Caso de estudo",
 		"liveSite": "Ver o site",
 		"metrics": "Em números",
+		"moreCaseStudies": "Mais casos de estudo",
 		"outcome": "Resultado",
 		"readTime": "{minutes} min de leitura",
 		"role": "Função",
@@ -412,7 +413,7 @@
 			"iconLarge": "/images/icons/business-processes.svg",
 			"longDescription": "O software genérico obriga a sua equipa a trabalhar da forma que o software quer. Desenvolvo aplicações web à volta da forma como a sua empresa já funciona: os seus processos e os números que consulta todas as manhãs. Trabalho em iterações curtas, a começar por um MVP, para que veja algo utilizável cedo e possamos ajustá-lo com base na forma como as pessoas o usam.\n\nCada projeto começa por olhar para o processo que o software vai apoiar. Um CRM é construído à volta do seu pipeline de vendas; um dashboard mostra as métricas que acompanha, não um conjunto genérico. A sua equipa tem mais probabilidade de usar uma ferramenta que foi construída para ela.\n\nUso React, Next.js e PostgreSQL, com deploy na AWS, e construo com componentes modulares e reutilizáveis para que a aplicação continue fácil de manter e de expandir à medida que o seu negócio muda.",
 			"slug": "software-personalizado-empresarial",
-			"text": "Aplicações web à medida: CRMs, dashboards e ferramentas internas construídas com componentes modulares e entrega ágil, adaptando-se à forma como o seu negócio funciona.",
+			"text": "Aplicações web à medida: CRMs, dashboards e ferramentas internas com componentes modulares e entrega ágil, adaptadas à forma como o seu negócio funciona.",
 			"title": "Software empresarial à medida"
 		},
 		{
