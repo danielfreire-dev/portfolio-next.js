@@ -20,7 +20,7 @@ const TopMainPage = () => {
 		<section
 			aria-labelledby="hero-title"
 			className="grid md:grid-cols-[3fr_2fr] items-center gap-6 xl:gap-10 px-6 sm:px-10 lg:px-4">
-			<div className="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
+			<div className="min-w-0 flex flex-col items-center md:items-start gap-4 text-center md:text-left">
 				<p className="text-sm font-semibold uppercase tracking-wide ">{t("eyebrow")}</p>
 				<h1
 					id="hero-title"

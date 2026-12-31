@@ -75,10 +75,10 @@ describe("ServiceCard", () => {
 	});
 
 	describe("overflow handling", () => {
-		it("should have overflow-hidden on the text container to clip overflow", () => {
+		it("should wrap long text instead of clipping it (WCAG 1.4.10)", () => {
 			const { container } = render(<ServiceCard {...defaultProps} />);
 			const textContainer = container.querySelector(".min-w-0");
-			expect(textContainer).toHaveClass("overflow-hidden");
+			expect(textContainer).not.toHaveClass("overflow-hidden");
 		});
 
 		it("should keep the image wrapper from shrinking next to long text", () => {

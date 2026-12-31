@@ -212,7 +212,7 @@ export default async function RootLayout({
 						<header className="flex flex-row max-w-dvw">
 							<Sidenav />
 						</header>
-						<main className="relative flex flex-1 justify-center flex-col overflow-hidden pb-5 mt-9">
+						<main className="relative flex flex-1 justify-center flex-col overflow-hidden pb-5 mt-9 max-lg:mt-[5.5rem]">
 							<TransitionProvider>
 								<div
 									id="main"

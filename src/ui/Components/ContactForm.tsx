@@ -204,7 +204,7 @@ const ContactForm = () => {
 					}
 				}}
 				aria-label={t("formAriaLabel")}
-				className={`mx-5 flex flex-col flex-nowrap items-center ${loading === "submitted" && "hidden"}`}>
+				className={`mx-1.5 sm:mx-5 flex flex-col flex-nowrap items-center ${loading === "submitted" && "hidden"}`}>
 				<div className="flex flex-col w-fit">
 					<div className="name-div flex flex-col lg:flex-row">
 						<section className="flex flex-col">
@@ -314,7 +314,7 @@ const ContactForm = () => {
 						{renderFieldError("message")}
 					</section>
 				</div>
-				<div className="privacy-policy-req mt-1.5">
+				<div className="privacy-policy-req mt-1.5 px-3 sm:px-0">
 					<p className="align-start">
 						<span className="text-(--error)">* </span>
 						<span className="capitalize">{t("required")}</span>

@@ -82,7 +82,7 @@ const ServicesPage = ({ params }: Props) => {
 			</Services>
 
 			<section
-				className="mx-auto max-w-3xl px-4 sm:px-6 mb-6"
+				className="mx-auto w-full max-w-3xl px-4 sm:px-6 mb-6"
 				aria-labelledby="how-i-work">
 				<h2
 					id="how-i-work"

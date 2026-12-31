@@ -96,7 +96,7 @@ const WebsiteCards = () => {
 				<Suspense
 					fallback={<WebsiteCardSkeleton />}
 					key={item.title}>
-					<div className=" max-w-lg last:mr-0 mb-6 p-3 surface-cards">
+					<div className="w-full max-w-lg last:mr-0 mb-6 p-3 surface-cards">
 						{studyHref ?
 							<TransitionLink
 								href={studyHref}
@@ -114,7 +114,7 @@ const WebsiteCards = () => {
 						}
 
 						<div className="mt-4 box-border">
-							<div className="flex justify-center gap-1 mb-1">
+							<div className="flex flex-wrap justify-center gap-1 mb-1">
 								<a
 									href={item.link}
 									target="_blank"
@@ -142,7 +142,7 @@ const WebsiteCards = () => {
 									</TransitionLink>
 								)}
 							</div>
-							<small className="block text-(--text-tertiary) text-sm wrap-break-words mt-1">{item.summary}</small>
+							<small className="block text-(--text-tertiary) text-sm wrap-break-word mt-1">{item.summary}</small>
 						</div>
 					</div>
 				</Suspense>
@@ -151,7 +151,7 @@ const WebsiteCards = () => {
 	};
 
 	return (
-		<div className="mx-15 text-center flex flex-wrap flex-col justify-center">
+		<div className="mx-4 sm:mx-15 text-center flex flex-col justify-center">
 			<h2>{t("websites-title")}</h2>
 			<section className="flex flex-row flex-wrap justify-center gap-x-7 websites-title">
 				{collectionMap("websites")}
