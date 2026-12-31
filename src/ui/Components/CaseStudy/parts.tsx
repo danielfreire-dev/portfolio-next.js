@@ -66,7 +66,7 @@ export function NumberedCards({ items }: { items: CaseStudyItem[] }) {
 					</span>
 					<span className="min-w-0">
 						<span className="block font-semibold mb-1">{item.title}</span>
-						<span className="block text-sm leading-relaxed text-(--text-tertiary)">{item.text}</span>
+						<span className="block text-sm leading-relaxed text-(--text-hover)">{item.text}</span>
 					</span>
 				</li>
 			))}
@@ -87,7 +87,7 @@ export function ItemList({ items }: { items: CaseStudyItem[] }) {
 					key={item.title}
 					className="border-l-2 border-(--text-tertiary) pl-4">
 					<span className="block font-semibold">{item.title}</span>
-					<span className="block text-sm leading-relaxed text-(--text-tertiary)">{item.text}</span>
+					<span className="block text-sm leading-relaxed text-(--text-hover)">{item.text}</span>
 				</li>
 			))}
 		</ul>
@@ -108,7 +108,7 @@ export function StackList({ stack }: { stack: { name: string; role: string }[] }
 					key={s.name}
 					className="contents">
 					<dt className="font-semibold">{s.name}</dt>
-					<dd className="text-sm text-(--text-tertiary) mb-2 sm:mb-0 sm:self-center">{s.role}</dd>
+					<dd className="text-sm text-(--text-hover) mb-2 sm:mb-0 sm:self-center">{s.role}</dd>
 				</div>
 			))}
 		</dl>
@@ -138,7 +138,7 @@ export function MetricsRow({ metrics, heading }: { metrics: CaseStudyMetric[]; h
 					<div
 						key={m.label}
 						className="surface-cards p-4 text-center flex flex-col-reverse">
-						<dt className="text-xs uppercase tracking-wide text-(--text-tertiary) mt-1 hyphens-auto wrap-break-word">{m.label}</dt>
+						<dt className="text-xs uppercase tracking-wide text-(--text-hover) mt-1 hyphens-auto wrap-break-word">{m.label}</dt>
 						<dd className="text-2xl font-bold tabular-nums">{m.value}</dd>
 					</div>
 				))}
@@ -167,7 +167,7 @@ export function Screenshots({ screenshots }: { screenshots: CaseStudyScreenshot[
 						sizes={s.device === "desktop" ? "(min-width: 768px) 768px, 100vw" : "(min-width: 768px) 256px, 50vw"}
 						className="w-full h-auto rounded-md shadow-md"
 					/>
-					<figcaption className="text-sm text-(--text-tertiary) mt-2 text-center">{s.caption}</figcaption>
+					<figcaption className="text-sm text-(--text-hover) mt-2 text-center">{s.caption}</figcaption>
 				</figure>
 			))}
 		</div>

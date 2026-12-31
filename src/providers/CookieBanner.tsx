@@ -217,7 +217,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
 								<button
 									onClick={grantAll}
 									type="button"
-									className="px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
+									data-brand-fill
+									className="px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
 									style={{
 										backgroundColor: "var(--primary)",
 										color: "var(--on-primary)",
@@ -298,12 +299,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 								</h3>
 								<p
 									className="text-xs"
-									style={{ color: "var(--text-tertiary)" }}>
+									style={{ color: "var(--text-hover)" }}>
 									{t("manageEssentialSubtitle")}
 								</p>
 								<p
 									className="text-xs mt-0.5"
-									style={{ color: "var(--text-tertiary)" }}>
+									style={{ color: "var(--text-hover)" }}>
 									{t("manageEssentialStatus")}
 								</p>
 							</div>
@@ -328,7 +329,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 								</h3>
 								<p
 									className="text-xs"
-									style={{ color: "var(--text-tertiary)" }}>
+									style={{ color: "var(--text-hover)" }}>
 									{t("manageAnalyticsSubtitle")}
 								</p>
 							</div>
@@ -353,7 +354,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 								</h3>
 								<p
 									className="text-xs"
-									style={{ color: "var(--text-tertiary)" }}>
+									style={{ color: "var(--text-hover)" }}>
 									{t("manageSocialSubtitle")}
 								</p>
 							</div>
@@ -378,7 +379,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 								</h3>
 								<p
 									className="text-xs"
-									style={{ color: "var(--text-tertiary)" }}>
+									style={{ color: "var(--text-hover)" }}>
 									{t("manageAdvertSubtitle")}
 								</p>
 							</div>
@@ -408,7 +409,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							<button
 								onClick={handleManageSave}
 								type="button"
-								className="px-4 py-2 text-sm font-semibold rounded-lg transition-all hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
+								data-brand-fill
+								className="px-4 py-2 text-sm font-semibold rounded-lg transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
 								style={{
 									backgroundColor: "var(--primary)",
 									color: "var(--on-primary)",

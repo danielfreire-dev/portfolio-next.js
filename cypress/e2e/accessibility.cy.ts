@@ -2,13 +2,14 @@
  * Accessibility E2E tests for the portfolio site.
  *
  * Scans every page in the sitemap, plus the privacy and 404 pages (which are
- * not in it), with axe-core and fails on any WCAG 2.x A or AA violation. New
- * pages are covered as soon as they are in the sitemap. axe can't judge
- * everything, so passing here doesn't replace keyboard and screen reader checks.
+ * not in it), with axe-core and fails on any WCAG 2.x A or AA violation, and on
+ * AAA contrast outside brand fills. New pages are covered as soon as they are in
+ * the sitemap. axe can't judge everything, so passing here doesn't replace
+ * keyboard and screen reader checks.
  *
  * @module accessibility.cy
  */
-import type { AxeResults, RunOptions } from "axe-core";
+import type { AxeResults, ElementContext, RunOptions } from "axe-core";
 
 type Theme = "light" | "dark";
 type Device = "desktop" | "mobile";
@@ -35,10 +36,22 @@ const ENGLISH_VIEWS: View[] = [...VIEWS, { theme: "light", device: "mobile" }, {
 
 const AXE_OPTIONS: RunOptions = {
 	runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+	// Text also meets the AAA contrast level (7:1), except on brand fills.
+	rules: { "color-contrast-enhanced": { enabled: true } },
 	resultTypes: ["violations"],
+	elementRef: true,
 	// Third-party frames (Turnstile) aren't ours to fix.
 	iframes: false,
 };
+
+/**
+ * Text on the brand's orange fill is held to AA (4.5:1), not AAA: the orange is
+ * a fixed brand colour, and in light mode even black text only reaches 6:1 on it.
+ */
+const BRAND_FILL = "[data-brand-fill]";
+
+/** The logo is exempt from contrast rules (WCAG 1.4.3, logotypes). */
+const AXE_CONTEXT: ElementContext = { exclude: ["#logo"] };
 
 describe("Accessibility audits", () => {
 	let axeSource: string;
@@ -88,16 +101,32 @@ describe("Accessibility audits", () => {
 		cy.window({ log: false }).then({ timeout: 60_000 }, async (win) => {
 			const page = win as unknown as {
 				eval: (code: string) => void;
-				axe?: { run: (context: Document, options: RunOptions) => Promise<AxeResults> };
+				axe?: { run: (context: ElementContext, options: RunOptions) => Promise<AxeResults> };
 			};
 			if (!page.axe) page.eval(axeSource);
 			prepare?.(win.document);
-			const { violations, passes } = await page.axe!.run(win.document, AXE_OPTIONS);
+			const { violations, passes } = await page.axe!.run(AXE_CONTEXT, AXE_OPTIONS);
 			expect(passes.length, `rules that ran on ${label}`).to.be.greaterThan(0);
 			return violations.flatMap(({ id, help, nodes }) =>
-				nodes.map((node) => `${label}: ${id} (${help}) at ${node.target.join(" ")}`),
+				nodes
+					.filter((node) => id !== "color-contrast-enhanced" || !node.element?.closest(BRAND_FILL))
+					.map((node) => `${label}: ${id} (${help}) at ${node.target.join(" ")}`),
 			);
 		});
+
+	/**
+	 * Clicks once React has hydrated the element. A click that lands earlier
+	 * does nothing on this site, which made the form check fail now and then.
+	 */
+	const clickWhenReady = (selector: string) => {
+		cy.get(selector).should(($element) => {
+			expect(
+				Object.keys($element[0]).some((key) => key.startsWith("__reactProps")),
+				`${selector} is ready`,
+			).to.equal(true);
+		});
+		cy.get(selector).click();
+	};
 
 	/** Fails with the whole list, so one run shows everything there is to fix. */
 	const expectNoProblems = (problems: string[]) => {
@@ -114,7 +143,7 @@ describe("Accessibility audits", () => {
 	describe("every page", () => {
 		for (const [locale, privacyPath] of Object.entries(PRIVACY_PATHS)) {
 			for (const view of locale === "en" ? ENGLISH_VIEWS : VIEWS) {
-				it(`should have no A or AA violations in ${locale}, ${view.theme} ${view.device}`, () => {
+				it(`should have no violations in ${locale}, ${view.theme} ${view.device}`, () => {
 					const problems: string[] = [];
 					setView(view);
 
@@ -146,7 +175,7 @@ describe("Accessibility audits", () => {
 				setView(view);
 				cy.visit("/en/contact");
 				expectTheme(view.theme);
-				cy.get("#contact-form").click();
+				clickWhenReady("#contact-form");
 				cy.get("#firstName").should("have.attr", "aria-invalid", "true");
 				scan("contact form errors").then(expectNoProblems);
 			});
@@ -157,7 +186,7 @@ describe("Accessibility audits", () => {
 				setView(view);
 				cy.visit("/en");
 				expectTheme(view.theme);
-				cy.get("[aria-controls='sidenav']").click();
+				clickWhenReady("[aria-controls='sidenav']");
 				cy.get("[aria-controls='sidenav']").should("have.attr", "aria-expanded", "true");
 				scan("mobile menu").then(expectNoProblems);
 			});

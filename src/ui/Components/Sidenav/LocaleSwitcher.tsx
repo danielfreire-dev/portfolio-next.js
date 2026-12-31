@@ -19,7 +19,7 @@ const LocaleSwitcher = () => {
 		{ value: "da", label: "🇩🇰 Dansk" },
 		{ value: "pl", label: "🇵🇱 Polski" },
 		{ value: "de", label: "🇩🇪 Deutsch" },
-		{ value: "cs", label: "🇨🇿 Český" },
+		{ value: "cs", label: "🇨🇿 Čeština" },
 	];
 
 	return (

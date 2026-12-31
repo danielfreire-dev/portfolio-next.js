@@ -113,11 +113,11 @@
 		"manageMessage": "Administrer dine cookiepræferencer nedenfor. Essentielle cookies er altid aktiveret, fordi hjemmesiden har brug for dem for at fungere.",
 		"manageSaveButtonText": "Gem præferencer",
 		"manageSocialSubtitle": "Aktiver sociale medie-funktioner og deling",
-		"manageSocialTitle": "Socialt",
+		"manageSocialTitle": "Sociale medier",
 		"manageTitle": "Cookiepræferencer",
-		"message": "Dit privatliv er vigtigt. Vælg hvilke cookies du vil tillade. Essentielle cookies er altid aktiveret, fordi hjemmesiden har brug for dem for at fungere.",
+		"message": "Dit privatliv er vigtigt. Vælg, hvilke cookies du vil tillade. Essentielle cookies er altid aktiveret, fordi hjemmesiden har brug for dem for at fungere.",
 		"privacyPolicyText": "Privatlivspolitik",
-		"privacyurl": "/da/privacy-policy",
+		"privacyurl": "/da/privatlivspolitik",
 		"title": "Kunne du tænke dig en småkage? 🍪"
 	},
 	"cta": {
@@ -128,7 +128,7 @@
 			"Leder du efter en webudvikler? Du har fundet en!",
 			"Sig hej, jeg bider ikke 👋",
 			"Lad os tale om din hjemmeside →",
-			"Har du brug for en udvikler der leverer? Lad os tale sammen.",
+			"Har du brug for en udvikler, der leverer? Lad os tale sammen.",
 			"Har du en idé? Lad os føre den ud i livet →"
 		],
 		"title": "kom i kontakt"
@@ -163,7 +163,7 @@
 		"back": "Gå tilbage til forsiden",
 		"description": "Det ser ud til, at du er faret vild. Bare rolig, det sker for de bedste.",
 		"errorLoading": {
-			"contact": "<p>Hvis du tror der burde være en side her, kontakt venligst <a>webmaster@daniel-freire.com</a></p>",
+			"contact": "<p>Hvis du tror, der burde være en side her, så kontakt venligst <a>webmaster@daniel-freire.com</a></p>",
 			"description": "<p>Der opstod en fejl, da siden skulle indlæses.</p><p>Du kan prøve at <retry>genindlæse siden</retry>.</p>",
 			"title": "noget gik galt!"
 		}
@@ -196,7 +196,7 @@
 			"title": "Udvalgte projekter"
 		},
 		"techMarquee": {
-			"title": "Teknologier jeg arbejder med"
+			"title": "Teknologier, jeg arbejder med"
 		},
 		"techstack": "Færdigheder & værktøjer",
 		"trending": "Portfolio",
@@ -235,7 +235,7 @@
 		}
 	},
 	"localeSwitcher": {
-		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Český} other {Unknown}}",
+		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Čeština} other {Unknown}}",
 		"localeMobile": "{locale, select, pt {🇵🇹} en {🇺🇸} da {🇩🇰} pl {🇵🇱} de {🇩🇪} cs {🇨🇿} other {Unknown}}"
 	},
 	"metadata": {
@@ -354,7 +354,7 @@
 		"header1": "1. Introduktion",
 		"header10": "10. Opdateringer til denne privatlivspolitik",
 		"header11": "11. Kontakt os",
-		"header2": "2. Oplysninger vi indsamler",
+		"header2": "2. Oplysninger, vi indsamler",
 		"header3": "3. Formål med dataindsamling",
 		"header4": "4. Retsgrundlag for behandling",
 		"header5": "5. Videregivelse af personoplysninger",
@@ -365,29 +365,29 @@
 		"paragraph1": "Denne politik forklarer, hvordan personoplysninger indsamles og bruges på Daniel Freires hjemmeside. Hvis du har spørgsmål eller bekymringer, så kontakt os på",
 		"paragraph10": "Vi kan opdatere denne privatlivspolitik fra tid til anden. Vi vil underrette dig om eventuelle ændringer ved at offentliggøre den nye privatlivspolitik på denne side.",
 		"paragraph11": "Hvis du har spørgsmål om denne privatlivspolitik, kontakt os venligst på",
-		"paragraph2": "Vi indsamler personlige oplysninger som du frivilligt giver os når du udfylder en formular på vores hjemmeside. De personlige oplysninger vi indsamler inkluderer:",
+		"paragraph2": "Vi indsamler personoplysninger, som du frivilligt giver os, når du udfylder en formular på vores hjemmeside. De personoplysninger, vi indsamler, omfatter:",
 		"paragraph2li": [
 			"Fornavn",
 			"Efternavn",
-			"E-mail adresse",
+			"E-mailadresse",
 			"Telefonnummer"
 		],
-		"paragraph3": "De oplysninger vi indsamler vil blive brugt til at kontakte dig i fremtiden. Vi vil kun bruge dine personlige data til dette specifikke formål.",
-		"paragraph4": "Vi behandler dine personlige data baseret på dit samtykke, som du giver ved at udfylde formularen på vores hjemmeside.",
-		"paragraph5": "Vi deler ikke dine personlige data med tredjeparter medmindre det er påkrævet af loven.",
-		"paragraph6": "Vi vil opbevare dine personlige data kun så længe som nødvendigt for at opfylde formålene vi indsamlede dem til, inklusive for at tilfredsstille eventuelle juridiske krav.",
+		"paragraph3": "De oplysninger, vi indsamler, bliver brugt til at kontakte dig i fremtiden. Vi bruger kun dine personoplysninger til dette specifikke formål.",
+		"paragraph4": "Vi behandler dine personoplysninger på grundlag af dit samtykke, som du giver ved at udfylde formularen på vores hjemmeside.",
+		"paragraph5": "Vi deler ikke dine personoplysninger med tredjeparter, medmindre loven kræver det.",
+		"paragraph6": "Vi opbevarer kun dine personoplysninger, så længe det er nødvendigt for at opfylde de formål, vi indsamlede dem til, herunder for at overholde eventuelle lovkrav.",
 		"paragraph7": "Du har ret til at:",
 		"paragraph7li": [
-			"Få adgang til dine personlige data",
-			"Anmode om rettelse af dine personlige data",
-			"Anmode om sletning af dine personlige data",
-			"Gøre indsigelse mod behandling af dine personlige data",
-			"Anmode om begrænsning af behandlingen af dine personlige data",
-			"Anmode om overførsel af dine personlige data",
+			"Få adgang til dine personoplysninger",
+			"Anmode om rettelse af dine personoplysninger",
+			"Anmode om sletning af dine personoplysninger",
+			"Gøre indsigelse mod behandling af dine personoplysninger",
+			"Anmode om begrænsning af behandlingen af dine personoplysninger",
+			"Anmode om overførsel af dine personoplysninger",
 			"Trække dit samtykke tilbage til enhver tid"
 		],
-		"paragraph8": "Vi implementerer passende tekniske og organisatoriske foranstaltninger for at sikre et niveau af sikkerhed som passer til risikoniveauet ved behandlingen af dine personlige data.",
-		"paragraph9": "Hvis du mener at vi ikke har overholdt databeskyttelseslovene, har du ret til at indgive en klage til den relevante tilsynsmyndighed.",
+		"paragraph8": "Vi implementerer passende tekniske og organisatoriske foranstaltninger for at sikre et sikkerhedsniveau, der passer til risikoen ved behandlingen af dine personoplysninger.",
+		"paragraph9": "Hvis du mener, at vi ikke har overholdt databeskyttelseslovene, har du ret til at indgive en klage til den relevante tilsynsmyndighed.",
 		"title": "Privatlivspolitik for Daniel Freires hjemmeside"
 	},
 	"serviceDetail": {
@@ -418,7 +418,7 @@
 		{
 			"features": [
 				"Udvikling af AI-drevne webapplikationer",
-				"LLM-integration med OpenAI og open-source modeller",
+				"LLM-integration med OpenAI og open source-modeller",
 				"AI-agenter til forretningsworkflows i flere trin",
 				"Chatbots til kundesupport og salg",
 				"Automatiseret dokumentbehandling og klassifikation",
@@ -437,7 +437,7 @@
 		{
 			"features": [
 				"Virksomhedswebsites og højtkonverterende landingssider",
-				"Progressive Web Apps (PWA) med offline support",
+				"Progressive Web Apps (PWA) med offline-understøttelse",
 				"E-handelsplatforme og produktkataloger",
 				"Migrering og modernisering af ældre websites",
 				"Core Web Vitals og teknisk SEO-optimering",

@@ -1,4 +1,5 @@
 import type { ElementType } from "react";
+import { useTranslations } from "next-intl";
 import * as SVGs from "../svgs";
 import Image from "next/image";
 
@@ -15,9 +16,11 @@ export type Tech = {
  * Renders a single technology item card linking to its official site.
  *
  * The logo is decorative (`aria-hidden` / empty `alt`); the visible technology
- * name below provides the link's accessible name.
+ * name below, plus a visually hidden new-tab notice, is the link's accessible
+ * name.
  */
 export function TechItem({ tech }: { tech: Tech }) {
+	const t = useTranslations("portfolio");
 	const SvgComponent = tech.svgr && tech.svgr in SVGs ? (SVGs as Record<string, ElementType>)[tech.svgr] : undefined;
 
 	return (
@@ -44,6 +47,7 @@ export function TechItem({ tech }: { tech: Tech }) {
 					}
 				</div>
 				<p className="capitalize text-sm sm:text-base font-medium mt-auto">{tech.name}</p>
+				<span className="sr-only"> ({t("opensInNewTab")})</span>
 			</a>
 		</li>
 	);

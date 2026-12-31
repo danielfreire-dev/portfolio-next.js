@@ -36,7 +36,7 @@ export default function ErrorBoundary({ error, reset }: Props) {
           p: (chunks) => <p className="mt-4">{chunks}</p>,
           retry: (chunks) => (
             <button
-              className="text-(--primary-text) underline underline-offset-2 hover:opacity-80 cursor-pointer font-medium"
+              className="text-(--text) underline underline-offset-2 hover:opacity-80 cursor-pointer font-medium"
               onClick={reset}
               type="button"
             >
@@ -47,7 +47,7 @@ export default function ErrorBoundary({ error, reset }: Props) {
       </div>
       {error?.digest && (
         // eslint-disable-next-line i18next/no-literal-string
-        <p className="mt-4 text-xs font-mono text-(--text-tertiary)">
+        <p className="mt-4 text-xs font-mono text-(--text-hover)">
           Error Digest: {error.digest}
         </p>
       )}

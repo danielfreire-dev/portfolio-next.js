@@ -21,10 +21,10 @@ export const GLOBAL_CLIENT_MESSAGES = [
 ] as const;
 
 /** Messages for the contact form (ContactForm + ContactFarewell). */
-export const CONTACT_CLIENT_MESSAGES = ["contact"] as const;
+export const CONTACT_CLIENT_MESSAGES = ["contact", "portfolio.opensInNewTab"] as const;
 
 /** Messages for the tech stack showcase on the About page. */
-export const TECHSTACK_CLIENT_MESSAGES = ["home", "tech", "techCategories"] as const;
+export const TECHSTACK_CLIENT_MESSAGES = ["home", "tech", "techCategories", "portfolio.opensInNewTab"] as const;
 
 /**
  * Returns a subset of `messages` containing only the given paths.

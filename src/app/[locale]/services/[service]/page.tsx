@@ -143,7 +143,7 @@ const ServiceDetailPage = ({ params }: Props) => {
 			<article className="mx-auto w-full max-w-3xl px-4 sm:px-6">
 				<TransitionLink
 					href="/services"
-					className="inline-flex items-center gap-1 text-sm text-(--text-tertiary) hover:text-(--text-primary) transition-colors mb-8 whitespace-nowrap">
+					className="inline-flex items-center gap-1 text-sm text-(--text-hover) hover:text-(--text) transition-colors mb-8 whitespace-nowrap">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						className="h-4 w-4"
@@ -180,7 +180,7 @@ const ServiceDetailPage = ({ params }: Props) => {
 					{descriptionParagraphs.map((paragraph) => (
 						<p
 							key={`${slug}-${paragraph.slice(0, 40)}`}
-							className="text-base leading-relaxed text-(--text-secondary)">
+							className="text-base leading-relaxed text-(--text)">
 							{paragraph}
 						</p>
 					))}
@@ -196,14 +196,14 @@ const ServiceDetailPage = ({ params }: Props) => {
 								<li
 									key={`${slug}-${feature}`}
 									className="flex gap-3">
-									<span className="min-w-0 text-base text-(--text-secondary)">{feature}</span>
+									<span className="min-w-0 text-base text-(--text)">{feature}</span>
 								</li>
 							))}
 						</ul>
 					</section>
 				)}
 
-				<p className="text-center text-base text-(--text-secondary) mb-10">
+				<p className="text-center text-base text-(--text) mb-10">
 					{t("serviceDetail.ctaPrompt")}{" "}
 					<TransitionLink
 						href="/contact"
@@ -236,7 +236,7 @@ const ServiceDetailPage = ({ params }: Props) => {
 										/>
 										<span className="min-w-0 text-left">
 											<span className="block capitalize text-lg font-semibold">{other.title}</span>
-											<small className="block text-(--text-tertiary) text-sm mt-1">{other.text}</small>
+											<small className="block text-(--text-hover) text-sm mt-1">{other.text}</small>
 										</span>
 									</TransitionLink>
 								</li>

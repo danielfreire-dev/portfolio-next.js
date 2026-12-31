@@ -97,22 +97,22 @@
 	"cookies": {
 		"buttonText": "Alle akzeptieren",
 		"declineButtonText": "Nur notwendige akzeptieren",
-		"manageAdvertSubtitle": "Personalisieren Sie Werbung und messen Sie deren Leistung",
+		"manageAdvertSubtitle": "Werbung personalisieren und ihre Leistung messen",
 		"manageAdvertTitle": "Werbung",
 		"manageAnalyticsSubtitle": "Zeigen, wie Besucher die Website nutzen",
-		"manageAnalyticsTitle": "Analytik",
+		"manageAnalyticsTitle": "Analyse",
 		"manageButtonText": "Cookies verwalten",
 		"manageCancelButtonText": "Abbrechen",
 		"manageCookiesStatus": "Status: {{status}} am {{date}}",
 		"manageCookiesStatusConsented": "Zugestimmt",
 		"manageCookiesStatusDeclined": "Abgelehnt",
 		"manageEssentialStatus": "Status: Immer aktiviert",
-		"manageEssentialStatusButtonText": "Analytik",
+		"manageEssentialStatusButtonText": "Analyse",
 		"manageEssentialSubtitle": "Erforderlich, damit die Website funktioniert",
 		"manageEssentialTitle": "Essenziell",
 		"manageMessage": "Verwalten Sie unten Ihre Cookie-Einstellungen. Essenzielle Cookies sind immer aktiviert, weil die Website sie zum Funktionieren braucht.",
 		"manageSaveButtonText": "Einstellungen speichern",
-		"manageSocialSubtitle": "Aktivieren Sie Social-Media-Funktionen und Teilen",
+		"manageSocialSubtitle": "Social-Media-Funktionen und Teilen aktivieren",
 		"manageSocialTitle": "Soziale Medien",
 		"manageTitle": "Cookie-Einstellungen",
 		"message": "Ihre Privatsphäre zählt. Wählen Sie aus, welche Cookies Sie zulassen möchten. Essenzielle Cookies sind immer aktiviert, weil die Website sie zum Funktionieren braucht.",
@@ -235,7 +235,7 @@
 		}
 	},
 	"localeSwitcher": {
-		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Český} other {Unknown}}",
+		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Čeština} other {Unknown}}",
 		"localeMobile": "{locale, select, pt {🇵🇹} en {🇺🇸} da {🇩🇰} pl {🇵🇱} de {🇩🇪} cs {🇨🇿} other {Unknown}}"
 	},
 	"metadata": {
@@ -378,13 +378,13 @@
 		"paragraph6": "Wir bewahren Ihre personenbezogenen Daten nur so lange auf, wie es zur Erfüllung der Zwecke, für die wir sie erhoben haben, einschließlich zur Erfüllung gesetzlicher Anforderungen, erforderlich ist.",
 		"paragraph7": "Sie haben das Recht:",
 		"paragraph7li": [
-			"Auf Zugang zu Ihren personenbezogenen Daten",
+			"Auf Auskunft über Ihre personenbezogenen Daten",
 			"Auf Berichtigung Ihrer personenbezogenen Daten",
 			"Auf Löschung Ihrer personenbezogenen Daten",
-			"Widerspruch gegen die Verarbeitung Ihrer personenbezogenen Daten einzulegen",
+			"Auf Widerspruch gegen die Verarbeitung Ihrer personenbezogenen Daten",
 			"Auf Einschränkung der Verarbeitung Ihrer personenbezogenen Daten",
 			"Auf Übertragbarkeit Ihrer personenbezogenen Daten",
-			"Ihre Einwilligung jederzeit zu widerrufen"
+			"Auf jederzeitigen Widerruf Ihrer Einwilligung"
 		],
 		"paragraph8": "Wir setzen angemessene technische und organisatorische Maßnahmen um, um ein der Risikolage angemessenes Schutzniveau bei der Verarbeitung Ihrer personenbezogenen Daten zu gewährleisten.",
 		"paragraph9": "Wenn Sie der Ansicht sind, dass wir die Datenschutzgesetze nicht eingehalten haben, haben Sie das Recht, Beschwerde bei der zuständigen Aufsichtsbehörde einzureichen.",

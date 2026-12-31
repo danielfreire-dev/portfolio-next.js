@@ -120,7 +120,7 @@ const WebsiteCards = () => {
 									target="_blank"
 									rel="noopener noreferrer"
 									className={`${item.link ? "" : "hidden"} demo hover:underline`}
-									aria-label={`${item.demo} - ${t("opensInNewTab")}`}>
+									aria-label={`${item.demo}: ${item.title} - ${t("opensInNewTab")}`}>
 									{item.demo}
 								</a>
 								<a
@@ -128,7 +128,7 @@ const WebsiteCards = () => {
 									target="_blank"
 									rel="noopener noreferrer"
 									className={`${item.github ? "" : "hidden"} github hover:underline`}
-									aria-label={`GitHub - ${t("opensInNewTab")}`}
+									aria-label={`GitHub: ${item.title} - ${t("opensInNewTab")}`}
 									// eslint-disable-next-line i18next/no-literal-string
 								>
 									GitHub
@@ -142,7 +142,7 @@ const WebsiteCards = () => {
 									</TransitionLink>
 								)}
 							</div>
-							<small className="block text-(--text-tertiary) text-sm wrap-break-word mt-1">{item.summary}</small>
+							<small className="block text-(--text-hover) text-sm wrap-break-word mt-1">{item.summary}</small>
 						</div>
 					</div>
 				</Suspense>

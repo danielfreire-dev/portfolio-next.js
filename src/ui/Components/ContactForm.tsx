@@ -106,6 +106,7 @@ const ContactForm = () => {
 	const lastErrorId = useRef(0);
 
 	const t = useTranslations("contact");
+	const p = useTranslations("portfolio");
 	const { isDarkStore } = useThemeStore();
 	const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -184,7 +185,7 @@ const ContactForm = () => {
 		fieldErrors[field] ?
 			<p
 				id={`${field}-error`}
-				className={`text-sm text-(--error) ${
+				className={`text-sm border-l-2 border-(--error) pl-1.5 ${
 					field === "privacy-policy-check" ? "mt-1" : "w-0 min-w-[calc(100%-0.5rem)] ml-2 mb-1"
 				}`}>
 				{fieldErrors[field]}
@@ -392,6 +393,7 @@ const ContactForm = () => {
 							rel="noopener"
 							className="underline">
 							<span className="underline">{t("privacy")}</span>
+							<span className="sr-only"> ({p("opensInNewTab")})</span>
 						</Link>
 						.
 					</label>
@@ -440,7 +442,7 @@ const ContactForm = () => {
 						<p
 							key={error.id}
 							role="alert"
-							className="text-(--error) text-sm mt-2 text-center max-w-prose">
+							className="text-sm mt-2 text-center max-w-prose border-l-2 border-(--error) pl-1.5">
 							{error.content}
 						</p>
 					)}
@@ -451,7 +453,7 @@ const ContactForm = () => {
 						role="status"
 						className="text-center max-w-prose">
 						{turnstileStatus === "required" && turnstileLoaded && !error && (
-							<p className="text-(--secondary) text-xs mt-1">{t("errors.turnstileRequired")}</p>
+							<p className="text-xs mt-1">{t("errors.turnstileRequired")}</p>
 						)}
 						{!turnstileLoaded && turnstileTimedOut && !error && (
 							<p className="text-sm mt-2">{withEmailAlternative(t("errors.turnstileUnavailable"))}</p>

@@ -74,7 +74,7 @@ const ServicesPage = ({ params }: Props) => {
 					{intro.map((paragraph) => (
 						<p
 							key={paragraph.slice(0, 40)}
-							className="text-base leading-relaxed text-(--text-secondary)">
+							className="text-base leading-relaxed text-(--text)">
 							{paragraph}
 						</p>
 					))}
@@ -93,8 +93,8 @@ const ServicesPage = ({ params }: Props) => {
 					{steps.map((step) => (
 						<li
 							key={step.title}
-							className="text-base text-(--text-secondary)">
-							<strong className="text-(--text-primary)">{step.title}.</strong> {step.text}
+							className="text-base text-(--text)">
+							<strong className="text-(--text)">{step.title}.</strong> {step.text}
 						</li>
 					))}
 				</ol>

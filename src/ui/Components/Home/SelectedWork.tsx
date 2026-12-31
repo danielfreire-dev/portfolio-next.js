@@ -52,7 +52,7 @@ const SelectedWork = () => {
 							className="w-full aspect-video object-cover object-top"
 						/>
 						<span className="capitalize font-semibold mt-2">{item.title}</span>
-						<span className="text-sm text-(--text-tertiary) line-clamp-2">{item.summary}</span>
+						<span className="text-sm text-(--text-hover) line-clamp-2">{item.summary}</span>
 						<span className="sr-only"> ({p("opensInNewTab")})</span>
 					</a>
 				)}

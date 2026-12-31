@@ -27,7 +27,7 @@ const WhyMe = () => {
 						key={point.title}
 						className="surface-cards p-4">
 						<h3 className="text-xl font-semibold">{point.title}</h3>
-						<p className="text-sm text-(--text-tertiary) mt-1">{point.text}</p>
+						<p className="text-sm text-(--text-hover) mt-1">{point.text}</p>
 					</li>
 				))}
 			</ul>

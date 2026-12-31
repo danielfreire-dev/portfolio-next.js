@@ -24,10 +24,10 @@
 		0 0 0 0 var(--hover),
 		inset 6em 3.5em 0 0 var(--hover);
 }
-/* Text uses --primary-text (4.5:1); --color (plain --primary) stays on the
+/* Text uses --text (AAA contrast in both themes); --color (plain --primary) stays on the
    border and shadows, where 3:1 is enough. */
 .button-class {
-	color: var(--primary-text);
+	color: var(--text);
 	border-color: var(--color);
 	transition: 0.25s;
 }
@@ -70,7 +70,7 @@
 	box-shadow: 0 0.5em 0.5em -0.4em var(--hover);
 	transform: translateY(-0.25em);
 	/* Was var(--hover) (yellow on cream, 1.5:1); the lift + glow mark hover. */
-	color: var(--primary-text);
+	color: var(--text);
 }
 
 /* Fill the rest when a wrapped label makes the button taller than the inset

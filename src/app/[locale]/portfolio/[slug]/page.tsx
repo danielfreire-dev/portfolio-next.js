@@ -121,7 +121,7 @@ export default async function CaseStudyPage({ params }: Props) {
 			<article className="mx-auto w-full max-w-3xl px-4 sm:px-6 text-left">
 				<TransitionLink
 					href="/portfolio"
-					className="inline-flex items-center gap-1 text-sm text-(--text-tertiary) hover:text-(--text) transition-colors mb-8 whitespace-nowrap">
+					className="inline-flex items-center gap-1 text-sm text-(--text-hover) hover:text-(--text) transition-colors mb-8 whitespace-nowrap">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						className="h-4 w-4"
