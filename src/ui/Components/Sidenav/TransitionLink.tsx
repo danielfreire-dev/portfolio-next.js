@@ -22,7 +22,6 @@ interface TransitionLinkProps extends ComponentProps<typeof Link> {
 	/** Tooltip text for the link. */
 	title?: string;
 	/** Additional accessible details for the link. */
-	ariaDetails?: string;
 }
 
 /**
@@ -56,7 +55,6 @@ export const TransitionLink = ({
 	setIsOpen,
 	ariaLabel,
 	title,
-	ariaDetails,
 	className,
 	...props
 }: TransitionLinkProps) => {
@@ -85,6 +83,8 @@ export const TransitionLink = ({
 	 *    for dynamic routes) so next-intl generates the correct localized URL.
 	 */
 	const HandleTransition = async (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+		// Let the browser open a new tab/window or download the link.
+		if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 		e.preventDefault();
 
 		const hrefPathname = typeof href === "string" ? href : href.pathname;
@@ -123,7 +123,6 @@ export const TransitionLink = ({
 			onClick={HandleTransition}
 			aria-label={ariaLabel}
 			title={title}
-			aria-details={ariaDetails}
 			className={className || "truncate"}>
 			{children}
 		</Link>

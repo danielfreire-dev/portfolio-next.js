@@ -499,6 +499,7 @@
 		"a11y": {
 			"darkMode": "Tmavý režim",
 			"menu": "Nabídka",
+			"opensInNewTab": "otevře se v nové kartě",
 			"skipToContent": "Přejít na hlavní obsah"
 		},
 		"footer": {
@@ -530,9 +531,6 @@
 			"impressumLink": "/impressum",
 			"impressumName": "impressum",
 			"privacyLink": "/privacy-policy",
-			"privacyLinkAriaDetails": "Zásady ochrany osobních údajů",
-			"privacyLinkAriaLabel": "Zásady ochrany osobních údajů",
-			"privacyLinkTitle": "Zásady ochrany osobních údajů",
 			"privacyName": "zásady ochrany osobních údajů"
 		},
 		"links": [

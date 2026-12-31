@@ -58,7 +58,7 @@ const Sidenav = () => {
 						isOpen={isOpen}
 						setIsOpen={setIsOpen}>
 						<p
-							className="text-5xl capitalize flex justify-center max-w-full truncate text-(--primary) mt-5 transition delay-150 duration-900 ease-in-out hover:text-(--accent1)"
+							className="text-5xl capitalize flex justify-center max-w-full truncate text-(--primary) mt-5 transition delay-150 duration-900 ease-in-out"
 							id="logo">
 							{t("header.title")}
 						</p>
@@ -106,10 +106,9 @@ const Sidenav = () => {
 							href="https://github.com/danielfreire-dev/"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="underline capitalize"
-							aria-label={t("footer.icons.github.ariaLabel")}
-							title="Daniel Freire's GitHub">
+							className="underline capitalize">
 							{t("header.title")}
+							<span className="sr-only"> (GitHub, {t("a11y.opensInNewTab")})</span>
 						</a>
 					</footer>
 					<LegalLinks />

@@ -9,6 +9,8 @@ interface ServiceCardProps {
 	text: string;
 	/** URL or path to the service icon image. */
 	icon: string;
+	/** Heading level for the title, so the page outline has no gaps. */
+	headingLevel?: "h2" | "h3";
 }
 
 /**
@@ -19,7 +21,7 @@ interface ServiceCardProps {
  * offering. Uses a horizontal layout with a compact icon (matching TechCards
  * sizing) and the text content beside it.
  */
-const ServiceCard = ({ title, text, icon }: ServiceCardProps) => {
+const ServiceCard = ({ title, text, icon, headingLevel: Heading = "h3" }: ServiceCardProps) => {
 	return (
 		<div className="flex flex-row items-start gap-4 w-full max-w-lg p-4 surface-cards h-full">
 			<Suspense fallback="Loading...">
@@ -34,7 +36,7 @@ const ServiceCard = ({ title, text, icon }: ServiceCardProps) => {
 				</div>
 			</Suspense>
 			<div className="min-w-0 overflow-hidden text-left">
-				<h3 className="capitalize text-xl font-semibold">{title}</h3>
+				<Heading className="capitalize text-[1.5rem]! font-semibold">{title}</Heading>
 				<small className="block text-(--text-tertiary) text-sm mt-1">{text}</small>
 			</div>
 		</div>

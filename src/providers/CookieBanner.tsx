@@ -198,11 +198,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							className="px-4 py-3 sm:px-6 sm:py-4 mx-auto max-w-5xl flex flex-col gap-3 sm:gap-4"
 							style={{ backgroundColor: "var(--surface)", color: "var(--text)" }}>
 							<div className="flex-1 min-w-0">
-								<h3
-									className="text-sm sm:text-base font-semibold mb-0.5"
+								<h2
+									className="text-[1.5rem]! font-semibold mb-0.5"
 									style={{ color: "var(--text)" }}>
 									{t("title")}
-								</h3>
+								</h2>
 								<p
 									className="text-xs sm:text-sm leading-relaxed"
 									style={{ color: "var(--text)" }}>
@@ -272,12 +272,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							backgroundColor: "var(--surface)",
 							color: "var(--text)",
 						}}>
-						<h3
+						<h2
 							id="cookie-manage-title"
-							className="text-lg font-semibold"
+							className="text-[1.5rem]! font-semibold"
 							style={{ color: "var(--text)" }}>
 							{t("manageTitle")}
-						</h3>
+						</h2>
 						<p
 							className="text-sm leading-relaxed"
 							style={{ color: "var(--text)" }}>
@@ -286,11 +286,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
-								<h4
-									className="text-sm font-medium"
+								<h3
+									className="text-[1.25rem]! font-medium"
 									style={{ color: "var(--text)" }}>
 									{t("manageEssentialTitle")}
-								</h4>
+								</h3>
 								<p
 									className="text-xs"
 									style={{ color: "var(--text-tertiary)" }}>
@@ -316,11 +316,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
-								<h4
-									className="text-sm font-medium"
+								<h3
+									className="text-[1.25rem]! font-medium"
 									style={{ color: "var(--text)" }}>
 									{t("manageAnalyticsTitle")}
-								</h4>
+								</h3>
 								<p
 									className="text-xs"
 									style={{ color: "var(--text-tertiary)" }}>
@@ -341,11 +341,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
-								<h4
-									className="text-sm font-medium"
+								<h3
+									className="text-[1.25rem]! font-medium"
 									style={{ color: "var(--text)" }}>
 									{t("manageSocialTitle")}
-								</h4>
+								</h3>
 								<p
 									className="text-xs"
 									style={{ color: "var(--text-tertiary)" }}>
@@ -366,11 +366,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 						<div className="flex items-center justify-between py-2 border-b border-black/10">
 							<div>
-								<h4
-									className="text-sm font-medium"
+								<h3
+									className="text-[1.25rem]! font-medium"
 									style={{ color: "var(--text)" }}>
 									{t("manageAdvertTitle")}
-								</h4>
+								</h3>
 								<p
 									className="text-xs"
 									style={{ color: "var(--text-tertiary)" }}>

@@ -4,7 +4,7 @@ import { TransitionLink } from "./TransitionLink";
 /**
  * LegalLinks - Renders a link to the privacy policy page.
  *
- * Uses the `sidenav` translation namespace for accessible labels and display text.
+ * Uses the `sidenav` translation namespace for the display text.
  */
 const LegalLinks = () => {
   const t = useTranslations("sidenav");
@@ -12,14 +12,7 @@ const LegalLinks = () => {
 
   return (
     <div className="flex flex-nowrap justify-center capitalize underline italic">
-      <TransitionLink
-        href={url}
-        ariaLabel={t("legal.privacyLinkAriaLabel")}
-        title={t("legal.privacyLinkTitle")}
-        ariaDetails={t("legal.privacyLinkAriaDetails")}
-      >
-        {t("legal.privacyName")}
-      </TransitionLink>
+      <TransitionLink href={url}>{t("legal.privacyName")}</TransitionLink>
       {/* <Link href={t("legal.impressumLink")} className="hidden">
 				{t("legal.impressumName")}
 			</Link> */}
