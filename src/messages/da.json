@@ -37,6 +37,7 @@
 		"link": "Casestudie",
 		"liveSite": "Besøg sitet",
 		"metrics": "I tal",
+		"moreCaseStudies": "Flere casestudier",
 		"outcome": "Resultat",
 		"readTime": "{minutes} min. læsning",
 		"role": "Rolle",
@@ -412,7 +413,7 @@
 			"iconLarge": "/images/icons/business-processes.svg",
 			"longDescription": "Standardsoftware får dit team til at arbejde, som softwaren vil. Jeg bygger webapplikationer omkring den måde, din virksomhed allerede arbejder på: dine processer og de tal, du tjekker hver morgen. Jeg arbejder i korte iterationer og starter med en MVP, så du ser noget brugbart tidligt, og vi kan justere ud fra, hvordan folk bruger det.\n\nHvert projekt starter med et kig på den proces, softwaren skal understøtte. Et CRM bygges omkring din salgspipeline; et dashboard viser de nøgletal, du følger, ikke et generisk udvalg. Dit team er mere tilbøjeligt til at bruge et værktøj, der er bygget til dem.\n\nJeg bruger React, Next.js og PostgreSQL, deployet på AWS, og bygger med modulære, genbrugelige komponenter, så applikationen forbliver nem at vedligeholde og udvide, efterhånden som din virksomhed ændrer sig.",
 			"slug": "skraeddersyet-forretningssoftware",
-			"text": "Skræddersyede webapplikationer: CRM-systemer, dashboards og interne værktøjer bygget med modulære komponenter og agil levering, der passer til din virksomheds måde at arbejde på.",
+			"text": "Skræddersyede webapplikationer: CRM, dashboards og interne værktøjer med modulære komponenter og agil levering, tilpasset din virksomheds måde at arbejde på.",
 			"title": "Skræddersyet forretningssoftware"
 		},
 		{

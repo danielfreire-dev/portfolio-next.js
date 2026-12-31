@@ -41,6 +41,25 @@ export function generateStaticParams() {
 const studyHref = (slug: string) => ({ pathname: "/portfolio/[slug]", params: { slug } }) as const;
 
 /**
+ * Loads the title and tagline of every other case study visible in this
+ * environment, for the "more case studies" links at the end of the page.
+ *
+ * Without these links a study is reachable only from the portfolio page,
+ * so each one had a single internal link pointing at it.
+ */
+async function loadOtherCaseStudies(slug: string, locale: Locale) {
+	const others = await Promise.all(
+		getVisibleCaseStudySlugs()
+			.filter((other) => other !== slug)
+			.map(async (other) => {
+				const content = await loadCaseStudy(other, locale);
+				return content ? { slug: other, title: content.title, tagline: content.tagline } : null;
+			}),
+	);
+	return others.filter((study) => study !== null);
+}
+
+/**
  * Generates localized metadata for a case study page.
  *
  * Loads the study's content for the locale and builds title, description,
@@ -85,6 +104,7 @@ export default async function CaseStudyPage({ params }: Props) {
 	const t = await getTranslations({ locale, namespace: "caseStudy" });
 	const tGlobal = await getTranslations({ locale });
 	const canonicalUrl = getCanonicalUrl(studyHref(slug), locale);
+	const otherStudies = await loadOtherCaseStudies(slug, locale);
 
 	return (
 		<>
@@ -211,6 +231,26 @@ export default async function CaseStudyPage({ params }: Props) {
 					</CaseStudySection>
 				)}
 
+				{otherStudies.length > 0 && (
+					<CaseStudySection
+						id="more-case-studies"
+						title={t("moreCaseStudies")}>
+						<ul className="grid gap-4 sm:grid-cols-2">
+							{otherStudies.map((study) => (
+								<li
+									key={study.slug}
+									className="surface-cards min-w-0 p-5">
+									<TransitionLink
+										href={studyHref(study.slug)}
+										className="block font-semibold mb-1 underline-offset-4 hover:underline">
+										{study.title}
+									</TransitionLink>
+									<p className="text-sm leading-relaxed text-(--text-hover)">{study.tagline}</p>
+								</li>
+							))}
+						</ul>
+					</CaseStudySection>
+				)}
 			</article>
 		</>
 	);

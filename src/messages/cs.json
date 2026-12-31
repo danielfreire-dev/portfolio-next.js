@@ -37,6 +37,7 @@
 		"link": "Případová studie",
 		"liveSite": "Navštívit web",
 		"metrics": "V číslech",
+		"moreCaseStudies": "Další případové studie",
 		"outcome": "Výsledek",
 		"readTime": "{minutes} min čtení",
 		"role": "Role",
@@ -244,7 +245,7 @@
 			"contact": "Kontaktujte Daniela Freire ohledně vývoje webů, AI řešení nebo technického poradenství. Odpověď do 2–3 pracovních dní.",
 			"home": "Daniel Freire, webový vývojář: software na míru, aplikace s AI a výkonné weby pro klienty po celém světě.",
 			"impressum": "",
-			"portfolio": "Portfolio Daniela Freire: React aplikace, nástroje s AI, weby klientů a firemní software na míru.",
+			"portfolio": "Portfolio Daniela Freire: React aplikace, nástroje s AI, weby klientů a firemní software na míru, včetně podrobných případových studií.",
 			"privacyPolicy": "Jak Daniel Freire shromažďuje, používá a chrání osobní údaje, které sdílíte prostřednictvím tohoto webu, v souladu s GDPR.",
 			"services": "Webové aplikace s AI, integrace LLM a vývoj webu od Daniela Freire. Zakázkový software, AI agenti a technické poradenství s agilním přístupem."
 		},
@@ -412,7 +413,7 @@
 			"iconLarge": "/images/icons/business-processes.svg",
 			"longDescription": "Krabicový software nutí váš tým pracovat tak, jak chce software. Stavím webové aplikace podle toho, jak vaše firma už funguje: podle vašich procesů a čísel, která každé ráno kontrolujete. Pracuji v krátkých iteracích a začínám MVP, takže brzy uvidíte něco použitelného a můžeme to upravovat podle toho, jak to lidé používají.\n\nKaždý projekt začíná pohledem na proces, který má software podporovat. CRM se staví kolem vašeho prodejního procesu; dashboard ukazuje metriky, které sledujete, ne obecnou sadu. Nástroj postavený pro váš tým bude váš tým spíše používat.\n\nPoužívám React, Next.js a PostgreSQL s nasazením na AWS a stavím z modulárních, znovupoužitelných komponent, aby aplikace zůstala snadno udržovatelná a rozšiřitelná, jak se vaše firma mění.",
 			"slug": "zakazkovy-firemni-software",
-			"text": "Webové aplikace na míru: CRM systémy, dashboardy a interní nástroje postavené s modulárními komponentami a agilním doručováním, odpovídající tomu, jak vaše firma funguje.",
+			"text": "Webové aplikace na míru: CRM, dashboardy a interní nástroje z modulárních komponent s agilním doručováním, přizpůsobené tomu, jak vaše firma funguje.",
 			"title": "Zakázkový firemní software"
 		},
 		{
