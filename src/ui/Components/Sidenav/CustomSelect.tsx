@@ -166,10 +166,11 @@ const CustomSelect = ({ defaultValue, locales }: CustomLocaleSelectProps) => {
 								<button
 									type="button"
 									aria-current={isCurrent ? "true" : undefined}
+									data-brand-fill={isCurrent || undefined}
 									onClick={() => handleLocaleChange(locale.value)}
 									onKeyDown={closeOnEscape}
 									className={`locale-option block w-full px-4 text-center transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--text) ${
-										isCurrent ? "bg-(--accent1) text-(--on-accent1)" : "text-(--text) hover:bg-(--surface-hover)"
+										isCurrent ? "bg-(--primary) text-(--on-primary)" : "text-(--text) hover:bg-(--surface-hover)"
 									}`}>
 									{renderLabel(locale.label, locale.value)}
 								</button>

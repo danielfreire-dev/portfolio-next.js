@@ -217,10 +217,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 								<button
 									onClick={grantAll}
 									type="button"
-									className="px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
+									data-brand-fill
+									className="px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
 									style={{
-										backgroundColor: "var(--accent1)",
-										color: "var(--on-accent1)",
+										backgroundColor: "var(--primary)",
+										color: "var(--on-primary)",
 									}}>
 									{t("buttonText")}
 								</button>
@@ -408,10 +409,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 							<button
 								onClick={handleManageSave}
 								type="button"
-								className="px-4 py-2 text-sm font-semibold rounded-lg transition-all hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
+								data-brand-fill
+								className="px-4 py-2 text-sm font-semibold rounded-lg transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
 								style={{
-									backgroundColor: "var(--accent1)",
-									color: "var(--on-accent1)",
+									backgroundColor: "var(--primary)",
+									color: "var(--on-primary)",
 								}}>
 								{t("manageSaveButtonText")}
 							</button>

@@ -2,9 +2,10 @@
  * Accessibility E2E tests for the portfolio site.
  *
  * Scans every page in the sitemap, plus the privacy and 404 pages (which are
- * not in it), with axe-core and fails on any WCAG 2.x A or AA violation, and on AAA contrast. New
- * pages are covered as soon as they are in the sitemap. axe can't judge
- * everything, so passing here doesn't replace keyboard and screen reader checks.
+ * not in it), with axe-core and fails on any WCAG 2.x A or AA violation, and on
+ * AAA contrast outside brand fills. New pages are covered as soon as they are in
+ * the sitemap. axe can't judge everything, so passing here doesn't replace
+ * keyboard and screen reader checks.
  *
  * @module accessibility.cy
  */
@@ -35,12 +36,19 @@ const ENGLISH_VIEWS: View[] = [...VIEWS, { theme: "light", device: "mobile" }, {
 
 const AXE_OPTIONS: RunOptions = {
 	runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
-	// The site also meets the AAA contrast level (7:1).
+	// Text also meets the AAA contrast level (7:1), except on brand fills.
 	rules: { "color-contrast-enhanced": { enabled: true } },
 	resultTypes: ["violations"],
+	elementRef: true,
 	// Third-party frames (Turnstile) aren't ours to fix.
 	iframes: false,
 };
+
+/**
+ * Text on the brand's orange fill is held to AA (4.5:1), not AAA: the orange is
+ * a fixed brand colour, and in light mode even black text only reaches 6:1 on it.
+ */
+const BRAND_FILL = "[data-brand-fill]";
 
 /** The logo is exempt from contrast rules (WCAG 1.4.3, logotypes). */
 const AXE_CONTEXT: ElementContext = { exclude: ["#logo"] };
@@ -100,7 +108,9 @@ describe("Accessibility audits", () => {
 			const { violations, passes } = await page.axe!.run(AXE_CONTEXT, AXE_OPTIONS);
 			expect(passes.length, `rules that ran on ${label}`).to.be.greaterThan(0);
 			return violations.flatMap(({ id, help, nodes }) =>
-				nodes.map((node) => `${label}: ${id} (${help}) at ${node.target.join(" ")}`),
+				nodes
+					.filter((node) => id !== "color-contrast-enhanced" || !node.element?.closest(BRAND_FILL))
+					.map((node) => `${label}: ${id} (${help}) at ${node.target.join(" ")}`),
 			);
 		});
 
