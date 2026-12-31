@@ -4,6 +4,5 @@ allowBuilds:
   "@swc/core": false
   core-js: false
   cypress: true
-  cypress-accessibility-checker: false
   esbuild: false
   sharp: false

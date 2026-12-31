@@ -17,15 +17,11 @@
  * Cypress E2E support entry point.
  *
  * Imports custom commands defined in `commands.ts` so they are
- * available globally across all test files. Additional global
- * setup (e.g. accessibility checker) can be uncommented below.
+ * available globally across all test files.
  */
 
 // Import custom commands (metatag, etc.) so they are available in every test
 import "./commands";
-
-// Uncomment to enable the accessibility checker plugin globally:
-// import "cypress-accessibility-checker";
 
 /**
  * Ignores the head hydration mismatch that Cypress itself causes.
