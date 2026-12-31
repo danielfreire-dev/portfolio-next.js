@@ -62,7 +62,9 @@
 			"turnstileExpired": "Security check expired. Please verify again.",
 			"turnstileFailed": "Security check failed. Please try again.",
 			"turnstileNotVerified": "Please verify you are not a robot",
-			"turnstileRequired": "Complete the security check above to enable the submit button."
+			"turnstileRequired": "Please complete the security check above before sending.",
+			"turnstileUnavailable": "The security check did not load, so this form can't be sent right now. A content blocker or your network may be stopping it.",
+			"writeInstead": "You can write to me at <email>hello@daniel-freire.com</email> instead."
 		},
 		"farewell": {
 			"text": "Thanks for reaching out. You’ll hear back from me within 2–3 business days.",

@@ -62,7 +62,9 @@
 			"turnstileExpired": "Bezpečnostní ověření vypršelo. Ověřte se prosím znovu.",
 			"turnstileFailed": "Bezpečnostní ověření selhalo. Zkuste to prosím znovu.",
 			"turnstileNotVerified": "Potvrďte prosím, že nejste robot",
-			"turnstileRequired": "Dokončete bezpečnostní ověření výše, aby se aktivovalo tlačítko pro odeslání."
+			"turnstileRequired": "Před odesláním prosím dokončete bezpečnostní ověření výše.",
+			"turnstileUnavailable": "Bezpečnostní ověření se nenačetlo, takže formulář teď nelze odeslat. Možná ho blokuje doplněk pro blokování obsahu nebo vaše síť.",
+			"writeInstead": "Místo toho mi můžete napsat na adresu <email>hello@daniel-freire.com</email>."
 		},
 		"farewell": {
 			"text": "Děkuji, že jste se ozvali. Odpovím vám do 2–3 pracovních dní.",

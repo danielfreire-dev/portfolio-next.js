@@ -62,7 +62,9 @@
 			"turnstileExpired": "Sikkerhedstjekket er udløbet. Bekræft igen.",
 			"turnstileFailed": "Sikkerhedstjekket mislykkedes. Prøv igen.",
 			"turnstileNotVerified": "Bekræft, at du ikke er en robot",
-			"turnstileRequired": "Gennemfør sikkerhedstjekket ovenfor for at aktivere send-knappen."
+			"turnstileRequired": "Gennemfør sikkerhedstjekket ovenfor, før du sender.",
+			"turnstileUnavailable": "Sikkerhedstjekket blev ikke indlæst, så formularen kan ikke sendes lige nu. En indholdsblokering eller dit netværk forhindrer det muligvis.",
+			"writeInstead": "Du kan i stedet skrive til mig på <email>hello@daniel-freire.com</email>."
 		},
 		"farewell": {
 			"text": "Tak fordi du tog kontakt. Du hører fra mig inden for 2–3 hverdage.",

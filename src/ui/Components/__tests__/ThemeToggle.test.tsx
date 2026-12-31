@@ -1,14 +1,14 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderWithProviders, screen, fireEvent, act } from "@/test/test-utils";
 import ThemeToggle from "@/ui/Components/ThemeToggle";
 
 // Mock SVG components
 vi.mock("@/ui/Components/svgs/sun", () => ({
-	LineMdMoonFilledToSunnyFilledLoopTransition: () => <span data-testid="icon-sun">☀️</span>,
+	LineMdMoonFilledToSunnyFilledLoopTransition: () => <svg data-testid="icon-sun" />,
 }));
 
 vi.mock("@/ui/Components/svgs/moon", () => ({
-	LineMdSunnyFilledLoopToMoonFilledLoopTransition: () => <span data-testid="icon-moon">🌙</span>,
+	LineMdSunnyFilledLoopToMoonFilledLoopTransition: () => <svg data-testid="icon-moon" />,
 }));
 
 // Mock the Zustand store
@@ -128,6 +128,36 @@ describe("ThemeToggle", () => {
 				window.matchMedia = originalMatchMedia;
 				document.documentElement.classList.remove("dark");
 			}
+		});
+	});
+
+	describe("reduced motion", () => {
+		// jsdom doesn't implement SVG animation control.
+		const setCurrentTime = vi.fn();
+		const pauseAnimations = vi.fn();
+		const originalMatchMedia = window.matchMedia;
+
+		beforeEach(() => {
+			setCurrentTime.mockClear();
+			pauseAnimations.mockClear();
+			Object.assign(SVGSVGElement.prototype, { setCurrentTime, pauseAnimations });
+		});
+		afterEach(() => {
+			window.matchMedia = originalMatchMedia;
+			for (const name of ["setCurrentTime", "pauseAnimations"]) Reflect.deleteProperty(SVGSVGElement.prototype, name);
+		});
+
+		it.each([true, false])("should show a still icon only when reduced motion is requested (%s)", (reduce) => {
+			window.matchMedia = ((query: string) => ({
+				...originalMatchMedia(query),
+				matches: reduce && query.includes("reduced-motion"),
+				addEventListener: () => {},
+				removeEventListener: () => {},
+			})) as unknown as typeof window.matchMedia;
+
+			renderWithProviders(<ThemeToggle />);
+			expect(setCurrentTime).toHaveBeenCalledTimes(reduce ? 1 : 0);
+			expect(pauseAnimations).toHaveBeenCalledTimes(reduce ? 1 : 0);
 		});
 	});
 

@@ -62,7 +62,9 @@
 			"turnstileExpired": "Die Sicherheitsprüfung ist abgelaufen. Bitte bestätigen Sie erneut.",
 			"turnstileFailed": "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
 			"turnstileNotVerified": "Bitte bestätigen Sie, dass Sie kein Roboter sind",
-			"turnstileRequired": "Schließen Sie die Sicherheitsprüfung oben ab, um den Senden-Button zu aktivieren."
+			"turnstileRequired": "Bitte schließen Sie vor dem Senden die Sicherheitsprüfung oben ab.",
+			"turnstileUnavailable": "Die Sicherheitsprüfung wurde nicht geladen, daher kann dieses Formular im Moment nicht gesendet werden. Möglicherweise wird sie von einem Inhaltsblocker oder Ihrem Netzwerk blockiert.",
+			"writeInstead": "Sie können mir stattdessen an <email>hello@daniel-freire.com</email> schreiben."
 		},
 		"farewell": {
 			"text": "Danke für Ihre Nachricht. Sie hören innerhalb von 2–3 Werktagen von mir.",
