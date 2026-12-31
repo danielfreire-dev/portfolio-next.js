@@ -166,7 +166,7 @@ const ServiceDetailPage = ({ params }: Props) => {
 						<div className="shrink-0">
 							<Image
 								src={service.iconLarge}
-								alt={service.title}
+								alt=""
 								width={96}
 								height={96}
 								className="service-card-icon"

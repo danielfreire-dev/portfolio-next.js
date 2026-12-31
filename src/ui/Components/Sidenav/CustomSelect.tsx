@@ -140,14 +140,14 @@ const CustomSelect = ({ defaultValue, locales }: CustomLocaleSelectProps) => {
 			<button
 				ref={toggleRef}
 				type="button"
-				className="inline-flex justify-center w-full px-3 py-2 text-sm font-medium text-(--text) border-none hover:bg-(--surface) focus:outline-none focus:bg-(--surface) focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:text-(--text) transition-colors duration-200"
+				className="inline-flex justify-center w-full px-3 py-2 text-sm font-medium text-(--text) border-none hover:bg-(--surface) focus:outline-2 focus:outline-transparent focus:bg-(--surface) focus:ring-2 focus:ring-(--primary) focus:border-(--primary) hover:text-(--text) transition-colors duration-200"
 				onClick={() => setIsOpen(!isOpen)}
 				onKeyDown={closeOnEscape}
 				disabled={isPending}
 				aria-expanded={isOpen}
 				aria-controls="locale-options"
-				aria-label={t("select.languageSelectAriaLabel")}
 				title={t("select.languageSelectTitle")}>
+				<span className="sr-only">{t("select.languageSelectAriaLabel")}: </span>
 				<span className="flex items-center">
 					<span className="mr-2">{selectedOption && renderLabel(selectedOption.label, selectedOption.value)}</span>
 					{isPending ? loadingIndicator : chevron}

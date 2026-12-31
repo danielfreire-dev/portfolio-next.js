@@ -130,7 +130,12 @@ function Edge({
  */
 export function MuraryuArchitecture({ labels }: { labels: MuraryuDiagramLabels }) {
 	return (
-		<div className="overflow-x-auto my-6">
+		<div
+			role="region"
+			aria-labelledby="muraryu-diagram-title"
+			// Focusable so keyboard users can scroll it on narrow screens (WCAG 2.1.1).
+			tabIndex={0}
+			className="overflow-x-auto my-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)">
 			<svg
 				viewBox="0 0 880 300"
 				role="img"

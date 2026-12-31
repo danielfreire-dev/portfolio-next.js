@@ -9,9 +9,6 @@ vi.mock("next-intl", () => ({
 		const t = (key: string): string => {
 			const map: Record<string, string> = {
 				"legal.privacyLink": "/privacy-policy",
-				"legal.privacyLinkAriaLabel": "View Privacy Policy",
-				"legal.privacyLinkTitle": "Privacy Policy",
-				"legal.privacyLinkAriaDetails": "Read our privacy policy",
 				"legal.privacyName": "Privacy",
 			};
 			return map[key] ?? key;
@@ -26,20 +23,11 @@ vi.mock("@/ui/Components/Sidenav/TransitionLink", () => ({
 	TransitionLink: ({
 		href,
 		children,
-		ariaLabel,
-		title,
 	}: {
 		href: string;
 		children: React.ReactNode;
-		ariaLabel?: string;
-		title?: string;
 	}) => (
-		<a
-			href={href}
-			aria-label={ariaLabel}
-			title={title}>
-			{children}
-		</a>
+		<a href={href}>{children}</a>
 	),
 }));
 
@@ -57,15 +45,10 @@ describe("LegalLinks", () => {
 		expect(link).toHaveAttribute("href", "/privacy-policy");
 	});
 
-	it("should have aria-label for accessibility", () => {
+	it("should be named by its visible text (WCAG 2.5.3)", () => {
 		renderWithProviders(<LegalLinks />);
-		const link = screen.getByRole("link");
-		expect(link).toHaveAttribute("aria-label", "View Privacy Policy");
-	});
-
-	it("should have title attribute for tooltip", () => {
-		renderWithProviders(<LegalLinks />);
-		const link = screen.getByRole("link");
-		expect(link).toHaveAttribute("title", "Privacy Policy");
+		const link = screen.getByRole("link", { name: "Privacy" });
+		expect(link).not.toHaveAttribute("aria-label");
+		expect(link).not.toHaveAttribute("aria-details");
 	});
 });

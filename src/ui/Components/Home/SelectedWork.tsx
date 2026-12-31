@@ -42,7 +42,6 @@ const SelectedWork = () => {
 						target="_blank"
 						rel="noopener noreferrer"
 						tabIndex={hidden ? -1 : undefined}
-						aria-label={`${item.title} - ${p("opensInNewTab")}`}
 						className="surface-cards flex flex-col w-60 sm:w-72 h-full p-2 hover:scale-[1.03] transition-transform duration-300">
 						<Image
 							src={item.src}
@@ -54,6 +53,7 @@ const SelectedWork = () => {
 						/>
 						<span className="capitalize font-semibold mt-2">{item.title}</span>
 						<span className="text-sm text-(--text-tertiary) line-clamp-2">{item.summary}</span>
+						<span className="sr-only"> ({p("opensInNewTab")})</span>
 					</a>
 				)}
 			/>

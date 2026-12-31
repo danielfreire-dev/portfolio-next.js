@@ -499,6 +499,7 @@
 		"a11y": {
 			"darkMode": "Dunkelmodus",
 			"menu": "Menü",
+			"opensInNewTab": "öffnet in neuem Tab",
 			"skipToContent": "Zum Hauptinhalt springen"
 		},
 		"footer": {
@@ -530,9 +531,6 @@
 			"impressumLink": "/impressum",
 			"impressumName": "impressum",
 			"privacyLink": "/datenschutz",
-			"privacyLinkAriaDetails": "Datenschutzerklärung",
-			"privacyLinkAriaLabel": "Datenschutzerklärung",
-			"privacyLinkTitle": "Datenschutzerklärung",
 			"privacyName": "datenschutzerklärung"
 		},
 		"links": [
