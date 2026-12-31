@@ -114,6 +114,20 @@ describe("Accessibility audits", () => {
 			);
 		});
 
+	/**
+	 * Clicks once React has hydrated the element. A click that lands earlier
+	 * does nothing on this site, which made the form check fail now and then.
+	 */
+	const clickWhenReady = (selector: string) => {
+		cy.get(selector).should(($element) => {
+			expect(
+				Object.keys($element[0]).some((key) => key.startsWith("__reactProps")),
+				`${selector} is ready`,
+			).to.equal(true);
+		});
+		cy.get(selector).click();
+	};
+
 	/** Fails with the whole list, so one run shows everything there is to fix. */
 	const expectNoProblems = (problems: string[]) => {
 		if (problems.length > 0) throw new Error(`${problems.length} accessibility problems:\n${problems.join("\n")}`);
@@ -161,7 +175,7 @@ describe("Accessibility audits", () => {
 				setView(view);
 				cy.visit("/en/contact");
 				expectTheme(view.theme);
-				cy.get("#contact-form").click();
+				clickWhenReady("#contact-form");
 				cy.get("#firstName").should("have.attr", "aria-invalid", "true");
 				scan("contact form errors").then(expectNoProblems);
 			});
@@ -172,7 +186,7 @@ describe("Accessibility audits", () => {
 				setView(view);
 				cy.visit("/en");
 				expectTheme(view.theme);
-				cy.get("[aria-controls='sidenav']").click();
+				clickWhenReady("[aria-controls='sidenav']");
 				cy.get("[aria-controls='sidenav']").should("have.attr", "aria-expanded", "true");
 				scan("mobile menu").then(expectNoProblems);
 			});
