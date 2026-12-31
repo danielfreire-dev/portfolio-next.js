@@ -15,6 +15,20 @@ const VALIDATED_FIELDS = ["firstName", "email", "message", "privacy-policy-check
 type ValidatedField = (typeof VALIDATED_FIELDS)[number];
 type FieldErrorKey = "firstName" | "email" | "emailInvalid" | "message" | "privacy";
 
+/** Public address offered when the form can't be used. */
+const CONTACT_EMAIL = "hello@daniel-freire.com";
+
+/** How long to wait for the Turnstile widget before saying that it did not load. */
+const TURNSTILE_TIMEOUT_MS = 10_000;
+
+/**
+ * The form-level error. `fromTurnstile` marks errors that a working widget
+ * resolves, so loading or passing the check clears those and leaves a server
+ * error on screen. `id` changes on every error so a repeated one is a new
+ * element and is announced again.
+ */
+type FormError = { id: number; content: React.ReactNode; fromTurnstile: boolean };
+
 /** Type guard: is this form control one of {@link VALIDATED_FIELDS}? */
 function isValidatedControl(el: unknown): el is HTMLInputElement | HTMLTextAreaElement {
 	return (
@@ -70,6 +84,12 @@ function fieldErrorKey(el: HTMLInputElement | HTMLTextAreaElement): FieldErrorKe
  * environment variable is missing the component renders nothing to avoid a
  * broken widget.
  *
+ * If the widget still hasn't loaded after {@link TURNSTILE_TIMEOUT_MS} (a
+ * content blocker or a company network can stop it), the skeleton gives way to
+ * a status message with an email address to write to. The submit button is never
+ * `disabled`, so it stays focusable and pressing it always explains what is
+ * missing; while a message is being sent it is `aria-disabled` and ignored.
+ *
  * @todo Add form input sanitisation before sending data to the server.
  */
 const ContactForm = () => {
@@ -77,11 +97,13 @@ const ContactForm = () => {
 	const [loading, setLoading] = useState<submission>("idle");
 	const [turnstileStatus, setTurnstileStatus] = useState<"success" | "error" | "expired" | "required">("required");
 	const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-	const [error, setError] = useState<string | null>(null);
+	const [error, setErrorState] = useState<FormError | null>(null);
 	const [turnstileLoaded, setTurnstileLoaded] = useState(false);
+	const [turnstileTimedOut, setTurnstileTimedOut] = useState(false);
 	const [turnstileKeyCounter, setTurnstileKeyCounter] = useState(0);
 	const [fieldErrors, setFieldErrors] = useState<Partial<Record<ValidatedField, string>>>({});
 	const editedFields = useRef(new Set<string>());
+	const lastErrorId = useRef(0);
 
 	const t = useTranslations("contact");
 	const { isDarkStore } = useThemeStore();
@@ -99,8 +121,10 @@ const ContactForm = () => {
 				setTurnstileKeyCounter((prev) => prev + 1);
 			}, 6000);
 		}, 3000);
+		const giveUpTimeout = setTimeout(() => setTurnstileTimedOut(true), TURNSTILE_TIMEOUT_MS);
 
 		return () => {
+			clearTimeout(giveUpTimeout);
 			clearTimeout(firstTimeout);
 			if (intervalId !== null) clearInterval(intervalId);
 		};
@@ -112,6 +136,32 @@ const ContactForm = () => {
 		}
 		return null;
 	}
+
+	/** Shows a form-level error, replacing any previous one. */
+	function setError(content: React.ReactNode, fromTurnstile: boolean) {
+		setErrorState({ id: ++lastErrorId.current, content, fromTurnstile });
+	}
+
+	/** Clears errors that a working Turnstile widget resolves; server errors stay. */
+	function clearTurnstileError() {
+		setErrorState((prev) => (prev?.fromTurnstile ? null : prev));
+	}
+
+	/** Appends the "write to me instead" sentence, with its email link, to a message. */
+	const withEmailAlternative = (message: string) => (
+		<>
+			{message}{" "}
+			{t.rich("errors.writeInstead", {
+				email: (chunks) => (
+					<a
+						className="underline"
+						href={`mailto:${CONTACT_EMAIL}`}>
+						{chunks}
+					</a>
+				),
+			})}
+		</>
+	);
 
 	/** Validates one control, updates its message, and returns whether it is valid. */
 	function validateField(el: HTMLInputElement | HTMLTextAreaElement): boolean {
@@ -153,6 +203,7 @@ const ContactForm = () => {
 	 */
 	async function sendContactForm(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
+		if (loading === "loading") return;
 
 		const invalid = VALIDATED_FIELDS.map((name) => e.currentTarget.elements.namedItem(name))
 			.filter(isValidatedControl)
@@ -162,14 +213,19 @@ const ContactForm = () => {
 			return;
 		}
 
-		setLoading("loading");
-		setError(null);
-
 		if (turnstileStatus !== "success" || !turnstileToken) {
-			setError(t("errors.turnstileNotVerified"));
+			setError(
+				turnstileLoaded ?
+					t("errors.turnstileNotVerified")
+				:	withEmailAlternative(t("errors.turnstileUnavailable")),
+				true,
+			);
 			setLoading("error");
 			return;
 		}
+
+		setLoading("loading");
+		setErrorState(null);
 
 		const formData = new FormData(e.currentTarget);
 		const formValues = Object.fromEntries(formData);
@@ -180,7 +236,7 @@ const ContactForm = () => {
 			setLoading("submitted");
 		} else {
 			console.error("ContactForm submission failed:", result.error);
-			setError(result.error);
+			setError(result.error, false);
 			setLoading("error");
 			setTurnstileToken(null);
 			setTurnstileStatus("required");
@@ -355,52 +411,59 @@ const ContactForm = () => {
 							theme={isDarkStore ? "dark" : "light"}
 							onError={() => {
 								setTurnstileStatus("error");
-								setError(t("errors.turnstileFailed"));
+								setError(withEmailAlternative(t("errors.turnstileFailed")), true);
 								setLoading("error");
 							}}
 							onExpire={() => {
 								setTurnstileStatus("expired");
-								setError(t("errors.turnstileExpired"));
+								setError(t("errors.turnstileExpired"), true);
 								setLoading("error");
 							}}
 							onLoad={() => {
 								if (turnstileStatus === "required" || turnstileStatus === "error" || turnstileStatus === "expired") {
 									setTurnstileStatus("required");
 								}
-								setError(null);
+								clearTurnstileError();
 								setTurnstileLoaded(true);
 							}}
 							onVerify={(token) => {
 								setTurnstileToken(token);
 								setTurnstileStatus("success");
-								setError(null);
+								clearTurnstileError();
 							}}
 						/>
 					</div>
 
-					{!turnstileLoaded && <TurnstileSkeleton />}
+					{!turnstileLoaded && !turnstileTimedOut && <TurnstileSkeleton />}
 
 					{error && (
 						<p
+							key={error.id}
 							role="alert"
-							className="text-(--error) text-sm mt-2 text-center">
-							{error}
+							className="text-(--error) text-sm mt-2 text-center max-w-prose">
+							{error.content}
 						</p>
 					)}
 
-					{turnstileStatus === "required" && turnstileLoaded && !error && (
-						<p
-							className="text-(--secondary) text-xs mt-1 text-center"
-							role="status">
-							{t("errors.turnstileRequired")}
-						</p>
-					)}
+					{/* Always mounted: a live region has to exist before its text changes. */}
+					<div
+						id="turnstile-status"
+						role="status"
+						className="text-center max-w-prose">
+						{turnstileStatus === "required" && turnstileLoaded && !error && (
+							<p className="text-(--secondary) text-xs mt-1">{t("errors.turnstileRequired")}</p>
+						)}
+						{!turnstileLoaded && turnstileTimedOut && !error && (
+							<p className="text-sm mt-2">{withEmailAlternative(t("errors.turnstileUnavailable"))}</p>
+						)}
+					</div>
 
 					<button
 						type="submit"
 						className="bg-(--surface) raise capitalize button-class"
 						id="contact-form"
-						disabled={loading === "loading" || turnstileStatus !== "success"}>
+						aria-disabled={loading === "loading"}
+						aria-describedby="turnstile-status">
 						{loading === "loading" ? t("sending") || "Sending…" : t("btn")}
 					</button>
 				</section>

@@ -62,7 +62,9 @@
 			"turnstileExpired": "Weryfikacja bezpieczeństwa wygasła. Zweryfikuj ponownie.",
 			"turnstileFailed": "Weryfikacja bezpieczeństwa nie powiodła się. Spróbuj ponownie.",
 			"turnstileNotVerified": "Potwierdź, że nie jesteś robotem",
-			"turnstileRequired": "Ukończ weryfikację bezpieczeństwa powyżej, aby włączyć przycisk wysyłania."
+			"turnstileRequired": "Przed wysłaniem ukończ weryfikację bezpieczeństwa powyżej.",
+			"turnstileUnavailable": "Weryfikacja bezpieczeństwa nie została załadowana, dlatego nie można teraz wysłać tego formularza. Może ją blokować wtyczka blokująca treści lub Twoja sieć.",
+			"writeInstead": "Zamiast tego możesz napisać do mnie na adres <email>hello@daniel-freire.com</email>."
 		},
 		"farewell": {
 			"text": "Dziękuję za kontakt. Odpowiem w ciągu 2–3 dni roboczych.",

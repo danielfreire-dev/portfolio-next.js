@@ -62,7 +62,9 @@
 			"turnstileExpired": "A verificação de segurança expirou. Verifique novamente.",
 			"turnstileFailed": "A verificação de segurança falhou. Tente novamente.",
 			"turnstileNotVerified": "Confirme que não é um robô",
-			"turnstileRequired": "Conclua a verificação de segurança acima para ativar o botão de envio."
+			"turnstileRequired": "Conclua a verificação de segurança acima antes de enviar.",
+			"turnstileUnavailable": "A verificação de segurança não carregou, por isso não é possível enviar este formulário neste momento. Um bloqueador de conteúdos ou a sua rede podem estar a impedi-la.",
+			"writeInstead": "Em alternativa, pode escrever-me para <email>hello@daniel-freire.com</email>."
 		},
 		"farewell": {
 			"text": "Obrigado pelo contacto. Vai receber uma resposta minha no prazo de 2–3 dias úteis.",

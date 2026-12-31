@@ -4,7 +4,8 @@ import { SVGProps } from "react";
  * LineMdMoonFilledToSunnyFilledLoopTransition - Animated moon-to-sun transition.
  *
  * Animates from a moon (crescent) icon to a sunny (sun) icon using SVG path
- * morphing and mask animations, creating a looping night/day toggle effect.
+ * morphing and mask animations. Plays once (under 2 seconds) and then stays
+ * still, so it needs no pause control (WCAG 2.2.2).
  */
 export function LineMdMoonFilledToSunnyFilledLoopTransition(props: SVGProps<SVGSVGElement> & { title?: string }) {
 	return (
@@ -59,13 +60,6 @@ export function LineMdMoonFilledToSunnyFilledLoopTransition(props: SVGProps<SVGS
 						values="2;0"
 					/>
 				</path>
-				<animateTransform
-					attributeName="transform"
-					dur="30s"
-					repeatCount="indefinite"
-					type="rotate"
-					values="0 12 12;360 12 12"
-				/>
 			</g>
 			<g fill="#ff8000">
 				<path d="M15.22 6.03L17.75 4.09L14.56 4L13.5 1L12.44 4L9.25 4.09L11.78 6.03L10.87 9.09L13.5 7.28L16.13 9.09L15.22 6.03Z">

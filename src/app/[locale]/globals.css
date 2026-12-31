@@ -608,7 +608,7 @@ input[type="checkbox"]:focus-visible {
 	box-shadow: 0 0 0 2px var(--primary);
 }
 
-#contact-form:disabled {
+#contact-form[aria-disabled="true"] {
 	cursor: not-allowed;
 	opacity: 75%;
 	transition: opacity 0.5s ease-in-out;
@@ -754,23 +754,15 @@ input[type="checkbox"]:focus-visible {
 		stroke 0.8s ease-in,
 		color 0.8s ease-in;
 }
+/* Rocket (WCAG 2.2.2, 2.3.1): all three stop after 4 seconds, under the
+   5-second limit for motion without a pause control, and pulse at most
+   twice a second. Even iteration counts end on the resting position. */
 .smoke {
-	animation: smoke 0.1s 70 ease-in-out alternate;
-	animation-duration: 0.1s;
-	animation-timing-function: ease-in-out;
-	animation-delay: 0s;
-	animation-iteration-count: 70;
-	animation-direction: alternate;
-	animation-fill-mode: none;
-	animation-play-state: running;
-	animation-name: smoke;
-	animation-timeline: auto;
-	animation-range-start: normal;
-	animation-range-end: normal;
+	animation: smoke 0.5s ease-in-out 8 alternate;
 }
 @keyframes smoke {
 	0% {
-		transform: translate3d(-5px, 0, 0);
+		transform: translate3d(0, 0, 0);
 	}
 	100% {
 		transform: translate3d(5px, 0, 0);
@@ -778,18 +770,7 @@ input[type="checkbox"]:focus-visible {
 }
 
 .exhaust__line {
-	animation: thrust 70ms 100 ease-in-out alternate;
-	animation-duration: 70ms;
-	animation-timing-function: ease-in-out;
-	animation-delay: 0s;
-	animation-iteration-count: 100;
-	animation-direction: alternate;
-	animation-fill-mode: none;
-	animation-play-state: running;
-	animation-name: thrust;
-	animation-timeline: auto;
-	animation-range-start: normal;
-	animation-range-end: normal;
+	animation: thrust 0.5s ease-in-out 8 alternate;
 }
 
 @keyframes thrust {
@@ -802,8 +783,7 @@ input[type="checkbox"]:focus-visible {
 }
 
 .flame {
-	animation: burnInner2 0.1s 70 ease-in-out alternate;
-	-webkit-animation: burnInner2 0.1s 70 ease-in-out alternate;
+	animation: burnInner2 0.25s ease-in-out 16 alternate;
 }
 
 @keyframes burnInner2 {

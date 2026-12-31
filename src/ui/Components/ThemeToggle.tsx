@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { LineMdMoonFilledToSunnyFilledLoopTransition } from "./svgs/sun";
 import { LineMdSunnyFilledLoopToMoonFilledLoopTransition } from "./svgs/moon";
@@ -6,6 +6,9 @@ import { useThemeStore } from "@/stores/theme-store";
 
 /** Key used to store the theme preference in localStorage. */
 const THEME_KEY = "theme";
+
+/** A time, in seconds, by which both icon transitions have finished. */
+const ICON_END_SECONDS = 5;
 
 /**
  * Reads the persisted theme preference from localStorage.
@@ -59,6 +62,10 @@ function applyTheme(isDark: boolean, setValue: (value: boolean) => void): void {
  * system `prefers-color-scheme` media query and listens for OS-level changes
  * so the theme stays in sync.
  *
+ * The icons are SVG (SMIL) animations, which the CSS reduced-motion rule can't
+ * reach, so under `prefers-reduced-motion` the icon is moved straight to its
+ * final frame and paused.
+ *
  * When toggled, the component immediately writes the choice to three
  * places to eliminate any flash of incorrect theme (FOUC):
  *   1. Zustand store (in-memory, instant)
@@ -69,6 +76,7 @@ function applyTheme(isDark: boolean, setValue: (value: boolean) => void): void {
  */
 const ThemeToggle = () => {
 	const { isDarkStore, setValue } = useThemeStore();
+	const iconRef = useRef<HTMLDivElement>(null);
 	const t = useTranslations("sidenav");
 
 	useEffect(() => {
@@ -92,6 +100,13 @@ const ThemeToggle = () => {
 		mediaQuery.addEventListener("change", handleChange);
 		return () => mediaQuery.removeEventListener("change", handleChange);
 	}, [setValue]);
+
+	useEffect(() => {
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const icon = iconRef.current?.querySelector("svg");
+		icon?.setCurrentTime?.(ICON_END_SECONDS);
+		icon?.pauseAnimations?.();
+	}, [isDarkStore]);
 
 	/**
 	 * Updates the theme from the toggle input and persists the user's
@@ -128,7 +143,9 @@ const ThemeToggle = () => {
 			<label
 				className="toggle hover:cursor-pointer py-3 px-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--primary)"
 				htmlFor="theme-toggle">
-				<div aria-hidden="true">
+				<div
+					ref={iconRef}
+					aria-hidden="true">
 					{isDarkStore ?
 						<LineMdSunnyFilledLoopToMoonFilledLoopTransition />
 					:	<LineMdMoonFilledToSunnyFilledLoopTransition />}

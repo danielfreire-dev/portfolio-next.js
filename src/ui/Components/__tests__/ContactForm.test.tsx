@@ -29,6 +29,7 @@ vi.mock("next-intl", () => ({
 			},
 		};
 		const t = (key: string): string => (namespace && messages[namespace]?.[key]) ?? key;
+		t.rich = (key: string, tags: Record<string, (chunks: React.ReactNode) => React.ReactNode>) => tags.email(key);
 		return t;
 	},
 	NextIntlClientProvider: ({ children }: { children: React.ReactNode }) => children as React.ReactElement,
@@ -101,6 +102,14 @@ vi.mock("@/ui/Components/ContactFarewell", () => ({
 }));
 
 const MOCK_SITE_KEY = "0x4AAAAAABx80K-mxQMUUheL";
+
+/** Fills every required field with a valid value. */
+function fillValidForm() {
+	fireEvent.change(screen.getByLabelText(/First Name/), { target: { value: "John" } });
+	fireEvent.change(screen.getByLabelText(/E-mail/), { target: { value: "john@example.com" } });
+	fireEvent.change(screen.getByLabelText(/Message/), { target: { value: "Hello!" } });
+	fireEvent.click(screen.getByLabelText(/I agree to the/));
+}
 
 describe("ContactForm", () => {
 	beforeEach(() => {
@@ -196,14 +205,14 @@ describe("ContactForm", () => {
 			expect(link).toHaveAttribute("target", "_blank");
 		});
 
-		it("should have the submit button disabled initially", async () => {
+		it("should keep the submit button focusable and describe the pending security check", async () => {
 			renderWithProviders(<ContactForm />);
-			// After onLoad fires, the submit button appears (disabled until Turnstile verified)
 			await waitFor(() => {
 				expect(screen.queryByTestId("turnstile-skeleton")).not.toBeInTheDocument();
 			});
 			const button = screen.getByRole("button", { name: "Send" });
-			expect(button).toBeDisabled();
+			expect(button).toBeEnabled();
+			expect(button).toHaveAccessibleDescription("errors.turnstileRequired");
 		});
 
 		it("should render the required fields note", () => {
@@ -213,27 +222,87 @@ describe("ContactForm", () => {
 	});
 
 	describe("Turnstile verification", () => {
-		it("should enable the submit button after Turnstile verification", async () => {
+		it("should explain the missing security check instead of sending", async () => {
+			vi.mocked(submitContact).mockClear();
 			renderWithProviders(<ContactForm />);
-
-			// Wait for Turnstile to load (onLoad microtask)
 			await waitFor(() => {
 				expect(screen.queryByTestId("turnstile-skeleton")).not.toBeInTheDocument();
 			});
 
-			const verifyBtn = screen.getByTestId("turnstile-verify-btn");
-			fireEvent.click(verifyBtn);
+			fillValidForm();
+			fireEvent.click(screen.getByRole("button", { name: "Send" }));
+			expect(screen.getByRole("alert")).toHaveTextContent("errors.turnstileNotVerified");
+			expect(submitContact).not.toHaveBeenCalled();
 
-			// Wait for the onVerify state update to flush before asserting.
+			// Passing the check clears the message and the reminder.
+			fireEvent.click(screen.getByTestId("turnstile-verify-btn"));
+			expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+			expect(screen.getByRole("status")).toBeEmptyDOMElement();
+		});
+
+		it("should keep a server error on screen when the widget reloads and verifies again", async () => {
+			vi.mocked(submitContact).mockResolvedValueOnce({ success: false, error: "Server says no" });
+			renderWithProviders(<ContactForm />);
 			await waitFor(() => {
-				const submitBtn = screen.getByRole("button", { name: "Send" });
-				expect(submitBtn).not.toBeDisabled();
+				expect(screen.queryByTestId("turnstile-skeleton")).not.toBeInTheDocument();
 			});
+
+			fillValidForm();
+			fireEvent.click(screen.getByTestId("turnstile-verify-btn"));
+			fireEvent.click(screen.getByRole("button", { name: "Send" }));
+			expect(await screen.findByRole("alert")).toHaveTextContent("Server says no");
+
+			act(() => (lastTurnstileProps.onLoad as () => void)());
+			fireEvent.click(screen.getByTestId("turnstile-verify-btn"));
+			expect(screen.getByRole("alert")).toHaveTextContent("Server says no");
+		});
+	});
+
+	describe("Turnstile unavailable", () => {
+		beforeEach(() => {
+			vi.useFakeTimers();
+			shouldAutoLoadTurnstile = false;
+		});
+		afterEach(() => {
+			vi.useRealTimers();
+		});
+
+		it("should replace the skeleton with a status message and an email link after 10 seconds", () => {
+			renderWithProviders(<ContactForm />);
+			const status = screen.getByRole("status");
+			expect(status).toBeEmptyDOMElement();
+
+			act(() => {
+				vi.advanceTimersByTime(10_000);
+			});
+			expect(screen.queryByTestId("turnstile-skeleton")).not.toBeInTheDocument();
+			expect(status).toHaveTextContent("errors.turnstileUnavailable");
+			expect(screen.getByRole("link", { name: "errors.writeInstead" })).toHaveAttribute(
+				"href",
+				"mailto:hello@daniel-freire.com",
+			);
+
+			// A late load recovers without a page refresh.
+			act(() => (lastTurnstileProps.onLoad as () => void)());
+			expect(status).toHaveTextContent("errors.turnstileRequired");
+		});
+
+		it("should give the same explanation as an alert when the visitor presses send", () => {
+			vi.mocked(submitContact).mockClear();
+			renderWithProviders(<ContactForm />);
+			fillValidForm();
+			fireEvent.click(screen.getByRole("button", { name: "Send" }));
+
+			expect(screen.getByRole("alert")).toHaveTextContent("errors.turnstileUnavailable");
+			expect(screen.getByRole("link", { name: "errors.writeInstead" })).toBeInTheDocument();
+			expect(submitContact).not.toHaveBeenCalled();
 		});
 	});
 
 	describe("form submission", () => {
-		it("should disable the submit button during submission", async () => {
+		it("should mark the submit button as disabled and ignore repeat presses during submission", async () => {
+			vi.mocked(submitContact).mockClear();
+			vi.mocked(submitContact).mockReturnValueOnce(new Promise(() => {}));
 			renderWithProviders(<ContactForm />);
 
 			await waitFor(() => {
@@ -242,9 +311,6 @@ describe("ContactForm", () => {
 
 			fireEvent.click(screen.getByTestId("turnstile-verify-btn"));
 			const submitBtn = screen.getByRole("button", { name: "Send" });
-			await waitFor(() => {
-				expect(submitBtn).not.toBeDisabled();
-			});
 
 			fireEvent.change(screen.getByLabelText(/First Name/), {
 				target: { value: "John" },
@@ -261,8 +327,10 @@ describe("ContactForm", () => {
 			fireEvent.submit(form);
 
 			await waitFor(() => {
-				expect(submitBtn).toBeDisabled();
+				expect(submitBtn).toHaveAttribute("aria-disabled", "true");
 			});
+			fireEvent.submit(form);
+			expect(submitContact).toHaveBeenCalledTimes(1);
 		});
 
 		it("should show farewell message after successful submission", async () => {
@@ -274,9 +342,6 @@ describe("ContactForm", () => {
 
 			fireEvent.click(screen.getByTestId("turnstile-verify-btn"));
 			const submitBtn = screen.getByRole("button", { name: "Send" });
-			await waitFor(() => {
-				expect(submitBtn).not.toBeDisabled();
-			});
 
 			fireEvent.change(screen.getByLabelText(/First Name/), {
 				target: { value: "John" },
@@ -297,7 +362,6 @@ describe("ContactForm", () => {
 				expect(farewell).toHaveAttribute("data-submitted", "true");
 			});
 
-			expect(submitContact).toHaveBeenCalledTimes(1);
 			expect(submitContact).toHaveBeenCalledWith("mock-token", expect.any(Object));
 		});
 	});
@@ -364,9 +428,6 @@ describe("ContactForm", () => {
 
 			fireEvent.click(screen.getByTestId("turnstile-verify-btn"));
 			const submitBtn = screen.getByRole("button", { name: "Send" });
-			await waitFor(() => {
-				expect(submitBtn).not.toBeDisabled();
-			});
 
 			fireEvent.change(screen.getByLabelText(/First Name/), {
 				target: { value: "John" },
