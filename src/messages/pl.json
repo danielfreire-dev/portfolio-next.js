@@ -235,7 +235,7 @@
 		}
 	},
 	"localeSwitcher": {
-		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Český} other {Unknown}}",
+		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Čeština} other {Unknown}}",
 		"localeMobile": "{locale, select, pt {🇵🇹} en {🇺🇸} da {🇩🇰} pl {🇵🇱} de {🇩🇪} cs {🇨🇿} other {Unknown}}"
 	},
 	"metadata": {
@@ -456,7 +456,7 @@
 		},
 		{
 			"features": [
-				"Pełny audyt technicznego SEO (indeksowanie, architektura)",
+				"Pełny audyt technicznego SEO (crawlowanie, indeksowanie, architektura)",
 				"Optymalizacja Core Web Vitals i szybkości ładowania",
 				"Analiza konkurencji i badanie słów kluczowych",
 				"Strategia treści i optymalizacja on-page",
@@ -526,7 +526,7 @@
 			}
 		},
 		"header": {
-			"role": "web developer",
+			"role": "programista webowy",
 			"title": "daniel freire"
 		},
 		"legal": {

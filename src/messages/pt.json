@@ -4,7 +4,7 @@
 		"imageAlt": "pintura a óleo do Daniel",
 		"paragraph1": "Construo para a web há três anos, mas a minha noção do que construir, e porquê, vem do trabalho que fiz antes de escrever qualquer código.",
 		"paragraph2": "Antes do desenvolvimento, trabalhei em marketing, sobretudo do lado analítico. Passava menos tempo em campanhas e mais com dados: números de mercado, comportamento dos utilizadores e a forma como as pessoas encontram e usam um produto online. SEO e SEM são psicologia aplicada. Aprende-se a ouvir o que os dados gritam e a reparar no que apenas sugerem.",
-		"paragraph3": "Trago esse background para cada projeto. Código limpo importa, mas avalio o meu trabalho por resolver ou não o problema para o qual foi criado.",
+		"paragraph3": "Levo essa experiência para cada projeto. Código limpo importa, mas avalio o meu trabalho por resolver ou não o problema para o qual foi criado.",
 		"paragraph4": "Quando desenvolvo com React ou Next.js, a gestão de estado e a estrutura de componentes são apenas parte do trabalho. Penso também em como o utilizador chegou à página e no markup semântico que dá significado ao conteúdo para motores de busca e leitores de ecrã. Trato a velocidade como um requisito, porque vi nos dados que meio segundo de atraso basta para as pessoas saírem.",
 		"paragraph5": "Muitos bons programadores constroem segundo a especificação e ficam por aí. Perdem de vista a pessoa que usa o produto e o objetivo de negócio que justifica construí-lo. Já estive dos dois lados. Antes era eu quem pedia dados aos programadores; agora construo os sistemas que os fornecem.",
 		"paragraph6": "Seja uma aplicação web com IA, um front-end, um admin em Django ou uma aplicação full-stack em Node.js, começo sempre com a mesma pergunta: que problema estamos a resolver? A tecnologia decorre da resposta.",
@@ -89,7 +89,7 @@
 		"privacyPolicyUrlAriaDetails": "Política de Privacidade",
 		"privacyPolicyUrlAriaLabel": "Política de Privacidade",
 		"privacyPolicyUrlTitle": "Política de Privacidade",
-		"required": "necessário",
+		"required": "obrigatório",
 		"requiredIndicator": "obrigatório",
 		"sending": "a enviar…",
 		"title": "entre em contacto"
@@ -235,7 +235,7 @@
 		}
 	},
 	"localeSwitcher": {
-		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Český} other {Unknown}}",
+		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Čeština} other {Unknown}}",
 		"localeMobile": "{locale, select, pt {🇵🇹} en {🇺🇸} da {🇩🇰} pl {🇵🇱} de {🇩🇪} cs {🇨🇿} other {Unknown}}"
 	},
 	"metadata": {

@@ -128,7 +128,7 @@
 			"Hledáte webového vývojáře? Našli jste ho!",
 			"Ozvěte se, nekoušu 👋",
 			"Pojďme si promluvit o vašem webu →",
-			"Potřebujete vývojáře, který doručí? Promluvme si.",
+			"Potřebujete vývojáře, který dotahuje věci do konce? Promluvme si.",
 			"Máte nápad? Pojďme ho zrealizovat →"
 		],
 		"title": "kontaktujte mě"
@@ -235,7 +235,7 @@
 		}
 	},
 	"localeSwitcher": {
-		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Český} other {Unknown}}",
+		"locale": "{locale, select, pt {🇵🇹 Português} en {🇺🇸 English} da {🇩🇰 Dansk} pl {🇵🇱 Polski} de {🇩🇪 Deutsch} cs {🇨🇿 Čeština} other {Unknown}}",
 		"localeMobile": "{locale, select, pt {🇵🇹} en {🇺🇸} da {🇩🇰} pl {🇵🇱} de {🇩🇪} cs {🇨🇿} other {Unknown}}"
 	},
 	"metadata": {
@@ -378,12 +378,12 @@
 		"paragraph6": "Vaše osobní údaje budeme uchovávat pouze po dobu nezbytnou k naplnění účelu, pro který byly shromážděny, včetně splnění právních požadavků.",
 		"paragraph7": "Máte právo:",
 		"paragraph7li": [
-			"Přístup k vašim osobním údajům",
-			"Požadavek na opravu vašich osobních údajů",
-			"Požadavek na výmaz vašich osobních údajů",
-			"Námitka proti zpracování vašich osobních údajů",
-			"Požadavek na omezení zpracování vašich osobních údajů",
-			"Požadavek na přenos vašich osobních údajů",
+			"Získat přístup ke svým osobním údajům",
+			"Požádat o opravu svých osobních údajů",
+			"Požádat o výmaz svých osobních údajů",
+			"Vznést námitku proti zpracování svých osobních údajů",
+			"Požádat o omezení zpracování svých osobních údajů",
+			"Požádat o přenos svých osobních údajů",
 			"Kdykoli odvolat souhlas"
 		],
 		"paragraph8": "Implementujeme přiměřená technická a organizační opatření k zajištění úrovně zabezpečení odpovídající riziku zpracování vašich osobních údajů.",
