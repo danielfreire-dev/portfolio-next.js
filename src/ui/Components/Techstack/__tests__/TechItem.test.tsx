@@ -2,6 +2,8 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { TechItem } from "@/ui/Components/Techstack/TechItem";
 
+vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+
 // Mock next/image
 vi.mock("next/image", () => ({
 	default: ({ src, alt, unoptimized: _u, ...rest }: Record<string, unknown>) => (
@@ -42,6 +44,7 @@ describe("TechItem", () => {
 		expect(link).toHaveAttribute("href", "https://www.typescriptlang.org");
 		expect(link).toHaveAttribute("target", "_blank");
 		expect(link).toHaveAttribute("rel", "noopener noreferrer");
+		expect(link).toHaveAccessibleName("typeScript (opensInNewTab)");
 	});
 
 	it("should render the SVGR component when matching svgr key exists", () => {

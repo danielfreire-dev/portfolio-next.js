@@ -28,10 +28,10 @@ export default function RootNotFound() {
 				<div className="flex flex-col items-center text-center px-4 max-w-md">
 					<h1 className="text-4xl font-bold capitalize">404 - Page Not Found</h1>
 					<h2 className="text-xl font-semibold mt-3 capitalize">Something went wrong!</h2>
-					<p className="mt-2 text-(--text-secondary)">
+					<p className="mt-2 text-(--text)">
 						Looks like you got lost. Don&apos;t worry, it happens to the best of us.
 					</p>
-					<p className="mt-2 text-sm text-(--text-tertiary)">
+					<p className="mt-2 text-sm text-(--text-hover)">
 						If you believe there should be a page here, please contact{" "}
 						<a
 							className="underline"

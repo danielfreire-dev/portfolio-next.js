@@ -37,7 +37,7 @@ const ServiceCard = ({ title, text, icon, headingLevel: Heading = "h3" }: Servic
 			</Suspense>
 			<div className="min-w-0 text-left">
 				<Heading className="capitalize text-[1.5rem]! font-semibold">{title}</Heading>
-				<small className="block text-(--text-tertiary) text-sm mt-1">{text}</small>
+				<small className="block text-(--text-hover) text-sm mt-1">{text}</small>
 			</div>
 		</div>
 	);

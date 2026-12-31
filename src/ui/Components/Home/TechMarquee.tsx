@@ -24,6 +24,7 @@ const THEMED_LOGOS: Record<string, typeof Nextjs> = {
  */
 const TechMarquee = () => {
 	const t = useTranslations("home");
+	const p = useTranslations("portfolio");
 	const tech = useTranslations().raw("tech") as Tech[];
 
 	return (
@@ -68,6 +69,7 @@ const TechMarquee = () => {
 								/>
 							}
 							<span className="capitalize text-sm font-medium">{item.name}</span>
+							<span className="sr-only"> ({p("opensInNewTab")})</span>
 						</a>
 					);
 				}}

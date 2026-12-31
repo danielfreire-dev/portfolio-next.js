@@ -61,7 +61,7 @@ function Node({ x, y, w, h, label, sub }: NodeProps) {
 					y={y + h / 2 + 14}
 					textAnchor="middle"
 					fontSize={12}
-					fill="var(--text-tertiary)">
+					fill="var(--text-hover)">
 					{sub}
 				</text>
 			)}
@@ -106,7 +106,7 @@ function Edge({
 					y={(y1 + y2) / 2 + labelOffset[1]}
 					textAnchor={labelOffset[0] > 0 ? "start" : "middle"}
 					fontSize={11}
-					fill="var(--text-tertiary)">
+					fill="var(--text-hover)">
 					{label}
 				</text>
 			)}
@@ -173,7 +173,7 @@ export function MuraryuArchitecture({ labels }: { labels: MuraryuDiagramLabels }
 					y={44}
 					textAnchor="middle"
 					fontSize={12}
-					fill="var(--text-tertiary)">
+					fill="var(--text-hover)">
 					{TECH.worker}
 				</text>
 

@@ -44,7 +44,7 @@ export function CaseStudyHero({
 			<dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6 text-sm">
 				{facts.map((f) => (
 					<div key={f.label}>
-						<dt className="text-xs uppercase tracking-wide text-(--text-tertiary)">{f.label}</dt>
+						<dt className="text-xs uppercase tracking-wide text-(--text-hover)">{f.label}</dt>
 						<dd className="font-medium mt-1">{f.value}</dd>
 					</div>
 				))}
@@ -59,7 +59,7 @@ export function CaseStudyHero({
 					aria-label={`${labels.liveSite} - ${labels.opensInNewTab}`}>
 					{labels.liveSite}
 				</a>
-				<span className="text-(--text-tertiary)">{labels.readTime}</span>
+				<span className="text-(--text-hover)">{labels.readTime}</span>
 			</p>
 
 			<ThemedImage

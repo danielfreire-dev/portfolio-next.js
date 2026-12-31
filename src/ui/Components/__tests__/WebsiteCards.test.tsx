@@ -73,9 +73,18 @@ describe("WebsiteCards with a visible case study (development)", () => {
 		vi.stubEnv("NODE_ENV", "development");
 		renderCards();
 		const live = screen
-			.getAllByRole("link", { name: /Live - opens in new tab/ })
+			.getAllByRole("link", { name: /^Live: .+ - opens in new tab$/ })
 			.find((a) => a.getAttribute("href") === "https://muraryu.com");
 		expect(live).toHaveAttribute("target", "_blank");
+	});
+
+	it("gives every link that leads somewhere its own name", () => {
+		renderCards();
+		const names = screen
+			.getAllByRole("link")
+			.filter((a) => a.getAttribute("href"))
+			.map((a) => a.getAttribute("aria-label") ?? a.textContent);
+		expect(new Set(names).size).toBe(names.length);
 	});
 
 	it("leaves cards without a case study linking to the live site", () => {

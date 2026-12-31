@@ -116,7 +116,7 @@ export default function GlobalError({ error }: Props) {
 						<button
 							type="button"
 							onClick={() => window.location.reload()}
-							className="text-(--primary-text) underline underline-offset-2 hover:opacity-80 cursor-pointer font-medium">
+							className="text-(--text) underline underline-offset-2 hover:opacity-80 cursor-pointer font-medium">
 							{copy.reload}
 						</button>
 						{copy.reloadSuffix}
@@ -128,7 +128,7 @@ export default function GlobalError({ error }: Props) {
 					</a>
 					{error?.digest && (
 						// eslint-disable-next-line i18next/no-literal-string
-						<p className="mt-4 text-xs font-mono text-(--text-tertiary)">Error Digest: {error.digest}</p>
+						<p className="mt-4 text-xs font-mono text-(--text-hover)">Error Digest: {error.digest}</p>
 					)}
 				</main>
 			</body>

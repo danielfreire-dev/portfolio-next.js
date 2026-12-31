@@ -26,11 +26,11 @@ const Process = () => {
 						className="surface-cards p-4 flex flex-col gap-1">
 						<span
 							aria-hidden="true"
-							className="text-4xl text-(--primary) leading-none">
+							className="text-4xl text-(--primary-text) leading-none">
 							{String(index + 1).padStart(2, "0")}
 						</span>
 						<h3 className="text-xl font-semibold mt-2">{step.title}</h3>
-						<p className="text-sm text-(--text-tertiary)">{step.text}</p>
+						<p className="text-sm text-(--text-hover)">{step.text}</p>
 					</li>
 				))}
 			</ol>
